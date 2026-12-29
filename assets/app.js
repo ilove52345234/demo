@@ -8,6 +8,7 @@ const el = (tag, props = {}, ...children) => { const node = Object.assign(docume
 const [site, jobs, pages] = await Promise.all(["site.json", "content/jobs.json", "content/index.json"].map(p => load(p).then(r => r.json())));
 const byId = new Map(pages.map(p => [p.id, p])), byFile = new Map(pages.map(p => [p.file, p])), job = new Map(jobs.map(j => [j.id, j]));
 const guides = pages.filter(p => p.id.startsWith("guides/")), wiki = pages.filter(p => p.id.startsWith("wiki/")), chapters = wiki.filter(p => !p.parent).sort((a, b) => a.order - b.order);
+const lab = pages.filter(p => p.id.startsWith("strength/")).sort((a, b) => a.order - b.order);
 const groups = [...new Set(chapters.map(p => p.group))];
 const main = $("main"), nav = $("nav"), toc = $("toc");
 const route = (id, anchor) => "#/" + id + (anchor ? "@" + encodeURIComponent(anchor) : "");
@@ -16,7 +17,7 @@ $("play").href = site.game;
 
 function buildNav() {
   const section = (title, items) => el("section", {}, el("h2", { textContent: title }), el("ul", {}, ...items.map(([text, href]) => el("li", {}, el("a", { href, textContent: text })))));
-  nav.append(section("職業攻略", [["職業攻略專區", "#/jobs"], ...guides.map(g => [g.title, route(g.id)]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
+  nav.append(section("職業攻略", [["職業攻略專區", "#/jobs"], ...guides.map(g => [g.title, route(g.id)]), ["投稿與模板", "#/contribute"]]), section("強度與測試", lab.map(p => [p.title, route(p.id)])), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
 }
 
 function jobTree() {
@@ -32,6 +33,7 @@ const windowBox = (title, ...body) => el("section", { className: "win" }, el("h2
 function showHome() {
   main.replaceChildren(el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
     windowBox("選擇職業", jobTree()), windowBox("最新攻略", ...guides.map(guideCard)),
+    windowBox("強度與測試", el("ul", { className: "lab" }, ...lab.map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary }))))),
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
 }
 function showJobs() {
@@ -77,7 +79,7 @@ async function showPage(page, anchor, ticket) {
     if (src.includes("/assets/stages/")) img.className = "cover"; else if (src.includes("/assets/cards/")) img.className = "card"; else if (!/^https?:/.test(src)) img.className = "mob";
   }
   holder.querySelectorAll("td").forEach(td => { if (td.querySelector("img") && !td.textContent.trim()) td.className = "pic"; });
-  if (page.id.startsWith("guides/")) { holder.classList.add("guide-page"); await addIcons(holder); }
+  if (/^(guides|strength)\//.test(page.id)) { holder.classList.add("guide-page"); await addIcons(holder); }
   if (ticket !== turn) return;
   for (const quote of holder.querySelectorAll("blockquote")) {
     const first = quote.querySelector("p"), kind = first?.textContent.match(/^\[!(\w+)\]/)?.[1];

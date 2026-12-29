@@ -1,0 +1,10 @@
+// 全技能實戰：node sim/duel.mjs [--only 職業:技能,…] [--mode world]；配置沿用 sim/results/skills-<版本>.jsonl，結果寫入 duel-<版本>.jsonl，可接續
+import { appendFileSync, existsSync, readFileSync } from "node:fs"; import { fileURLToPath } from "node:url"; import { boot } from "./boot.mjs"; import { gameJob } from "./jobs.mjs";
+const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, here = fileURLToPath(new URL("./", import.meta.url)), mode = arg("mode", "world"), out = arg("out", here + "results/duel-2.14.1.jsonl"), only = arg("only", "").split(",").filter(Boolean);
+const load = p => existsSync(p) ? readFileSync(p, "utf8").split("\n").filter(Boolean).map(JSON.parse) : [], key = r => r.id + ":" + r.skill, done = new Set(load(out).filter(r => !r.error).map(key));
+const queue = load(here + "results/skills-2.14.1.jsonl").filter(r => !r.zero && !r.error && r.eligible !== false && !done.has(key(r)) && (!only.length || only.includes(key(r)))), total = queue.length, app = await boot(), began = Date.now(); let n = 0; console.log("待測", total, "招");
+await Promise.all([0, 1].map(async () => { let s = await app.newPage(), used = 0;
+  while (queue.length) { const lab = queue.shift(); if (++used > 6) { await s.close(); s = await app.newPage(); used = 1; } let r;
+    try { r = await s.page.evaluate(([j, g, lab, mode]) => SIM.duelLab(j, g, lab, mode), [...gameJob(lab.id), lab, mode]); } catch (e) { r = { error: String(e).slice(0, 300) }; await s.close(); s = await app.newPage(); used = 0; }
+    appendFileSync(out, JSON.stringify({ id: lab.id, skill: lab.skill, mode, ...r }) + "\n"); console.log(((Date.now() - began) / 60000).toFixed(1), "分", ++n, "/", total, key(lab), r.error ?? `站距 ${r.stand} 純輸出 ${r.pure.map(x => Math.round(x.boss / 1e4)).join("/")} 實戰 ${r.real.map(x => Math.round(x.boss / 1e4)).join("/")} 萬 木樁 ${Math.round(lab.one.reduce((a, b) => a + b) / 3e4)} 萬 鑽地 ${r.real.map(x => Math.round(x.under)).join("/")} 秒 不躲石化 ${r.stoned.map(x => Math.round(x.boss / 1e4)).join("/")} 萬 石化 ${r.stoned.map(x => Math.round(x.stone)).join("/")} 秒 ${r.ms}ms`); }
+  await s.close(); })); await app.close();

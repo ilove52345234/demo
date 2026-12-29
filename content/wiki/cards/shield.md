@@ -6,7 +6,7 @@ summary: 加成與掉落怪物
 parent: cards
 label: 盾牌
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 盾牌
@@ -28,4 +28,4 @@ version: 2.14.0
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4253.png) | <a id="4253"></a>**愛麗絲女僕卡片** | 受到小頭目與 MVP 的物理傷害 -40%，受到普怪與菁英怪的物理傷害 +40%。 | [古城騎士團 1 樓](../stages.md#gl_knt01) T4: [愛麗絲女僕](../monsters.md#alice) |
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4277.png) | <a id="4277"></a>**艾斯恩魔女卡片** | +2 LUK · 奧義箭亂舞和不諧和音的傷害 +10% | [古城監獄 2 樓](../stages.md#gl_prison1) T4: 👑 [艾斯恩魔女](../monsters.md#zealotus) |
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4138.png) | <a id="4138"></a>**安畢斯卡片** | 受到的物理傷害 -10% | [人面獅身像 地下 5 樓](../stages.md#in_sphinx5) T4: 👑 [安畢斯](../monsters.md#anubis) |
-| ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4146.png) | <a id="4146"></a>**蟻后卡片** | 受擊時 10% 機率免傷並以魔法反擊（ATK 或 MATK 較高者 ×10） | [世界王：蟻后](../special.md) · 全服最後一擊專屬獎勵為蟻后卡片 10%，后冠、王冠、防禦戒指各 30%。抽到裝備必為聖物品質。獎品可能調整，以出發畫面為準。 |
+| ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4146.png) | <a id="4146"></a>**蟻后卡片** | 受擊時 10% 機率免傷並以魔法反擊（ATK 或 MATK 較高者 ×10） |  |

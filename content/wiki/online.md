@@ -4,7 +4,7 @@ group: 南門與公會
 order: 29
 summary: 邀請、快速組隊與分配
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/byalan.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 從南門出發

@@ -4,7 +4,7 @@ group: 冒險入門
 order: 5
 summary: 事蹟點數、劇情門檻與獎勵
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sunken.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 四段劇情

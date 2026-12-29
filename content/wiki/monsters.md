@@ -4,7 +4,7 @@ group: 遠征與活動
 order: 7
 summary: 屬性、弱點與出沒地點
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/labyrinth.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 點擊地圖看進場條件，點擊掉落物看裝備屬性或卡片效果。節慶頭目的卡片從對應扭蛋或禮物取得。

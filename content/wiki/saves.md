@@ -4,7 +4,7 @@ group: 冒險入門
 order: 4
 summary: 訪客、雲端、備份與轉移
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/byalan.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 訪客與登入

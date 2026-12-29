@@ -4,7 +4,7 @@ group: 角色養成
 order: 11
 summary: 二轉、覺醒與進階路線
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 普隆德拉城

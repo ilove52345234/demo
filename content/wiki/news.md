@@ -4,7 +4,7 @@ group: 冒險入門
 order: 1
 summary: 最新改動與詳細數據
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/glast_heim.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 <a id="skill-damage"></a>

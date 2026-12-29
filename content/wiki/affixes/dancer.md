@@ -6,7 +6,7 @@ summary: 各職業的防具、武器洗得到哪些技能
 parent: affixes
 label: 舞孃
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen_dungeon.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 舞孃

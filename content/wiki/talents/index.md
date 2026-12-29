@@ -4,7 +4,7 @@ group: 角色養成
 order: 13
 summary: 分支、前置與滿級效果
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 選擇職業查看各分支。先點滿列出的前置天賦，同分支較早層的點數達標後即可向下學習。同一技能的分歧路線只能擇一。武器或盾牌限定的效果，需裝備對應部位才會生效。

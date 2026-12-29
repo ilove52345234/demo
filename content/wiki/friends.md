@@ -4,7 +4,7 @@ group: 南門與公會
 order: 30
 summary: 玩家 ID、密語與私人廣場
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 建立好友名單

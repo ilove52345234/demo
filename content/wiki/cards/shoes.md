@@ -6,7 +6,7 @@ summary: 加成與掉落怪物
 parent: cards
 label: 鞋子
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 鞋子

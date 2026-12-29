@@ -6,7 +6,7 @@ summary: 二轉、覺醒與進階路線
 parent: jobs
 label: 獵人
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 <a id="hunter"></a>

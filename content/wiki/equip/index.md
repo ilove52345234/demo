@@ -4,7 +4,7 @@ group: 裝備與收藏
 order: 18
 summary: ★ 屬性與掉落處
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sewer.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 每件裝備的 ★

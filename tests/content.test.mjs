@@ -1,3 +1,4 @@
+import { rank, summarize } from "../lib/strength.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -29,4 +30,46 @@ test("搜尋：表格列有自己的條目，名稱完全相同排第一", () =>
 test("條目圖片：表格列、標題與標題下一張圖都認得，沒有圖的不亂配", () => {
   const md = '<a id="a"></a>\n\n### ![](a.png) 甲\n\n<a id="b"></a>\n\n## 乙\n\n![](b.jpg)\n\n<a id="c"></a>\n\n## 丙\n\n文字\n\n![](x.png)\n\n| ![](d.png) | <a id="d"></a><a id="e"></a>**丁** |';
   assert.deepEqual(entryImages(md), { a: "a.png", b: "b.jpg", d: "d.png", e: "d.png" });
+});
+test("強度排名：通過率 50% 才算通過，依規則排序，相同才並列", () => {
+  const row = (mode, win, x = {}) => ({ mode, win, deaths: win ? 0 : 1, dps: 100, score: 10, time: 5, ...x });
+  const a = summarize([row("raid3", true), row("raid3", false), row("raid2", true), row("top", true), row("world", true, { score: 9 }), { mode: "top", error: "x" }]);
+  assert.equal(a.level, 3); assert.equal(a.top.n, 1); assert.equal(a.failed, 1);
+  const b = summarize([row("raid3", false), row("raid2", true), row("top", false), row("world", true, { score: 12 })]);
+  assert.equal(b.level, 2); assert.equal(summarize([row("raid0", false)]).level, -1);
+  const r = rank([{ id: "a", ...a }, { id: "b", ...b }, { id: "c", ...b }]);
+  assert.deepEqual(r.raid, { a: 1, b: 2, c: 2 }); assert.deepEqual(r.world, { b: 1, c: 1, a: 3 }); assert.equal(r.top.a, 1);
+});
+
+test("技能實測：攻擊方式依標籤分類，地面技能要分清楚腳下或指定位置", async () => {
+  const { attackMode } = await import("../lib/skilltest.js");
+  assert.equal(attackMode("volcano", { tags: ["ground", "area"] }), "腳下地面");
+  assert.equal(attackMode("meteor_storm", { tags: ["ground", "area"] }), "指定地面");
+  assert.equal(attackMode("call_spirits", { tags: ["orbit", "melee"] }), "環繞");
+  assert.equal(attackMode("shield_boomerang", { tags: ["melee", "projectile", "pierce"] }), "貫穿投射");
+  assert.equal(attackMode("magnum", { tags: ["aura", "area", "melee"] }), "自身周圍");
+  assert.equal(attackMode("holy_cross", { tags: ["melee"], range: 130 }), "貼身");
+  assert.equal(attackMode("grimtooth", { tags: ["melee"], range: 380 }), "中距離");
+});
+
+test("技能實測：綜合用幾何平均排序，標出被秒殺規則壓住的群體成績", async () => {
+  const { rankSkills, bestTalents } = await import("../lib/skilltest.js");
+  const l = rankSkills([{ skill: "a", one: [100], many: [100], open: 110 }, { skill: "b", one: [400], many: [400], open: 4000 }, { skill: "c", zero: true }, { skill: "d", error: "x" }]);
+  assert.deepEqual(l.map(r => r.skill), ["b", "a", "c"]);
+  assert.deepEqual(l.map(r => r.capped), [true, false, false]);
+  assert.deepEqual(bestTalents({ x: [.4, 0], y: [.1, .1], z: [0, .01] }).map(t => t.id), ["x", "y"]);
+});
+test("實戰抽不到的技能不列入排行", async () => {
+  const { rankSkills } = await import("../lib/skilltest.js");
+  const list = rankSkills([{ skill: "a", one: [1], many: [1], open: 1, eligible: false }, { skill: "b", one: [1], many: [1], open: 1, eligible: true }]);
+  assert.deepEqual(list.map(r => r.skill), ["b"]);
+});
+test("實戰與木樁的差距", async () => {
+  const { compareBoss } = await import("../lib/skilltest.js"), run = boss => ({ boss, lives: 3, under: 30, stone: 6 });
+  const lab = [{ skill: "a", one: [100], many: [1], eligible: true }, { skill: "b", one: [200], many: [1], eligible: true }, { skill: "c", zero: true }];
+  const duel = [{ skill: "a", stand: 70, pure: [run(900)], real: [run(300)], stoned: [{ boss: 250, stone: 12 }] }, { skill: "b", stand: 260, pure: [run(120)], real: [run(100)] }];
+  const list = compareBoss(lab, duel, { b: .4 });
+  assert.deepEqual(list.map(r => r.skill), ["a", "b"]);
+  assert.deepEqual([list[0].gap, list[0].rank, list[0].dummyRank, list[0].rate], [2, 1, 2, 1]); assert.equal(list[0].pure, 900); assert.deepEqual([list[0].stone, list[0].stoned], [12, 250]);
+  assert.deepEqual([list[1].gap, list[1].rank, list[1].dummyRank, list[1].rate], [-.5, 2, 1, .4]);
 });

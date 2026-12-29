@@ -4,7 +4,7 @@ group: 遠征與活動
 order: 8
 summary: 燈籠節與薑餅城雪夜祭
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/xmas.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 噴泉廣場和南門都有節慶 NPC。組隊從隊伍選關出發，必定出現稀有頭目，不耗香或許願襪。單人可用同一種碎片製作保證出現的道具，出發前記得啟用。

@@ -6,6 +6,13 @@
     "build": "node scripts/build-index.mjs",
     "dev": "node scripts/build-index.mjs && python3 -m http.server 4180 --bind 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
-    "import-wiki": "node scripts/import-wiki.mjs"
+    "sim:skills": "node sim/skilltest.mjs",
+    "sim:skills:report": "node sim/skill-report.mjs",
+    "sim:check": "node sim/check.mjs",
+    "sim:measure": "node sim/measure.mjs",
+    "sim:report": "node sim/report.mjs",
+    "import-wiki": "node scripts/import-wiki.mjs",
+    "sim:duel": "node sim/duel.mjs",
+    "sim:duel:report": "node sim/duel-report.mjs"
   }
 }

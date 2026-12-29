@@ -3,7 +3,7 @@ title: 傷害：ATK 與 MATK
 group: 戰鬥機制
 order: 26
 summary: 每一擊如何計算
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 傷害鏈

@@ -4,7 +4,7 @@ group: 遠征與活動
 order: 6
 summary: 解鎖條件、隊伍模式與頭目時間
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 用同一角色擊敗列出的前置 MVP，並達到裝備分數（GS）和職業等級門檻。時間以局內時鐘為準。點選魔物可查弱點與掉落物。T4 一般關卡的頭目在半血時會爆氣，攻擊節奏加快。

@@ -6,7 +6,7 @@ summary: 每個技能的神祇效果
 parent: deity
 label: 忍者
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/nj_syuriken.png) 忍者

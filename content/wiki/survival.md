@@ -3,7 +3,7 @@ title: 防禦與狀態
 group: 戰鬥機制
 order: 27
 summary: 受到傷害、治療、狀態
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 你受到的傷害

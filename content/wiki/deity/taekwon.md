@@ -6,7 +6,7 @@ summary: 每個技能的神祇效果
 parent: deity
 label: 跆拳少年
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/tk_stormkick.png) 跆拳少年

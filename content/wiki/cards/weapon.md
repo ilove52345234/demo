@@ -6,7 +6,7 @@ summary: 加成與掉落怪物
 parent: cards
 label: 武器
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 武器
@@ -63,5 +63,5 @@ version: 2.14.0
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4104.png) | <a id="4104"></a>**諾可伊卡片** | 物理傷害 +6% | [人面獅身像 地下 5 樓](../stages.md#in_sphinx5) T4: [諾可伊](../monsters.md#requiem) |
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4246.png) | <a id="4246"></a>**風靈龜卡片** | +2 STR · +6% 爆擊 | [烏龜島](../stages.md#tur_dun01) T4: 👑 [風靈龜](../monsters.md#assulter) |
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4305.png) | <a id="4305"></a>**烏龜將軍卡片** | 物理傷害 +12% | [烏龜島](../stages.md#tur_dun01) T4: 👑 [烏龜將軍](../monsters.md#turtle_general) |
-| ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4121.png) | <a id="4121"></a>**皮里恩卡片** | +10% 傷害 · +5 DEX | [副本王：皮里恩](../special.md) · 全服最後一擊專屬獎勵為皮里恩卡片 10%，整人面具、牛仔帽、防禦戒指、防禦手套、長柄短劍各 18%。抽到裝備必為聖物品質。獎品可能調整，以出發畫面為準。 |
+| ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4121.png) | <a id="4121"></a>**皮里恩卡片** | +10% 傷害 · +5 DEX | [世界王：皮里恩](../special.md) · 全服最後一擊專屬獎勵為皮里恩卡片 10%，整人面具、牛仔帽、防禦戒指、防禦手套、長柄短劍各 18%。抽到裝備必為聖物品質。獎品可能調整，以出發畫面為準。<br>[副本王：皮里恩](../special.md) · 全服最後一擊專屬獎勵為皮里恩卡片 10%，整人面具、牛仔帽、防禦戒指、防禦手套、長柄短劍各 18%。抽到裝備必為聖物品質。獎品可能調整，以出發畫面為準。 |
 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/cards/4147.png) | <a id="94147"></a>**巴風特卡片 \[獎品\]** | +20% 範圍 · +10% 傷害 | [Ms008的挑戰](../special.md) · 每份存檔一次 |

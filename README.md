@@ -8,7 +8,10 @@
 |---|---|
 | `content/guides/` | 職業攻略，手寫 |
 | `content/wiki/` | 遊戲內建百科，由程式匯出，**不要手改** |
+| `content/strength/` | 測試方法與全職業排名；`ranking.md` 由程式產生 |
 | `templates/guide.md` | 攻略標準模板 |
+| `templates/sim/` | 四項測試的填寫模板 |
+| `sim/` | 模擬程式、各職業配置與逐場結果 |
 | `content/contribute.md` | 投稿說明 |
 | `site.json` | 網站名稱、repo、遊戲與圖示網址 |
 
@@ -35,6 +38,19 @@ npm run import-wiki -- /path/to/ro-survivors-github-page
 ```
 
 匯入時會檢查有沒有漏掉文字。
+
+## 強度測試
+
+環境設定和匯入百科相同，另可用 `GAME_REPO` 指定遊戲 repo（預設是隔壁的 `ro-survivors-github-page`）。
+
+```bash
+npm run sim:optimize
+npm run sim:check
+npm run sim:measure
+npm run sim:report
+```
+
+規則寫在 `content/strength/methods.md`。測試只在本機開遊戲，不會連到遊戲伺服器或送出成績。
 
 ## 來源
 

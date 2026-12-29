@@ -4,7 +4,7 @@ group: 遠征與活動
 order: 10
 summary: 解鎖樓層、計分與逐層模式
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 進場與解鎖

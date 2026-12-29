@@ -6,7 +6,7 @@ summary: ★ 屬性與掉落處
 parent: equip
 label: 盾牌
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sewer.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 盾牌

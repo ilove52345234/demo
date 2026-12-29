@@ -3,7 +3,7 @@ title: 素質
 group: 角色養成
 order: 15
 summary: STR · AGI · VIT · INT · DEX · LUK
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 各素質的作用

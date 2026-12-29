@@ -3,7 +3,7 @@ title: 寵物
 group: 角色養成
 order: 17
 summary: 33 隻有加成的夥伴
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 取得方式

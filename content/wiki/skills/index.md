@@ -4,7 +4,7 @@ group: 角色養成
 order: 12
 summary: 技能效果、天賦與寶石配方
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen_dungeon.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 點選職業查看技能。二轉後仍能使用一轉技能。進階技能需先選專精，在紫色節點投入至少 1 點才會進入遠征升級卡池。退回最後 1 點後，新遠征不再抽到該招，續玩仍保留當局已取得的技能與強化。

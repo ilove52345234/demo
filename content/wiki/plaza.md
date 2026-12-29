@@ -4,7 +4,7 @@ group: 冒險入門
 order: 3
 summary: NPC 位置與服務
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prontera.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 噴泉廣場可單人整備。南門能看到其他玩家，從出生點往上走，沿城門兩側就能找到同一批服務。靠近後按交談鍵，或直接點選 NPC。

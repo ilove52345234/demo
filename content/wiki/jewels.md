@@ -4,7 +4,7 @@ group: 裝備與收藏
 order: 22
 summary: 珠寶商與第 3 階以上的寶石孔
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 寶石孔

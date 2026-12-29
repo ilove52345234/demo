@@ -3,7 +3,7 @@ title: 等級與天賦
 group: 角色養成
 order: 14
 summary: 基本等級、職業等級與天賦樹
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 兩種不同的等級

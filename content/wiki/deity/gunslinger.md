@@ -6,7 +6,7 @@ summary: 每個技能的神祇效果
 parent: deity
 label: 神槍手
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/gs_tripleaction.png) 神槍手

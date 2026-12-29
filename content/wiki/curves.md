@@ -3,7 +3,7 @@ title: 收益遞減
 group: 戰鬥機制
 order: 28
 summary: 各項加成的上限與曲線
-version: 2.14.0
+version: 2.14.1
 ---
 
 > [!NOTE]

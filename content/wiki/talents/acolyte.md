@@ -6,7 +6,7 @@ summary: 分支、前置與滿級效果
 parent: talents
 label: 服事
 cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
-version: 2.14.0
+version: 2.14.1
 ---
 
 ## 神聖
