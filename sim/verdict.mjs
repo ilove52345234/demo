@@ -9,7 +9,7 @@ const mine = {}; for (const r of ROUTES) { const text = read(`sim/builds/guide-$
 // 對照組：遠征噩夢（噩夢都過不了就看困難）通關率高 20 個百分點，或世界王積分高 1,500 分，算明顯更好
 export function compare(r) {
   const list = contrast.filter(x => x.id === r.id && x.skills[0] === r.main), base = list.find(x => x.skills.join() === r.skills.join()); if (!base) return { list: [], base: null };
-  const same = list.filter(x => x !== base && x.open === base.open && x.skills.filter(k => !r.skills.includes(k)).length === 1), king = x => x.world.reduce((a, b) => a + b, 0) / x.world.length;
+  const same = list.filter(x => x !== base && x.skills.filter(k => !r.skills.includes(k)).length === 1), king = x => x.world.reduce((a, b) => a + b, 0) / x.world.length;
   return { base, king, list: same.map(x => { const lv = rate(x.raid3) || rate(base.raid3) ? "raid3" : "raid2", raid = (rate(x[lv]) ?? 1) - (rate(base[lv]) ?? 1), score = king(x) - king(base); return { ...x, raid, score, good: raid >= .2 && score > -1500 || score >= 1500 && raid > -.2 }; }) };
 }
 const out = [];
@@ -40,12 +40,12 @@ ${why}
 
 ${log.length ? `### 修改紀錄\n\n| 日期 | 改了什麼 | 為什麼 | 結果 |\n|---|---|---|---|\n${log.map(h => `| ${h.date} | ${h.what} | ${h.why} | ${h.result} |`).join("\n")}\n\n` : ""}${c.list.length ? `### 換招對照
 
-其他都不變，只換掉最弱的一招，用同一批種子比較。遠征 4 場、世界王 2 場，種子和正式測試不同。
+其他都不變，只換一招，用同一批種子比較。遠征 4 場、世界王 2 場，種子和正式測試不同。
 
 | 換法 | 噩夢 | 困難 | 世界王積分 |
 |---|---:|---:|---:|
 | **不換（採用）** | ${Math.round(rate(c.base.raid3) * 4)}/4 | ${c.base.raid2 ? Math.round(rate(c.base.raid2) * 4) + "/4" : "不用測"} | ${n(c.king(c.base))} |
-${c.list.map(x => `| ${name(x.drop)} 換 ${name(x.add)} | ${Math.round(rate(x.raid3) * 4)}/4 | ${x.raid2 ? Math.round(rate(x.raid2) * 4) + "/4" : "不用測"} | ${n(c.king(x))} |`).join("\n")}
+${c.list.map(x => `| ${name(x.drop)} 換 ${name(x.add)}${x.open === c.base.open ? "" : "（開局沒有技能）"} | ${Math.round(rate(x.raid3) * 4)}/4 | ${x.raid2 ? Math.round(rate(x.raid2) * 4) + "/4" : "不用測"} | ${n(c.king(x))} |`).join("\n")}
 
 ` : ""}`;
     let t = read(path); const sub = (re, to) => { if (!re.test(t)) throw Error(path + " 找不到 " + re); t = t.replace(re, () => to); };

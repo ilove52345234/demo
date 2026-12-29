@@ -16,7 +16,9 @@ for (const r of ROUTES.filter(r => !pick.length || pick.includes(r.id))) {
   // 要讓出一格時，換掉對主力輸出幫助最小的一招；生存技保留
   const use = { ...r.use }, weak = r.skills.slice(1).filter(k => use[k] !== "生").sort((a, b) => (help[a] ?? 0) - (help[b] ?? 0))[0];
   const others = Object.keys(help).filter(k => k !== r.main && !r.skills.includes(k) && labs[k]?.eligible !== false).sort((a, b) => help[b] - help[a]).slice(0, 2);
-  const list = swap ? [[r.open ?? null, r.skills], ...others.map(k => [r.open ?? null, r.skills.map(x => x === (weak === r.open ? r.skills.slice(1).filter(y => use[y] !== "生" && y !== r.open).sort((a, b) => (help[a] ?? 0) - (help[b] ?? 0))[0] : weak) ? k : x)])] : [[null, base[r.id] ?? r.skills], ...usable.map(k => [k, (base[r.id] ?? r.skills).includes(k) ? base[r.id] ?? r.skills : (base[r.id] ?? r.skills).map(x => x === weak ? k : x)])];
+  // 為了開局技能換過招的路線：比「原本五招」和「把被換掉的招放回來、改換別的」
+  const before = base[r.id], gone = before?.find(k => !r.skills.includes(k)), free = r.skills.slice(1).filter(k => use[k] !== "生" && k !== r.open);
+  const list = swap && gone && r.open ? [[r.open, r.skills], [null, before], ...free.map(k => [r.open, r.skills.map(x => x === k ? gone : x)])] : swap ? [[r.open ?? null, r.skills], ...others.map(k => [r.open ?? null, r.skills.map(x => x === (weak === r.open ? r.skills.slice(1).filter(y => use[y] !== "生" && y !== r.open).sort((a, b) => (help[a] ?? 0) - (help[b] ?? 0))[0] : weak) ? k : x)])] : [[null, base[r.id] ?? r.skills], ...usable.map(k => [k, (base[r.id] ?? r.skills).includes(k) ? base[r.id] ?? r.skills : (base[r.id] ?? r.skills).map(x => x === weak ? k : x)])];
   for (const [open, skills] of list) if ((!bare || !open) && !done.has([r.id, open, skills].join())) queue.push({ r, labs, open, skills, drop: skills === r.skills ? null : r.skills.find(k => !skills.includes(k)) ?? null, add: skills.find(k => !r.skills.includes(k)) ?? null, gain: skills === r.skills ? 0 : (help[skills.find(k => !r.skills.includes(k))] ?? 0) - (help[r.skills.find(k => !skills.includes(k))] ?? 0) });
 }
 await probe.close(); const total = queue.length; console.log("待測", total);

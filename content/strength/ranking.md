@@ -17,7 +17,7 @@ version: 2.14.1
 
 | 名次 | 職業 | 主力 | DPS |
 |---:|---|---|---:|
-| 1 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 962 萬 |
+| 1 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 1,013 萬 |
 | 2 | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 888 萬 |
 | 3 | 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 653 萬 |
 | 4 | 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 312 萬 |
@@ -54,7 +54,7 @@ version: 2.14.1
 | 13 | 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 2,287 萬 |
 | 14 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 2,258 萬 |
 | 15 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 1,306 萬 |
-| 16 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 810 萬 |
+| 16 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 858 萬 |
 | 17 | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 390 萬 |
 
 ## 世界王皮里恩
@@ -66,8 +66,8 @@ version: 2.14.1
 |---:|---|---|---:|---:|---:|---:|
 | 1 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 75,429 | 134 萬 | 0.0 | 10/10 |
 | 2 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 75,409 | 122 萬 | 0.0 | 10/10 |
-| 3 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 74,980 | 97.4 萬 | 0.0 | 10/10 |
-| 4 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 74,976 | 170 萬 | 0.0 | 10/10 |
+| 3 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 75,247 | 190 萬 | 0.0 | 10/10 |
+| 4 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 74,980 | 97.4 萬 | 0.0 | 10/10 |
 | 5 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 74,351 | 100 萬 | 0.0 | 10/10 |
 | 6 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 73,513 | 123 萬 | 0.0 | 10/10 |
 | 7 | 賢者 | [火元素領域](../guides/sage-volcano.md) | 72,799 | 106 萬 | 0.0 | 10/10 |
@@ -87,7 +87,7 @@ version: 2.14.1
 | 名次 | 職業 | 主力 | 積分 | 真實 DPS | 平均死亡 | 全程存活 |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 75,538 | 137 萬 | 0.0 | 10/10 |
-| 2 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 74,811 | 179 萬 | 0.0 | 10/10 |
+| 2 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 75,187 | 193 萬 | 0.0 | 10/10 |
 | 3 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 74,628 | 104 萬 | 0.0 | 10/10 |
 | 4 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 74,612 | 97.4 萬 | 0.0 | 10/10 |
 | 5 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 73,818 | 116 萬 | 0.0 | 10/10 |
@@ -140,7 +140,7 @@ version: 2.14.1
 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 61,256 | 62,001 | 測試中 | 測試中 |  |
 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 75,409 | 73,818 | 測試中 | 測試中 | ✓ |
 | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 72,888 | 74,101 | 測試中 | 測試中 |  |
-| 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 74,976 | 74,811 | 測試中 | 測試中 | ✓ |
+| 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 75,247 | 75,187 | 測試中 | 測試中 | ✓ |
 | 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 66,081 | 66,101 | 測試中 | 測試中 |  |
 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 75,429 | 75,538 | 測試中 | 測試中 | ✓ |
 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 74,431 | 74,067 | 測試中 | 測試中 |  |
