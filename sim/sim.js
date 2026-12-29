@@ -226,10 +226,12 @@ SIM.arrange = (b, worth, must = () => false, ban = () => false) => {
 };
 
 // 搭檔實測：主力固定，逐一加入同職業的其他技能（含增益），看總輸出多多少；搭檔不點天賦、不升級，等於實戰「拿到就好」
-SIM.partners = async (job, gender, lab) => {
+SIM.partners = async (job, gender, lab, { cards = 15, one = 300, many = 90 } = {}) => {
   const t0 = performance.now(), c = catalog(job, gender), weapon = c.items.weapon.find(w => w.id === lab.weapon), b = { ...SIM.labBuild(job, gender, lab.skill, weapon, lab.spec), talents: lab.talents, picks: lab.picks };
   const adv = c.tree.map(t => /^(advanced_\w+)\.mastery$/.exec(t.id)?.[1]).filter(Boolean), all = [...new Set([...G.VE(job, []).map(x => x.id), ...c.tree.map(t => t.learn).filter(Boolean), ...adv, ...G.glastAdvancement(SIM.hero({ job, gender, gear: [], talents: {}, stats: fitStats({ str: 1 }) }))?.skills ?? []])].filter(k => k !== lab.skill && G.we[k]);
-  const run = async extra => { const a = await SIM.practice(b, { picks: b.picks, secs: 300, extra }), d = await SIM.practice(b, { count: 40, picks: b.picks, secs: 90, extra, sturdy: true }); return [a.total, d.total]; };
+  // cards：主力升了幾張卡。一場打到 50 多級時主力約 45 張，其他四招都只有 1 級
+  const picks = Array.from({ length: cards }, (_, i) => b.picks[i % b.picks.length]);
+  const run = async extra => { const a = await SIM.practice(b, { picks, secs: one, extra }), d = await SIM.practice(b, { count: 40, picks, secs: many, extra, sturdy: true }); return [a.total, d.total]; };
   const base = await run([]), rows = []; for (const k of all) { try { const r = await run([k]); rows.push({ skill: k, name: G.we[k].name, buff: !isDamage(k), one: r[0] / base[0] - 1, many: r[1] / base[1] - 1 }); } catch (e) { rows.push({ skill: k, error: String(e).slice(0, 120) }); } }
   return { main: lab.skill, base, rows, ms: Math.round(performance.now() - t0) };
 };

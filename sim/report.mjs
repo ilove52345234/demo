@@ -1,6 +1,6 @@
 // 把量測結果寫成網站內容：node sim/report.mjs [--check]
 // 一、content/strength/ranking.md 整頁重寫  二、攻略裡 strength:start 到 strength:end 之間重寫
-import { readdirSync, readFileSync, writeFileSync } from "node:fs"; import { createHash } from "node:crypto"; import { fileURLToPath } from "node:url";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"; import { createHash } from "node:crypto"; import { fileURLToPath } from "node:url";
 import { LEVELS, better as four, rank, summarize } from "../lib/strength.js"; import { JOBS } from "./jobs.mjs"; import { ROUTES } from "./routes.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFileSync(root + p, "utf8"), date = new Date().toLocaleDateString("sv");
 const version = readdirSync(root + "sim/results").filter(f => /^\d.*\.jsonl$/.test(f)).map(f => f.slice(0, -6)).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).at(-1);
@@ -36,7 +36,7 @@ version: ${version}
 > [!IMPORTANT]
 > 這是電腦走位的模擬結果，不是玩家實測。每個職業取兩篇攻略中較強的一篇，**名次會隨配置和操作改變**。測法見[模擬測試方法](methods.md)。
 
-所有職業都是 Lv 99、JOB 100、全身 T4、精煉 +4。${BASIS}。
+${existsSync(root + "sim/redo.txt") ? "> [!WARNING]\n> " + read("sim/redo.txt").trim() + "\n\n" : ""}所有職業都是 Lv 99、JOB 100、全身 T4、精煉 +4。${BASIS}。
 
 ## 技能模擬：單體
 
@@ -73,7 +73,7 @@ const analyse = (e, r, id) => {
 };
 const blockFor = g => { const l = listFor(g), { r } = pageOf(l), at = k => `**第 ${r[k][g.show]} 名**`, e = g; return `<!-- strength:start 由 sim/report.mjs 產生，不要手改 -->
 
-這篇和其他 ${total - 1} 個職業較強的攻略相比的名次。完整名單看[全職業強度排名](../strength/ranking.md)，測法看[模擬測試方法](../strength/methods.md)。
+${existsSync(root + "sim/redo.txt") ? "> [!WARNING]\n> " + read("sim/redo.txt").trim() + "\n\n" : ""}這篇和其他 ${total - 1} 個職業較強的攻略相比的名次。完整名單看[全職業強度排名](../strength/ranking.md)，測法看[模擬測試方法](../strength/methods.md)。
 
 | 項目 | 真實 DPS | 積分 | 平均死亡 | 通關 | 全職業名次 |
 |---|---:|---:|---:|---:|---:|
