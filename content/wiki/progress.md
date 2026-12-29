@@ -71,7 +71,7 @@ version: 2.14.0
 
 [天賦圖鑑](talents/index.md)
 
-[🌳 瀏覽所有天賦樹](http://127.0.0.1:53423/talents.html)
+[🌳 瀏覽所有天賦樹](https://unknown-ai-game.github.io/ro-survivors-github-page/talents.html)
 
 > [!NOTE]
 > 你可以在角色面板重置天賦。

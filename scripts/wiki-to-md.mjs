@@ -34,7 +34,7 @@ export async function wikiToMarkdown(assetBase) {
       const label = tidy(out); if (!label) return "";
       return `[${label}](wiki:${node.dataset.wkGo}${node.dataset.target ? "#" + node.dataset.target : ""})`;
     }
-    if (node.matches("a[href]")) return `[${tidy(out)}](${node.href})`;
+    if (node.matches("a[href]")) return `[${tidy(out)}](${node.href.replace(location.origin + "/", assetBase)})`;
     if (node.matches("b,strong")) return mark(out, "**");
     return out;
   }
