@@ -5,6 +5,7 @@ order: 12
 summary: 技能效果、天賦與寶石配方
 parent: skills
 label: 武僧
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen_dungeon.jpg
 version: 2.14.0
 ---
 

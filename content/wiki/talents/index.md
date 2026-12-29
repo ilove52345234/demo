@@ -3,6 +3,7 @@ title: 天賦圖鑑
 group: 角色養成
 order: 13
 summary: 分支、前置與滿級效果
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
 version: 2.14.0
 ---
 

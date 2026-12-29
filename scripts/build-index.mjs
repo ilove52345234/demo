@@ -2,20 +2,23 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkGuide, parsePage, searchRows, withoutCode } from "../lib/content.js";
+import { checkGuide, entryImages, parsePage, searchRows, withoutCode } from "../lib/content.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 const jobs = JSON.parse(await readFile(root + "jobs.json", "utf8")).map(job => job.id);
 const files = (await readdir(root, { recursive: true })).filter(file => file.endsWith(".md")).sort();
+const images = {}, all = new Set(await readdir(root, { recursive: true }));
 const pages = [], rows = [], errors = [], anchors = new Map(), links = [];
 for (const file of files) {
   const page = parsePage(await readFile(root + file, "utf8")), id = file.replace(/(\/index)?\.md$/, "");
   if (!page.meta.title) errors.push(`${file}：檔頭缺少 title`);
   if (file.startsWith("guides/")) errors.push(...checkGuide(page, jobs).map(text => `${file}：${text}`));
   anchors.set(file, new Set([...page.body.matchAll(/<a id="([^"]+)">/g)].map(m => m[1])));
-  for (const [, link] of withoutCode(page.body).matchAll(/\]\((?!https?:|mailto:)([^)\s]+)\)/g)) links.push([file, link]);
+  for (const [, link] of withoutCode(page.body).matchAll(/(?<!!\[[^\]]*)\]\((?!https?:|mailto:)([^)\s]+)\)/g)) links.push([file, link]);
   if (/\\\]\([^)\s]+\)/.test(withoutCode(page.body))) errors.push(`${file}：有連結的方括號沒有成對`);
   if (/\]\(https?:\/\/(127\.|localhost)/.test(withoutCode(page.body))) errors.push(`${file}：連結指向本機網址`);
+  for (const [, src] of withoutCode(page.body).matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)) if (!all.has(posix.join(posix.dirname(file), src))) errors.push(`${file}：圖片不存在 ${src}`);
+  for (const [anchor, src] of Object.entries(entryImages(page.body))) images[`${id}@${anchor}`] = /^https?:/.test(src) ? src : "content/" + posix.join(posix.dirname(file), src);
   pages.push({ id, file, ...page.meta });
   rows.push(...searchRows(page.body).map(row => ({ page: id, ...row, title: row.title || page.meta.title })));
 }
@@ -26,5 +29,6 @@ for (const [file, link] of links) {
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 await writeFile(root + "index.json", JSON.stringify(pages));
+await writeFile(root + "images.json", JSON.stringify(images));
 await writeFile(root + "search.json", JSON.stringify(rows));
 console.log(`${pages.length} 頁、${rows.length} 筆搜尋條目、${links.length} 個連結，全部通過`);

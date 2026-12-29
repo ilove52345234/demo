@@ -45,6 +45,19 @@ marked.use({ extensions: [{ name: "cjkStrong", level: "inline", start: src => sr
   if (m) return { type: "cjkStrong", raw: m[0], tokens: this.lexer.inlineTokens(m[1]) };
 }, renderer(token) { return `<strong>${this.parser.parseInline(token.tokens)}</strong>`; } }] });
 
+// 攻略裡連到百科條目的文字，自動在前面放上該條目的圖
+let images;
+async function addIcons(holder) {
+  images ??= load("content/images.json").then(r => r.json());
+  const map = await images;
+  for (const a of holder.querySelectorAll('a[href^="#/wiki/"]')) {
+    const src = map[decodeURIComponent(a.getAttribute("href").slice(2))];
+    if (!src || a.querySelector("img")) continue;
+    const kind = src.includes("/cards/") ? "card" : src.includes("/stages/") ? "map" : src.startsWith("content/") ? "mob" : "item";
+    a.prepend(el("img", { src, alt: "", className: "ico " + kind })); a.classList.add("with-ico");
+  }
+}
+
 const MARKS = { NOTE: "說明", TIP: "建議", WARNING: "注意", IMPORTANT: "重點" };
 async function showPage(page, anchor, ticket) {
   const { meta, body } = parsePage(await (await load("content/" + page.file)).text());
@@ -58,6 +71,14 @@ async function showPage(page, anchor, ticket) {
     const [path, hash] = href.split("#"), file = path ? new URL(path, "http://x/" + page.file).pathname.slice(1) : page.file, target = byFile.get(decodeURIComponent(file));
     if (target) a.href = route(target.id, hash && decodeURIComponent(hash));
   }
+  for (const img of holder.querySelectorAll("img")) {
+    const src = img.getAttribute("src");
+    if (!/^https?:/.test(src)) img.src = "content/" + new URL(src, "http://x/" + page.file).pathname.slice(1);
+    if (src.includes("/assets/stages/")) img.className = "cover"; else if (src.includes("/assets/cards/")) img.className = "card"; else if (!/^https?:/.test(src)) img.className = "mob";
+  }
+  holder.querySelectorAll("td").forEach(td => { if (td.querySelector("img") && !td.textContent.trim()) td.className = "pic"; });
+  if (page.id.startsWith("guides/")) { holder.classList.add("guide-page"); await addIcons(holder); }
+  if (ticket !== turn) return;
   for (const quote of holder.querySelectorAll("blockquote")) {
     const first = quote.querySelector("p"), kind = first?.textContent.match(/^\[!(\w+)\]/)?.[1];
     if (!MARKS[kind]) continue;
@@ -72,7 +93,9 @@ async function showPage(page, anchor, ticket) {
     input.addEventListener("input", () => { const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const row of rows) { row.hidden = !words.every(w => row.textContent.toLowerCase().includes(w)); n += !row.hidden; } count.textContent = `${n} 筆`; });
     wrap.before(el("div", { className: "filter" }, input, count));
   }
-  const parts = [el("h1", { textContent: meta.title }), el("p", { className: "lead", textContent: meta.summary })];
+  const guide = page.id.startsWith("guides/");
+  const parts = [el("div", { className: meta.cover ? "hero" : "" }, guide ? icon(job.get(meta.job).icon) : null, el("div", {}, el("h1", { textContent: meta.title }), el("p", { className: "lead", textContent: meta.summary })))];
+  if (meta.cover) parts[0].style.setProperty("--art", `url("${meta.cover.replace(/["\\]/g, "")}")`);
   if (page.id.startsWith("guides/")) parts.push(el("dl", { className: "facts" }, ...[["職業", job.get(meta.job).name], ["流派", meta.build], ["適合", meta.modes.join("、")], ["五招", meta.skills.join("、")], ["遊戲版本", meta.version], ["更新", meta.updated], ["作者", meta.author], ["狀態", meta.status]].map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })))));
   const family = page.parent ?? page.id.replace(/^wiki\//, ""), siblings = wiki.filter(p => p.parent === family);
   if (siblings.length && page.id.startsWith("wiki/")) {

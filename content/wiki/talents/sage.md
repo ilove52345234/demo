@@ -5,6 +5,7 @@ order: 13
 summary: 分支、前置與滿級效果
 parent: talents
 label: 賢者
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
 version: 2.14.0
 ---
 

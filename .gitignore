@@ -3,4 +3,5 @@ node_modules/
 .env*
 content/index.json
 content/search.json
+content/images.json
 _site/

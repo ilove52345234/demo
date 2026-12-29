@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { checkGuide, GUIDE_SECTIONS, parsePage, search, searchRows } from "../lib/content.js";
+import { checkGuide, entryImages, GUIDE_SECTIONS, parsePage, search, searchRows } from "../lib/content.js";
 
 const template = await readFile(new URL("../templates/guide.md", import.meta.url), "utf8");
 const jobs = JSON.parse(await readFile(new URL("../content/jobs.json", import.meta.url))).map(j => j.id);
@@ -25,4 +25,8 @@ test("搜尋：表格列有自己的條目，名稱完全相同排第一", () =>
   assert.deepEqual(search(rows, "雪熊").map(r => r.anchor), ["2", "1"]);
   assert.deepEqual(search(rows, "雪熊 vit").map(r => r.anchor), ["1"]);
   assert.deepEqual(search(rows, "  "), []);
+});
+test("條目圖片：表格列、標題與標題下一張圖都認得，沒有圖的不亂配", () => {
+  const md = '<a id="a"></a>\n\n### ![](a.png) 甲\n\n<a id="b"></a>\n\n## 乙\n\n![](b.jpg)\n\n<a id="c"></a>\n\n## 丙\n\n文字\n\n![](x.png)\n\n| ![](d.png) | <a id="d"></a><a id="e"></a>**丁** |';
+  assert.deepEqual(entryImages(md), { a: "a.png", b: "b.jpg", d: "d.png", e: "d.png" });
 });

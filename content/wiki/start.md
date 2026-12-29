@@ -3,6 +3,7 @@ title: 怎麼玩
 group: 冒險入門
 order: 2
 summary: 一局遊戲的循環
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prontera.jpg
 version: 2.14.0
 ---
 

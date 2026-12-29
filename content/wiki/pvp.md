@@ -3,6 +3,7 @@ title: PvP 送怪戰與 PK 場
 group: 南門與公會
 order: 31
 summary: 1v1、2v2 角色裝備戰
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/orc_village.jpg
 version: 2.14.0
 ---
 

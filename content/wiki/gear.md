@@ -3,6 +3,7 @@ title: 裝備與精煉
 group: 裝備與收藏
 order: 21
 summary: 階級、詞綴、卡片、鐵匠
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sewer.jpg
 version: 2.14.0
 ---
 

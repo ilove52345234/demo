@@ -3,6 +3,7 @@ title: 普隆德拉公會戰
 group: 南門與公會
 order: 33
 summary: 攻城配置、華麗金屬與戰功
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
 version: 2.14.0
 ---
 

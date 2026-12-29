@@ -3,6 +3,7 @@ title: 各職業神祇
 group: 角色養成
 order: 16
 summary: 每個技能的神祇效果
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
 version: 2.14.0
 ---
 

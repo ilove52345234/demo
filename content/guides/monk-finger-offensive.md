@@ -2,6 +2,7 @@
 title: 武僧：彈指神通（疾風拳套）
 job: monk
 build: 疾風彈指
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/tur_dun01.jpg
 summary: 用拳套和多顆氣彈清怪、打王，一套天賦與裝備通用單人和世界王。
 modes: [單人遠征, 世界王蟻后, 副本王皮里恩]
 skills: [彈指神通, 天使之賜福, 爆氣, 浸透勁, 金剛不壞]
@@ -173,9 +174,9 @@ status: 完成
 
 | 格位 | 拿 |
 |---|---|
-| 藥水 | 傷害藥水 |
-| 秘藥 | 爆擊傷害秘藥 |
-| 祝福 | 傷害祝福 |
+| 藥水 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/runitems/p_dmg.png) 傷害藥水 |
+| 秘藥 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/runitems/e_critdmg.png) 爆擊傷害秘藥 |
+| 祝福 | ![](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/runitems/b_dmg.png) 傷害祝福 |
 | 料理 | STR 料理 |
 | 神器 | 戰爭、處刑、折磨都可以 |
 
@@ -185,17 +186,17 @@ status: 完成
 
 | 部位 | 裝備 | 卡片 | 寶石 ×2 |
 |---|---|---|---|
-| 武器 | [鷹爪拳套](../wiki/equip/weapon.md#1812) | [深淵騎士](../wiki/cards/weapon.md#4140) ×3＋[米洛斯](../wiki/cards/weapon.md#4126) | STR（祖母綠） |
-| 盾牌 | [鏡盾](../wiki/equip/shield.md#2107) | [獸人戰士](../wiki/cards/shield.md#4066)＋[黃金蟲](../wiki/cards/shield.md#4128) | STR（祖母綠） |
-| 頭上 | [小惡魔帽](../wiki/equip/head_top.md#5038) | [馬爾杜克](../wiki/cards/headgear.md#4112)＋[樹精](../wiki/cards/headgear.md#4010) | 爆擊傷害（黃玉） |
-| 頭中 | [哥布靈首領面具](../wiki/equip/head_mid.md#5090) | 馬爾杜克＋樹精 | 爆擊傷害（黃玉） |
-| 頭下 | [煙斗](../wiki/equip/head_low.md#2268) | 馬爾杜克＋樹精 | 爆擊傷害（黃玉） |
-| 盔甲 | [剪裁服裝](../wiki/equip/armor.md#2367) | [天使波利](../wiki/cards/armor.md#4054) ×2 | STR（祖母綠） |
-| 披風 | [伯爵斗篷](../wiki/equip/garment.md#2507) | [巨大白幽靈](../wiki/cards/garment.md#4303) ×2 | STR（祖母綠） |
-| 鞋子 | [迪塔樂長靴](../wiki/equip/shoes.md#2418) | [邪骸戰士長](../wiki/cards/shoes.md#4221) ×2 | STR（祖母綠） |
-| 飾品 ×2 | [共鳴戒指](../wiki/equip/acc.md#2679) | [俄塞里斯](../wiki/cards/accessory.md#4144) ×2 | 彈指神通冷卻（黃水晶） |
+| 武器 | [鷹爪拳套](../wiki/equip/weapon.md#1812) | [深淵騎士](../wiki/cards/weapon.md#4140) ×3＋[米洛斯](../wiki/cards/weapon.md#4126) | STR ![祖母綠](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_g.png) 祖母綠 |
+| 盾牌 | [鏡盾](../wiki/equip/shield.md#2107) | [獸人戰士](../wiki/cards/shield.md#4066)＋[黃金蟲](../wiki/cards/shield.md#4128) | STR ![祖母綠](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_g.png) 祖母綠 |
+| 頭上 | [小惡魔帽](../wiki/equip/head_top.md#5038) | [馬爾杜克](../wiki/cards/headgear.md#4112)＋[樹精](../wiki/cards/headgear.md#4010) | 爆擊傷害 ![黃玉](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_o.png) 黃玉 |
+| 頭中 | [哥布靈首領面具](../wiki/equip/head_mid.md#5090) | [馬爾杜克](../wiki/cards/headgear.md#4112)＋[樹精](../wiki/cards/headgear.md#4010) | 爆擊傷害 ![黃玉](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_o.png) 黃玉 |
+| 頭下 | [煙斗](../wiki/equip/head_low.md#2268) | [馬爾杜克](../wiki/cards/headgear.md#4112)＋[樹精](../wiki/cards/headgear.md#4010) | 爆擊傷害 ![黃玉](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_o.png) 黃玉 |
+| 盔甲 | [剪裁服裝](../wiki/equip/armor.md#2367) | [天使波利](../wiki/cards/armor.md#4054) ×2 | STR ![祖母綠](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_g.png) 祖母綠 |
+| 披風 | [伯爵斗篷](../wiki/equip/garment.md#2507) | [巨大白幽靈](../wiki/cards/garment.md#4303) ×2 | STR ![祖母綠](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_g.png) 祖母綠 |
+| 鞋子 | [迪塔樂長靴](../wiki/equip/shoes.md#2418) | [邪骸戰士長](../wiki/cards/shoes.md#4221) ×2 | STR ![祖母綠](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_g.png) 祖母綠 |
+| 飾品 ×2 | [共鳴戒指](../wiki/equip/acc.md#2679) | [俄塞里斯](../wiki/cards/accessory.md#4144) ×2 | 彈指神通冷卻 ![黃水晶](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/icons/jewel_y.png) 黃水晶 |
 
-寵物用哥布靈首領，配件用漂亮徽章。
+寵物用[哥布靈首領](../wiki/monsters.md#goblin_leader)，配件用漂亮徽章。
 
 ### 詞條優先順序
 
@@ -235,13 +236,13 @@ status: 完成
 
 ### 2. 再換畢業卡
 
-| 卡片 | 去哪裡 | 頭目時間 |
-|---|---|---|
-| **深淵騎士 ×3（最優先）** | [克雷斯特漢姆古城](../wiki/stages.md#glast_heim) | 6:00 |
-| 邪骸戰士長 ×2 | [克雷斯特漢姆古城](../wiki/stages.md#glast_heim)、[斐揚洞穴](../wiki/stages.md#payon_cave) | 3:00 |
-| 哥布靈王 ×2 | [哥布靈王座](../wiki/stages.md#goblin_throne) | 開場就出現 |
-| 巨大白幽靈 ×2 | [古城騎士團 1 樓](../wiki/stages.md#gl_knt01) | 3:00 |
-| 俄塞里斯 ×4 | [夢羅克金字塔](../wiki/stages.md#pyramid) | 9:00 |
+| 卡片 | 打誰 | 去哪裡 | 出現時間 |
+|---|---|---|---|
+| **最優先**：[深淵騎士](../wiki/cards/weapon.md#4140) ×3 | [深淵騎士](../wiki/monsters.md#abysmal_knight) | [克雷斯特漢姆古城](../wiki/stages.md#glast_heim) | 6:00 |
+| [邪骸戰士長](../wiki/cards/shoes.md#4221) ×2 | [邪骸戰士長](../wiki/monsters.md#skeleton_general) | [克雷斯特漢姆古城](../wiki/stages.md#glast_heim)<br>[斐揚洞穴](../wiki/stages.md#payon_cave) | 3:00 |
+| [哥布靈王](../wiki/cards/shoes.md#300297) ×2 | [哥布靈王](../wiki/monsters.md#goblin_king) | [哥布靈王座](../wiki/stages.md#goblin_throne) | 開場就出現 |
+| [巨大白幽靈](../wiki/cards/garment.md#4303) ×2 | [巨大白幽靈](../wiki/monsters.md#whisper_boss) | [古城騎士團 1 樓](../wiki/stages.md#gl_knt01) | 3:00 |
+| [俄塞里斯](../wiki/cards/accessory.md#4144) ×4 | [俄塞里斯](../wiki/monsters.md#osiris) | [夢羅克金字塔](../wiki/stages.md#pyramid) | 9:00 |
 
 古城一趟能同時刷邪骸戰士長和深淵騎士。
 
@@ -249,9 +250,9 @@ status: 完成
 
 | 地圖 | 能拿到 |
 |---|---|
-| [烏龜島](../wiki/stages.md#tur_dun01) | 鷹爪拳套（6:00 風靈龜） |
-| [活體實驗研究所地下 1 樓](../wiki/stages.md#biolab_b1) | 鷹爪拳套（6:00 闇●祭司）、剪裁服裝、伯爵斗篷、迪塔樂長靴、共鳴戒指 |
-| [古城騎士團 1 樓](../wiki/stages.md#gl_knt01) | 剪裁服裝、伯爵斗篷、迪塔樂長靴、共鳴戒指 |
+| [烏龜島](../wiki/stages.md#tur_dun01) | [鷹爪拳套](../wiki/equip/weapon.md#1812)（6:00 風靈龜） |
+| [活體實驗研究所地下 1 樓](../wiki/stages.md#biolab_b1) | [鷹爪拳套](../wiki/equip/weapon.md#1812)（6:00 闇●祭司）、[剪裁服裝](../wiki/equip/armor.md#2367)、[伯爵斗篷](../wiki/equip/garment.md#2507)、[迪塔樂長靴](../wiki/equip/shoes.md#2418)、[共鳴戒指](../wiki/equip/acc.md#2679) |
+| [古城騎士團 1 樓](../wiki/stages.md#gl_knt01) | [剪裁服裝](../wiki/equip/armor.md#2367)、[伯爵斗篷](../wiki/equip/garment.md#2507)、[迪塔樂長靴](../wiki/equip/shoes.md#2418)、[共鳴戒指](../wiki/equip/acc.md#2679) |
 
 祖母綠由 T3 以上地圖的小頭目與 MVP 掉落，其他寶石可以找珠寶商做。
 
@@ -265,6 +266,8 @@ status: 完成
 - **紫色預警圈一定要離開。**
 
 ### 世界王
+
+適用 [蟻后](../wiki/monsters.md#maya) 與 [皮里恩](../wiki/monsters.md#phreeoni)。
 
 - **一開場就進場。** 積分按時間累積且有上限，晚進場的分數補不回來。
 - **選卡要快。** 打蟻后時，選卡不會暫停戰鬥。
@@ -313,4 +316,5 @@ status: 完成
 
 ## 更新紀錄
 
+- 2026-12-29：補上圖示，畢業卡加上要打的頭目。
 - 2026-12-29：第一版。改用拳套與疾風天賦，並用 2.14.0 版重新模擬。

@@ -9,11 +9,26 @@ export async function wikiToMarkdown(assetBase) {
   const isGone = node => node.matches?.(SKIP);
   const anchor = key => key.replace(/[^\w-]+/g, "-");
   let keys;
+  const faces = new Map();
 
   const image = node => {
     const src = node.getAttribute("src") ?? "";
-    return src.startsWith("assets/") ? `![](${assetBase}${src})` : "";
+    if (src.startsWith("assets/")) return `![](${assetBase}${src})`;
+    if (!src.startsWith("data:image/png")) return "";
+    // 頭像由遊戲即時裁切，沒有固定網址，存成小圖檔
+    if (!faces.has(src)) faces.set(src, node.closest(".wk-creature")?.dataset.wkKey.split(" ")[0] ?? `face-${faces.size}`);
+    return `![](wikiface:${faces.get(src)})`;
   };
+  const art = node => (node?.style.getPropertyValue("--art") ?? "").match(/assets\/stages\/[\w-]+\.jpg/)?.[0];
+  // 頭像要先放進頁面，遊戲載入完才會換成真正的圖
+  async function loadFaces() {
+    const stage = document.createElement("div"); stage.style.cssText = "position:fixed;left:-9999px";
+    for (const page of sections) if (["monsters", "pets", "plaza", "stages", "gear", "jewels", "start"].includes(page.id)) stage.insertAdjacentHTML("beforeend", page.render());
+    document.body.append(stage);
+    const waiting = () => [...stage.querySelectorAll('img[src^="data:image/svg"]')];
+    for (let i = 0; i < 240 && waiting().length; i++) await new Promise(done => setTimeout(done, 250));
+    const left = waiting().length; stage.remove(); return left;
+  }
   const mark = (text, sign) => { const t = text.trim(); return !t ? "" : t.includes(sign) ? text : text.replace(t, () => sign + t + sign); };
   // 行內內容；區塊之間以 <br> 相接，才能放進表格
   function inline(node) {
@@ -57,15 +72,15 @@ export async function wikiToMarkdown(assetBase) {
   // 連續的同類條目合成一張表
   const ENTRY = [
     [".wk-gear", ["圖示", "名稱", "效果", "取得"], n => [line(n.querySelector("img")), anchors(n) + line(n.querySelector("b")), lines(n.querySelectorAll(".wk-star,.wk-nostar,.card-set")), line(n.querySelector("ul")) || lines(rest(n, "img,b,.wk-star,.wk-nostar,.card-set,ul").children)]],
-    [".wk-creature", ["魔物", "類型", "屬性", "弱點", "出沒地點", "掉落", "打法"], n => {
+    [".wk-creature", ["頭像", "魔物", "類型", "屬性", "弱點", "出沒地點", "掉落", "打法"], n => {
       const small = [...n.querySelectorAll(".wk-creature-head small")].map(line);
       const kind = { normal: "普怪", mini: "小頭目", mvp: "MVP" }[n.dataset.kind] ?? "";
-      return [anchors(n) + line(n.querySelector("b")), kind, small.filter(t => !t.startsWith("弱點")).join("<br>"), small.filter(t => t.startsWith("弱點")).join("").replace(/^弱點 · /, ""),
+      return [line(n.querySelector(".wk-creature-head img")), anchors(n) + line(n.querySelector("b")), kind, small.filter(t => !t.startsWith("弱點")).join("<br>"), small.filter(t => t.startsWith("弱點")).join("").replace(/^弱點 · /, ""),
         [...n.querySelectorAll(".wk-location,.wk-links:not(.wk-drops):not(:has(.wk-location))")].map(line).join("<br>"), links(n.querySelector(".wk-drops")) || line(n.querySelector(".wk-drops")), lines(n.querySelectorAll("p"))];
     }],
     [".wk-talent", ["圖示", "天賦", "位置", "條件", "效果"], n => [line(n.querySelector("img")), anchors(n) + line(n.querySelector("b")), line(n.querySelector("small:not(.wk-requires)")), line(n.querySelector(".wk-requires")), lines(n.querySelectorAll(":scope > div > div"))]],
-    [".wk-pet", ["圖示", "寵物", "取得", "加成"], n => [line(n.querySelector("img.wk-egg")), anchors(n) + line(n.querySelector("b")), line(rest(n.querySelector(".wk-pet-how"), "img")), lines([...n.children].filter(c => c.matches("small:not(.wk-pet-how)")))]],
-    [".wk-npc", ["NPC", "服務"], n => [anchors(n) + line(n.querySelector("b")), lines(n.querySelectorAll("small"))]],
+    [".wk-pet", ["圖示", "寵物", "取得", "加成"], n => [line(n.querySelector(".wk-pet-face img")) || line(n.querySelector("img.wk-egg")), anchors(n) + line(n.querySelector("b")), line(rest(n.querySelector(".wk-pet-how"), "img")), lines([...n.children].filter(c => c.matches("small:not(.wk-pet-how)")))]],
+    [".wk-npc", ["圖示", "NPC", "服務"], n => [line(n.querySelector(".wk-npc-face img")), anchors(n) + line(n.querySelector("b")), lines(n.querySelectorAll("small"))]],
     [".wk-ach", ["項目", "條件", "點數"], n => [anchors(n) + line(n.querySelector("b")), lines(n.querySelectorAll("small")), line(n.querySelector("strong"))]],
     [".wk-spawn", ["時間", "頭目", "備註"], n => [line(n.querySelector("time") ?? n.querySelector("b")), lines(n.querySelectorAll("button")), lines(n.querySelectorAll("small"))]],
   ];
@@ -123,7 +138,7 @@ export async function wikiToMarkdown(assetBase) {
     const head = "#".repeat(level) + " ", id = anchors(node), out = [];
     if (node.matches(".wk-map")) {
       const cover = node.querySelector(".wk-map-cover");
-      out.push(id, head + plain(cover.querySelector("b")), lines(cover.querySelectorAll("span,small")));
+      out.push(id, head + plain(cover.querySelector("b")), art(cover) ? `![${plain(cover.querySelector("b"))}](${assetBase}${art(cover)})` : "", lines(cover.querySelectorAll("span,small")));
       return [...out, ...blocks(node.querySelector(".wk-map-body"), level + 1)];
     }
     const title = node.querySelector(".wk-skill-head,.wk-deity-hd"), img = title.querySelector("img");
@@ -141,18 +156,20 @@ export async function wikiToMarkdown(assetBase) {
     return lost;
   }
 
+  const missingFaces = await loadFaces();
   const result = [];
   const finish = (page, pane, name, holder, extra = []) => {
     keys = [];
     const md = [...blocks(holder, 2), ...extra].join("\n\n");
-    result.push({ section: page.id, pane, name, chapter: page.name(), summary: page.sub(), md, keys, lost: missing(holder, md) });
+    result.push({ section: page.id, pane, name, chapter: page.name(), summary: page.sub(), md, keys, cover: cover(), lost: missing(holder, md) });
   };
+  let current; const cover = () => art(current?.querySelector(".wk-banner"));
   const label = tab => { const copy = tab.cloneNode(true); if (copy.children.length && copy.firstChild.nodeType === 3) copy.querySelectorAll("small").forEach(n => n.remove()); return tidy(copy.textContent); };
   for (const page of sections) {
     if (page.id === "home") continue;
     const holder = document.createElement("div");
     const render = () => { holder.innerHTML = page.render(); page.bind?.(holder); };
-    render();
+    render(); current = holder.cloneNode(true);
     // 職業起點的說明不屬於任何條目；試算器只有假輸入，不搬
     const clean = () => holder.querySelectorAll(".wk-calc,.wk-two,.wk-hit").forEach(n => { if (n.querySelector("input,select")) n.remove(); });
     const tabs = [...holder.querySelectorAll("[data-pane-tab]")].map(tab => [tab.dataset.paneTab, label(tab)]);
@@ -172,7 +189,7 @@ export async function wikiToMarkdown(assetBase) {
           const texts = [...box.querySelectorAll("p[data-md]")].map(p => p.dataset.md); keys = [];
           let at = 0; const md = blocks(box, 2).map(t => t === "§" ? texts[at++] : t).join("\n\n");
           box.querySelectorAll("p[data-md]").forEach(p => p.remove());
-          result.push({ section: page.id, pane: key, name, chapter: page.name(), summary: page.sub(), md, keys, lost: missing(box, md) });
+          result.push({ section: page.id, pane: key, name, chapter: page.name(), summary: page.sub(), md, keys, cover: cover(), lost: missing(box, md) });
         } else finish(page, key, name, pane().cloneNode(true));
       }
       continue;
@@ -191,5 +208,5 @@ export async function wikiToMarkdown(assetBase) {
     finish(page, "", page.name(), wrap);
     if (extra.length) { const last = result.at(-1); last.md = last.md.replace(/(## 互動曲線)/, () => "## 互動曲線\n\n" + extra.join("\n\n")); if (!last.md.includes("## 互動曲線")) last.md += "\n\n" + extra.join("\n\n"); }
   }
-  return { pages: result, groups };
+  return { pages: result, groups, missingFaces, faces: [...faces].map(([data, name]) => ({ name, data })) };
 }

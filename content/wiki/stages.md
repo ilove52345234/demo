@@ -3,6 +3,7 @@ title: 關卡圖鑑
 group: 遠征與活動
 order: 6
 summary: 解鎖條件、隊伍模式與頭目時間
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
 version: 2.14.0
 ---
 
@@ -11,6 +12,8 @@ version: 2.14.0
 <a id="prontera"></a>
 
 ## 普隆德拉原野
+
+![普隆德拉原野](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prontera.jpg)
 
 T1 · Lv 1–8 · 15:00<br>單人 · 組隊 · 快速組隊
 
@@ -30,6 +33,8 @@ T1 · Lv 1–8 · 15:00<br>單人 · 組隊 · 快速組隊
 
 ## 普隆德拉地下水道
 
+![普隆德拉地下水道](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sewer.jpg)
+
 T1 · Lv 9–12 · 11:00<br>單人 · 組隊
 
 **一般 · 波利之王 + GS 20**
@@ -46,6 +51,8 @@ T1 · Lv 9–12 · 11:00<br>單人 · 組隊
 <a id="sunken"></a>
 
 ## 失事輪
+
+![失事輪](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/sunken.jpg)
 
 T1 · Lv 13–15 · 13:00<br>單人 · 組隊 · 快速組隊
 
@@ -65,6 +72,8 @@ T1 · Lv 13–15 · 13:00<br>單人 · 組隊 · 快速組隊
 
 ## 柏伊亞嵐島
 
+![柏伊亞嵐島](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/byalan.jpg)
+
 T2 · Lv 16–20 · 15:00<br>單人 · 組隊
 
 **一般 · 海盜之王 + GS 110**
@@ -81,6 +90,8 @@ T2 · Lv 16–20 · 15:00<br>單人 · 組隊
 <a id="payon"></a>
 
 ## 斐揚森林
+
+![斐揚森林](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg)
 
 T2 · Lv 21–25 · 17:00<br>單人 · 組隊 · 快速組隊
 
@@ -99,6 +110,8 @@ T2 · Lv 21–25 · 17:00<br>單人 · 組隊 · 快速組隊
 
 ## 斐揚洞穴
 
+![斐揚洞穴](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg)
+
 T2 · Lv 26–30 · 17:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 虎王 + GS 165**
@@ -116,6 +129,8 @@ T2 · Lv 26–30 · 17:00<br>單人 · 組隊 · 快速組隊
 
 ## 普隆德拉城
 
+![普隆德拉城](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg)
+
 T2 · Lv 31–35<br>單人 · 組隊
 
 **劇情 · 月夜貓 + GS 185 + Job Lv 50**
@@ -131,6 +146,8 @@ T2 · Lv 31–35<br>單人 · 組隊
 <a id="geffen"></a>
 
 ## 吉芬原野
+
+![吉芬原野](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen.jpg)
 
 T3 · Lv 31–34 · 9:00<br>單人 · 組隊 · 快速組隊
 
@@ -152,6 +169,8 @@ T3 · Lv 31–34 · 9:00<br>單人 · 組隊 · 快速組隊
 
 ## 哥布靈營地
 
+![哥布靈營地](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/goblin_camp.jpg)
+
 T3 · Lv 34–37 · 9:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 犬妖首領 + GS 310**
@@ -169,6 +188,8 @@ T3 · Lv 34–37 · 9:00<br>單人 · 組隊 · 快速組隊
 
 ## 哥布靈王座
 
+![哥布靈王座](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/goblin_throne.jpg)
+
 T3 · Lv 37–40 · 9:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 哥布靈王 + GS 340**
@@ -184,6 +205,8 @@ T3 · Lv 37–40 · 9:00<br>單人 · 組隊 · 快速組隊
 <a id="pyramid"></a>
 
 ## 夢羅克金字塔
+
+![夢羅克金字塔](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/pyramid.jpg)
 
 T3 · Lv 41–44 · 12:00<br>單人 · 組隊 · 快速組隊
 
@@ -203,6 +226,8 @@ T3 · Lv 41–44 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 獸人村
 
+![獸人村](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/orc_village.jpg)
+
 T3 · Lv 44–48 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 俄塞里斯 + GS 400**
@@ -221,6 +246,8 @@ T3 · Lv 44–48 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 迷宮森林
 
+![迷宮森林](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/labyrinth.jpg)
+
 T3 · Lv 48–52 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 獸人英雄 + GS 430**
@@ -238,6 +265,8 @@ T3 · Lv 48–52 · 12:00<br>單人 · 組隊 · 快速組隊
 <a id="glast_heim"></a>
 
 ## 克雷斯特漢姆古城
+
+![克雷斯特漢姆古城](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/glast_heim.jpg)
 
 T3 · Lv 52–56 · 12:00<br>單人 · 組隊 · 快速組隊
 
@@ -259,6 +288,8 @@ T3 · Lv 52–56 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 吉芬地下密穴 2 樓
 
+![吉芬地下密穴 2 樓](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/geffen_dungeon.jpg)
+
 T4 · Lv 56–60 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 黑暗之王 + GS 490**
@@ -279,6 +310,8 @@ T4 · Lv 56–60 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 艾爾帕蘭鐘塔
 
+![艾爾帕蘭鐘塔](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/clock_tower.jpg)
+
 T4 · Lv 60–64 · 12:00<br>單人
 
 **一般 · 死靈 + GS 520**
@@ -298,6 +331,8 @@ T4 · Lv 60–64 · 12:00<br>單人
 <a id="biolab_b1"></a>
 
 ## 活體實驗研究所 地下1樓
+
+![活體實驗研究所 地下1樓](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/biolab_b1.jpg)
 
 T4 · Lv 64–68 · 12:00<br>單人
 
@@ -322,6 +357,8 @@ T4 · Lv 64–68 · 12:00<br>單人
 
 ## 古城騎士團 1 樓
 
+![古城騎士團 1 樓](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/gl_knt01.jpg)
+
 T4 · Lv 68–72 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 闇●獵人 + GS 580**
@@ -341,6 +378,8 @@ T4 · Lv 68–72 · 12:00<br>單人 · 組隊 · 快速組隊
 <a id="gl_prison1"></a>
 
 ## 古城監獄 2 樓
+
+![古城監獄 2 樓](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/gl_prison1.jpg)
 
 T4 · Lv 72–76 · 12:00<br>單人 · 組隊 · 快速組隊
 
@@ -362,6 +401,8 @@ T4 · Lv 72–76 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 人面獅身像 地下 5 樓
 
+![人面獅身像 地下 5 樓](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/in_sphinx5.jpg)
+
 T4 · Lv 76–84 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 艾斯恩魔女 + GS 650**
@@ -381,6 +422,8 @@ T4 · Lv 76–84 · 12:00<br>單人 · 組隊 · 快速組隊
 <a id="tur_dun01"></a>
 
 ## 烏龜島
+
+![烏龜島](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/tur_dun01.jpg)
 
 T4 · Lv 84–90 · 12:00<br>單人 · 組隊 · 快速組隊
 
@@ -402,6 +445,8 @@ T4 · Lv 84–90 · 12:00<br>單人 · 組隊 · 快速組隊
 
 ## 冰之洞窟
 
+![冰之洞窟](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/ice_dun03.jpg)
+
 T4 · Lv 90–95 · 12:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 烏龜將軍 + GS 730**
@@ -421,6 +466,8 @@ T4 · Lv 90–95 · 12:00<br>單人 · 組隊 · 快速組隊
 <a id="louyang"></a>
 
 ## 燈籠節
+
+![燈籠節](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/louyang.jpg)
 
 T2 · 建議 Lv 30+ · 17:00<br>單人 · 組隊 · 快速組隊
 
@@ -445,6 +492,8 @@ T2 · 建議 Lv 30+ · 17:00<br>單人 · 組隊 · 快速組隊
 
 ## 薑餅城雪夜祭
 
+![薑餅城雪夜祭](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/xmas.jpg)
+
 T4 · Lv 68–72 · 17:00<br>單人 · 組隊 · 快速組隊
 
 **一般 · 無門檻**
@@ -467,6 +516,8 @@ T4 · Lv 68–72 · 17:00<br>單人 · 組隊 · 快速組隊
 <a id="abyss_03"></a>
 
 ## 深淵湖地下洞穴
+
+![深淵湖地下洞穴](https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/abyss_03.jpg)
 
 T4 · Lv 76–80<br>大型遠征 1～5 人
 

@@ -3,6 +3,7 @@ title: 特殊副本、世界王與副本王
 group: 遠征與活動
 order: 9
 summary: 蟻后、皮里恩與 Ms008
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/ant_hell.jpg
 version: 2.14.0
 ---
 

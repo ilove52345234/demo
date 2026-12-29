@@ -3,6 +3,7 @@ title: 帳號與存檔
 group: 冒險入門
 order: 4
 summary: 訪客、雲端、備份與轉移
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/byalan.jpg
 version: 2.14.0
 ---
 

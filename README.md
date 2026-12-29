@@ -38,4 +38,4 @@ npm run import-wiki -- /path/to/ro-survivors-github-page
 
 ## 來源
 
-百科內容與圖示屬於 [RO Survivors](https://unknown-ai-game.github.io/ro-survivors-github-page/) 及其權利人，圖示直接引用遊戲網站，本 repo 不存放。`vendor/` 內為 marked（MIT）與 DOMPurify（MPL-2.0 或 Apache-2.0）。
+百科內容與圖示屬於 [RO Survivors](https://unknown-ai-game.github.io/ro-survivors-github-page/) 及其權利人，裝備、卡片、技能圖示與地圖直接引用遊戲網站；魔物頭像沒有固定網址，匯入時存成小圖放在 `content/wiki/images/`。`vendor/` 內為 marked（MIT）與 DOMPurify（MPL-2.0 或 Apache-2.0）。

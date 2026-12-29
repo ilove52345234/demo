@@ -3,6 +3,7 @@ title: 本局
 group: 戰鬥機制
 order: 25
 summary: 菁英怪、怪物群、寶箱與難度
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon.jpg
 version: 2.14.0
 ---
 

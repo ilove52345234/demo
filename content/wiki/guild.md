@@ -3,6 +3,7 @@ title: 公會
 group: 南門與公會
 order: 32
 summary: 創會、申請入會、等級與研發
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
 version: 2.14.0
 ---
 

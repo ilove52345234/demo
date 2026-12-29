@@ -3,6 +3,7 @@ title: 各部位卡片
 group: 裝備與收藏
 order: 20
 summary: 加成與掉落怪物
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/payon_cave.jpg
 version: 2.14.0
 ---
 

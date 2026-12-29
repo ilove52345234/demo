@@ -3,6 +3,7 @@ title: 季節活動
 group: 遠征與活動
 order: 8
 summary: 燈籠節與薑餅城雪夜祭
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/xmas.jpg
 version: 2.14.0
 ---
 

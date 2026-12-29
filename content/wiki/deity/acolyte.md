@@ -5,6 +5,7 @@ order: 16
 summary: 每個技能的神祇效果
 parent: deity
 label: 服事
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prt_castle.jpg
 version: 2.14.0
 ---
 

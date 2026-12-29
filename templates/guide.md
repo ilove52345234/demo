@@ -5,6 +5,7 @@ build: 流派簡稱
 summary: 一句話說明這套怎麼打、適合誰。
 modes: [單人遠征, 世界王蟻后]
 skills: [主力技能, 技能二, 技能三, 技能四, 技能五]
+cover: https://unknown-ai-game.github.io/ro-survivors-github-page/assets/stages/prontera.jpg
 version: 2.14.0
 updated: 2026-12-29
 author: 你的名字
@@ -32,6 +33,8 @@ status: 草稿
 
 共 150 點。由上往下點。沒有作用、只為了解鎖下一層的天賦，也要寫明。
 
+<!-- 連到百科條目時，圖示會自動出現，不用自己貼圖。 -->
+
 | 順序 | 天賦 | 點數 | 效果 | 為什麼點 |
 |---:|---|---:|---|---|
 | 1 | 天賦名稱 | 5 | 傷害 +15% | 理由 |
@@ -46,7 +49,7 @@ status: 草稿
 
 | 部位 | 裝備 | 卡片 | 寶石 |
 |---|---|---|---|
-| 武器 | 名稱 | 卡片 ×4 | STR |
+| 武器 | [鷹爪拳套](../wiki/equip/weapon.md#1812) | [深淵騎士](../wiki/cards/weapon.md#4140) ×4 | STR |
 
 ## 取得順序
 
