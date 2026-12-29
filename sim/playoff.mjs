@@ -1,0 +1,16 @@
+// 打王決選：木樁選出來的四招不一定最適合打王，把幾套候選拿去實際打，贏的才採用
+// node sim/playoff.mjs [--ids a,b] [--workers 4] [--apply]；結果寫 sim/results/playoff-2.14.1.jsonl
+// 候選：全輸出選出的四招、另外兩種分支的四招、重寫前的四招（卡片和素質都用全輸出那套）
+// 比世界王、副本王各 3 場的「真實 DPS × 世界王積分」；其他候選要高出 2% 以上才取代木樁選的那套
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs";
+const here = new URL("./", import.meta.url).pathname, arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; }, ids = (arg("--ids") ?? "").split(",").filter(Boolean), lines = f => existsSync(here + f) ? readFileSync(here + f, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)) : [], out = "results/playoff-2.14.1.jsonl", boss = lines("results/patch-boss-2.14.1.jsonl"), forged = lines("results/forge-2.14.1.jsonl");
+const done = new Set(lines(out).map(r => r.id + r.skills.join() + r.spec.join())), jobs = [], avg = l => l.reduce((a, b) => a + b, 0) / l.length;
+for (const r of ROUTES) { if (ids.length && !ids.includes(r.id)) continue; const b = boss.find(x => x.id === r.id), f = forged.find(x => x.id === r.id); if (!b) continue; const seen = new Set(), add = (tag, x) => { const k = [...x.skills].sort().join() + [...x.spec].sort().join(); if (seen.has(k)) return; seen.add(k); if (!done.has(r.id + x.skills.join() + x.spec.join())) jobs.push({ r, tag, x }); };
+  add("木樁最高", b.x); for (const s of f.sets.slice(1)) if (s.skills.length > 3) add("另一種分支", { ...b.x, spec: s.spec, skills: s.skills }); add("重寫前的四招", { ...b.x, spec: r.spec, skills: r.skills }); add("重寫前的四招", { ...b.x, spec: r.spec, skills: r.skills, open: r.open }); }
+const app = await boot(), t0 = Date.now(), total = jobs.length; let n = 0; console.log("待測", total);
+await Promise.all(Array.from({ length: +(arg("--workers") ?? 4) }, async () => { let s = await app.newPage(), used = 0;
+  while (jobs.length) { const { r, tag, x } = jobs.shift(), rows = []; let error = null;
+    for (const seed of [1009, 2018, 3027]) for (const mode of ["world", "dungeon"]) { if (error) break; if (++used > 12) { await s.close(); s = await app.newPage(); used = 1; } try { rows.push(await s.page.evaluate(async ([x, l, mode, seed]) => { const { build, check: c } = SIM.compose(x, l); if (!c.legal || c.missing || c.bad.length) throw Error("不合法"); const q = await SIM.play(build, { mode, seed }); return { mode, dps: Math.round(q.dps), score: Math.round(q.score), fallen: q.fallen }; }, [x, labsOf(r.job), mode, seed])); } catch (e) { error = String(e).slice(0, 160); } }
+    const rec = error ? { id: r.id, tag, spec: x.spec, skills: x.skills, error } : { id: r.id, tag, spec: x.spec, skills: x.skills, open: x.open, x, dps: Math.round(avg(rows.map(q => q.dps))), score: Math.round(avg(rows.filter(q => q.mode === "world").map(q => q.score))), fallen: rows.reduce((a, q) => a + q.fallen, 0) };
+    appendFileSync(here + out, JSON.stringify(rec) + "\n"); console.log(((Date.now() - t0) / 6e4).toFixed(1), "分", ++n, "/", total, r.id, tag, error ?? `DPS${Math.round(rec.dps / 1e4)}萬 積分${rec.score} 倒${rec.fallen}`, x.skills.slice(1).join(" ")); } await s.close(); }));
+await app.close();

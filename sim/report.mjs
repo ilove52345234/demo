@@ -8,7 +8,9 @@ const names = Object.fromEntries(JSON.parse(read("content/jobs.json")).map(j => 
 for (const f of readdirSync(root + "content/wiki/skills")) for (const [, id, rest] of read("content/wiki/skills/" + f).matchAll(/<a id="([^"]+)"><\/a>\s*(?:<a id="[^"]+"><\/a>\s*)*#+ (.+)/g)) skills[id.replace(/^[^-]+-/, "")] ??= [f, id, rest.replace(/!\[[^\]]*\]\([^)]*\)/g, "").trim()];
 const skill = (id, up) => skills[id] ? `[${skills[id][2]}](${up}wiki/skills/${skills[id][0]}#${skills[id][1]})` : id;
 const rows = read(`sim/results/${version}.jsonl`).split("\n").filter(Boolean).map(JSON.parse), entries = [];
-for (const f of readdirSync(root + "sim/builds").filter(f => /^guide-.*\.json$/.test(f))) { const text = read("sim/builds/" + f), b = JSON.parse(text), hash = createHash("sha1").update(text).digest("hex").slice(0, 8), mine = new Map(rows.filter(r => r.id === b.id && r.hash === hash && !r.error).map(r => [r.mode + r.seed, r])); if (mine.size) entries.push({ ...b, ...summarize([...mine.values()]) }); }
+// 每一波用自己的配置：BOSS 版在 builds/，單人版在 builds/solo/，遠征版在 builds/raid/，沒有就沿用 BOSS 版
+const stageOf = m => m === "top" ? "solo/" : m.startsWith("raid") ? "raid/" : "", hashOf = t => createHash("sha1").update(t).digest("hex").slice(0, 8);
+for (const f of readdirSync(root + "sim/builds").filter(f => /^guide-.*\.json$/.test(f))) { const text = read("sim/builds/" + f), b = JSON.parse(text), hash = Object.fromEntries(["", "solo/", "raid/"].map(d => [d, hashOf(existsSync(root + "sim/builds/" + d + f) ? read("sim/builds/" + d + f) : text)])), mine = new Map(rows.filter(r => r.id === b.id && r.hash === hash[stageOf(r.mode)] && !r.error).map(r => [r.mode + r.seed, r])); if (mine.size) entries.push({ ...b, ...summarize([...mine.values()]) }); }
 // 分批上線：某一項要全部攻略都跑滿正式場次才會排名，沒跑滿的寫「測試中」
 const FULL = { skill1: 3, skill40: 3, world: 10, dungeon: 10, top: 20 }, ready = Object.fromEntries(Object.entries(FULL).map(([k, n]) => [k, entries.length === ROUTES.length && entries.every(e => (e[k]?.n ?? 0) >= n)]));
 ready.raid = entries.length === ROUTES.length && entries.every(e => e.level < 0 ? !!e.raids[0] : e.raid.n >= 20);

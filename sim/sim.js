@@ -260,7 +260,7 @@ SIM.compose = (x, labs) => {
   // 開局技能會占一格，不在五招內的就不點
   b.talents = SIM.arrange(b, t => value[t.id], t => skills.includes(t.learn) || !!x.open && t.start?.skill === x.open, t => { if (t.start && !skills.includes(t.start.skill)) return true; const l = t.path?.split("."); return l && lines[l[0]] && l[1] !== lines[l[0]]; });
   const wear = { weapon: wid, ...!weapon.two && c.items.shield.some(d => d.id === 2107) ? { shield: 2107 } : {}, ...WEAR }, haste = c.jewels.y?.find(e => (e.skill ?? e.what) === main && e.utils?.includes("haste"));
-  const cardsFor = slot => slot === "weapon" ? kit.weapon : slot === "shield" ? [4066, 4128] : slot.startsWith("head") ? kit.head : slot === "armor" ? kit.armor : slot === "garment" ? kit.garment : slot === "shoes" ? kit.shoes : x.acc ?? [4144, 4144];
+  const mine = x.cards ?? {}, cardsFor = slot => mine[slot] ?? mine[slot.replace(/_.*|\d/g, "")] ?? (slot === "weapon" ? kit.weapon : slot === "shield" ? [4066, 4128] : slot.startsWith("head") ? kit.head : slot === "armor" ? kit.armor : slot === "garment" ? kit.garment : slot === "shoes" ? kit.shoes : x.acc ?? [4144, 4144]);
   b.gear = Object.entries(wear).map(([slot, id]) => { const d = c.items[slot].find(y => y.id === id); if (!d) throw Error(slot + " 不能穿 " + id); const gem = G.tx("g", d.kind) ? `g.${kit.attrs[0]}.2` : G.tx("o", d.kind) ? "o.critDmg.2" : haste ? `y.${main}.haste.2` : `b.${G.fw.b[0]}.2`;
     return [slot, id, 4, 5, d.refine ? 4 : 0, [[kit.attrs[0], a.v[kit.attrs[0]]], [kit.attrs[1], a.v[kit.attrs[1]]], [kit.offense, a.v[kit.offense]], ["hp", a.v.hp], ["skill", RULE.skillAffix, main]], cardsFor(slot).slice(0, d.holes), Array(c.holes).fill(gem)]; });
   b.picks = ownLab.picks; const use = SIM.usable(b), bad = skills.filter(k => !use.pool.includes(k) && !use.starts.includes(k)), h = SIM.hero(b);
@@ -378,10 +378,10 @@ SIM.battle = async (b, { punch: o_punch = true, shot = 150, mode, seed, secs = 6
 // 世界王倒下後從 1 級重新進場，扣掉 10 秒真實時間
 SIM.play = async (b, o) => {
   if (!SIM.SCENES[o.mode].hunt) { const r = await SIM.battle(b, o); return { ...r, deaths: r.revives + (r.win ? 0 : r.dead ? 1 : 0), dps: r.damage / Math.max(1, r.time) }; }
-  let offset = 0, first = null; const sum = { score: 0, raw: 0, damage: 0, boss: 0, deaths: 0, ms: 0 };
+  let offset = 0, first = null; const sum = { score: 0, raw: 0, damage: 0, boss: 0, deaths: 0, fallen: 0, ms: 0 };
   while (offset < 596) {
     const r = await SIM.battle(b, { ...o, offset, secs: 600 - offset, seed: o.seed + sum.deaths * 7919 }); first ??= r;
-    for (const k of ["score", "raw", "damage", "boss", "ms"]) sum[k] += r[k]; sum.deaths += r.revives; if (r.stuck) first.stuck = r.stuck; if (!r.dead) break; sum.deaths++; offset += r.time + 20;
+    for (const k of ["score", "raw", "damage", "boss", "ms"]) sum[k] += r[k]; sum.deaths += r.revives; if (r.stuck) first.stuck = r.stuck; if (!r.dead) break; sum.deaths++; sum.fallen++; offset += r.time + 20;
   }
   return { ...first, ...sum, win: sum.deaths === 0, dps: sum.damage / 600 };
 };
@@ -432,4 +432,13 @@ SIM.trial = async (b, seed) => { let sum = 0; const by = {}; for (const mode of 
 
 // 官方技能測試：300 秒、15 張普通升級卡、五格普通品質 +10 道具，頭目換成波利，屬性不改
 SIM.official = async (b, count, seed, sturdy = false) => { const r = await SIM.practice(b, { sturdy, count, picks: b.picks, secs: 300, seed, items: { potion: "p_dmg", elixir: "e_dmg", blessing: "b_dmg", dish: "d_" + b.attrs[0], deity: "g_war" } }); return { win: true, deaths: 0, dps: r.dps, damage: r.total, kills: r.kills, time: 300, picks: r.picks.length, ms: r.ms }; };
+
+// ---- 先全輸出，再補生存 ----
+// 一律在「主力 45 張卡、其他四招 1 級」的條件下量輸出；回傳 [單體每秒, 群體每秒]，配置不合法時回傳 null
+SIM.kitAttrs = k => KITS[k].attrs;
+SIM.lateValue = async (x, labs, one = 300, many = 45) => {
+  let r; try { r = SIM.compose(x, labs); } catch { return null; } const { build: b, check } = r; if (!check.legal || check.missing || check.bad.length) return null;
+  const picks = Array.from({ length: 45 }, (_, i) => b.picks[i % b.picks.length]), extra = b.skills.slice(1), y = await SIM.practice(b, { picks, secs: one, extra }), z = await SIM.practice(b, { count: 40, picks, secs: many, extra, sturdy: true });
+  return [y.total / one, z.total / many];
+};
 })();

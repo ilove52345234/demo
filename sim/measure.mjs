@@ -8,7 +8,8 @@ const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ?
 const repo = process.env.GAME_REPO ?? fileURLToPath(new URL("../../ro-survivors-github-page", import.meta.url)), version = JSON.parse(readFileSync(repo.replace(/\/?$/, "/") + "ro-survivors-frontend-2026-12-02/release.json", "utf8")).version;
 mkdirSync(here + "results", { recursive: true }); const out = here + `results/${version}.jsonl`;
 const ids = arg("ids", readdirSync(here + "builds").filter(f => /^guide-.*\.json$/.test(f)).map(f => f.slice(0, -5)).join()).split(",");
-const builds = Object.fromEntries(ids.map(id => { const text = readFileSync(here + `builds/${id}.json`, "utf8"); return [id, { ...JSON.parse(text), hash: createHash("sha1").update(text).digest("hex").slice(0, 8) }]; }));
+// 單人、遠征各有補過生存的版本，放在 builds/solo、builds/raid；沒有就沿用 BOSS 版
+const stage = m => m === "top" ? "solo/" : m.startsWith("raid") ? "raid/" : "", builds = Object.fromEntries(ids.map(id => [id, Object.fromEntries(["", "solo/", "raid/"].map(d => { const f = here + `builds/${d}${id}.json`, text = readFileSync(existsSync(f) ? f : here + `builds/${id}.json`, "utf8"); return [d, { ...JSON.parse(text), hash: createHash("sha1").update(text).digest("hex").slice(0, 8) }]; }))]));
 const old = existsSync(out) ? readFileSync(out, "utf8").split("\n").filter(Boolean).map(JSON.parse).filter(r => !r.error) : [], key = r => [r.id, r.hash, r.mode, r.seed].join(), done = new Map(old.map(r => [key(r), r]));
 // 種子與找配置時用的 1009、2018 完全不同
 const quick = process.argv.includes("--quick"), N = quick ? { skill1: 1, skill40: 1, world: 2, dungeon: 2, top: 4, raid: 6 } : { skill1: 3, skill40: 3, world: 10, dungeon: 10, top: 20, raid: 20 }, seeds = n => Array.from({ length: n }, (_, i) => 500009 + i * 7717);
@@ -16,7 +17,7 @@ const modes = arg("modes", "skill1,skill40,world,dungeon,top,raid").split(",");
 const app = await boot(), began = Date.now(), queue = ids.slice();
 await Promise.all(Array.from({ length: +arg("workers", 2) }, async () => {
   let s = await app.newPage(), used = 0;
-  const go = async (id, mode, n) => { const b = builds[id], rows = [];
+  const go = async (id, mode, n) => { const b = builds[id][stage(mode)], rows = [];
     for (const seed of seeds(n)) { if (/^raid[1-3]$/.test(mode) && rows.filter(r => !r.win).length > n / 2) break; // 已經不可能達到 50%，剩下的場次不影響結論
       const k = [id, b.hash, mode, seed].join(); if (done.has(k)) { rows.push(done.get(k)); continue; }
       if (++used > 15) { await s.close(); s = await app.newPage(); used = 1; }

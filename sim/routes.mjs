@@ -1,6 +1,7 @@
 // 34 條路線的選型：每職兩個主力，各配四招；每招必須是「助」輔助主力、「生」生存、「補」補輸出
 // 數字、表格與技能效果由 write-guides.mjs 從實測與百科產生，這裡只放判斷
-const R = (job, main, build, kit, spec, four, o) => ({ id: `${job}-${main.replace(/^advanced_/, "").replaceAll("_", "-")}`, job, ...job === "dancer" ? { game: "bard", gender: "f" } : {}, main, build, kit, spec, skills: [main, ...four.map(x => x[0])], use: Object.fromEntries(four), ...o });
+import { NOTES } from "./notes.mjs";
+const R = (job, main, build, kit, spec, four, o) => ({ id: `${job}-${main.replace(/^advanced_/, "").replaceAll("_", "-")}`, job, ...job === "dancer" ? { game: "bard", gender: "f" } : {}, main, build, kit, spec, four, skills: [main, ...four.map(x => x[0])], use: Object.fromEntries(four), ...o });
 const A = "advanced_";
 export const ROUTES = [
   R("knight", "spear_boomerang", "迴旋長矛", "melee", [1, 0], [["charge_attack", "補"], [A + "spiral", "補"], [A + "aura_blade", "助"], ["endure", "生"]], { raid: "噩夢", pros: "來回各打一次，頭目與小怪都能打，沒有頭目減傷。", cons: "冷卻較長，空檔要靠衝鋒攻擊補。", solo: "讓怪追成一直線再投，回程也會打到。", boss: "站在皮里恩正前方約 120 的距離，去程和回程都能命中。", doubt: "衝鋒攻擊會把人帶到敵人身邊，可能增加死亡" }),
@@ -37,4 +38,4 @@ export const ROUTES = [
   R("ninja", "kunai", "飛刀", "ranged", [0, 1], [["huuma", "補"], ["shuriken", "補"], ["mirror_image", "生"], ["flaming_petals", "補"]], { raid: "困難", pros: "冷卻 1.2 秒，走位時也不斷輸出。", cons: "只打單一目標，清怪比風魔飛鏢慢。", solo: "先升飛刀數量，靠風魔飛鏢清怪。", boss: "站近一點，讓每把飛刀都命中。", doubt: "天賦集中在投擲飛刀後，是否能追上風魔飛鏢" }),
   R("gunslinger", "rapid_shower", "五連擊", "ranged", [0, 1], [["triple_action", "補"], ["desperado", "補"], ["ground_drift", "補"], ["tracking", "補"]], { raid: "標準", pros: "頭目不減傷，是神槍手打王最強的一招。", cons: "神槍手沒有增益或生存技，血量要靠裝備。", solo: "保持距離，用三連攻擊清怪。", boss: "站近一點讓子彈全中。", doubt: "其他技能都只是補輸出，生存完全靠走位" }),
   R("gunslinger", "triple_action", "三連攻擊", "ranged", [0, 1], [["desperado", "補"], ["rapid_shower", "補"], ["ground_drift", "補"], ["tracking", "補"]], { raid: "標準", pros: "木樁單體與群體都是神槍手第一，冷卻 1 秒。", cons: "頭目只算 0.35 倍，沒有生存技。", solo: "不停射擊，被圍住時用亡命之徒。", boss: "靠五連擊補打頭目。", doubt: "清怪優勢能不能彌補沒有保命技" }),
-];
+].map(r => ({ ...r, ...NOTES[r.id] }));
