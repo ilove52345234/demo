@@ -47,13 +47,13 @@ function stepsText(r, f, boss, name) {
   const table = list.length > 1 ? `\n\n**打王決選：** 木樁最強的不一定最會打王，所以把候選拿去實際打世界王和副本王各 3 場。其他組合要高出 2% 以上，才會取代木樁最強的那組。\n\n| 四招 | 來源 | 真實 DPS | 世界王積分 |\n|---|---|---:|---:|\n${[...list].sort((a, b) => (b === mine) - (a === mine) || b.dps - a.dps).map(g => `| ${g === mine ? "**" : ""}${g.skills.slice(1).map(name).join("、") || "只帶主力"}${g === mine ? "**（採用）" : ""} | ${g.tag} | ${wan(g.dps)} | ${Math.round(g.score).toLocaleString("en-US")} |`).join("\n")}` : "";
   return (rows.length ? `| 順序 | 加入 | 總輸出再增加 |\n|---:|---|---:|\n${rows.join("\n")}` : "這個職業的其他招加進來都會讓總輸出變低，所以只帶主力。") + (empty > 0 ? `\n\n**空 ${empty} 格是故意的：** 剩下的招都會讓總輸出少 3% 以上，不拿比較強。單人和遠征需要時再補。` : "") + table;
 }
-const WAVE = { boss: ["世界王版", "世界王、副本王各 2 場，都沒倒下"], solo: ["單人版", "單人最高難度 4 場全過"], raid: ["遠征版", "遠征噩夢 4 場過 3 場"] };
+const WAVE = { boss: ["世界王版", "世界王、副本王各 2 場，都沒倒下"], solo: ["單人版", "單人最高難度 10 場過 9 場"], raid: ["遠征版", "遠征噩夢 10 場過 9 場"] };
 const patchName = (n, name) => /^四招換成/.test(n) ? "四招換成" + n.slice(4).split("+").map(name).join("、") : n.replace(/^換上(.+)$/, (_, k) => `第五招換成${name(k)}`).replace("復活卡", "一格飾品換復活卡");
 function stageText(r, W, card, name) {
   const rows = [], wins = l => `${l.filter(x => x.win).length}/${l.length}`;
-  for (const [w, [title, need]] of Object.entries(WAVE)) { const p = W[w]; if (!p) { rows.push(`| ${title} | 測試中 | — | ${need} | — |`); continue; } const mine = p.added.filter(a => a.wave === w); rows.push(`| **${title}** | ${mine.length ? mine.map(a => patchName(a.name, name)).join("、") : p.pass ? "不用補" : "補了也沒有更好，維持原樣"} | ${Math.max(0, Math.round(p.loss * 100))}% | ${need} | ${mine.length ? `${wins(p.first)} → ` : ""}**${wins(p.rows)}** |`); }
-  const costs = Object.values(W).filter(p => p?.costs.length).at(-1), out = `| 版本 | 這一波補了什麼 | 比全輸出少 | 過關標準 | 挑選時的成績 |\n|---|---|---:|---|---:|\n${rows.join("\n")}`;
-  return out + (costs ? `\n\n各種生存手段的代價，由小到大：\n\n| 手段 | 輸出損失 |\n|---|---:|\n${costs.costs.map(c => `| ${patchName(c.name, name)} | ${c.cost <= .005 ? "幾乎沒有" : Math.round(c.cost * 100) + "%"} |`).join("\n")}` : "") + "\n\n復活卡每局只能復活一次，裝兩張也不會變兩次，所以最多只放一格。";
+  for (const [w, [title, need]] of Object.entries(WAVE)) { const p = W[w]; if (!p) { rows.push(`| ${title} | 測試中 | — | ${need} | — |`); continue; } const mine = p.added.filter(a => a.wave === w); rows.push(`| **${title}** | ${mine.length ? mine.map(a => patchName(a.name, name)).join("、") : p.pass ? "不用補" : "補了也沒有更好，維持原樣"} | ${Math.max(0, Math.round(p.loss * 100))}% | ${need} | ${mine.length ? `沒補時 ${wins(p.first)}，補完 ` : ""}**${wins(p.rows)}** |`); }
+  const costs = Object.values(W).filter(p => p?.costs.length).at(-1), out = `| 版本 | 這一波補了什麼 | 木樁輸出少 | 過關標準 | 挑選時的成績 |\n|---|---|---:|---|---:|\n${rows.join("\n")}`;
+  return out + (costs ? `\n\n各種生存手段的代價，由小到大：\n\n| 手段 | 輸出損失 |\n|---|---:|\n${costs.costs.map(c => `| ${patchName(c.name, name)} | ${c.cost <= .005 ? "幾乎沒有" : Math.round(c.cost * 100) + "%"} |`).join("\n")}` : "") + "\n\n復活卡每局只能復活一次，裝兩張也不會變兩次，所以最多只放一格。\n\n「木樁輸出少」是站著打不會還手的木樁量的。單人和遠征倒下就沒有輸出，所以補了生存之後，**實戰的真實 DPS 常常反而更高**，要看[強度分析](#strength)的實測。";
 }
 export function guide(r, b, check, labs) {
   const skills = r.skills, main = meta.skills[r.main].name, mode = attackMode(r.main, meta.skills[r.main]), rank = rankSkills(rows.filter(x => x.id === r.job)), at = rank.findIndex(x => x.skill === r.main), me = rank[at], name = k => meta.skills[k]?.name ?? ROLE[k].name;
