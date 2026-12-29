@@ -48,7 +48,7 @@ function stepsText(r, f, boss, name) {
   return (rows.length ? `| 順序 | 加入 | 總輸出再增加 |\n|---:|---|---:|\n${rows.join("\n")}` : "這個職業的其他招加進來都會讓總輸出變低，所以只帶主力。") + (empty > 0 ? `\n\n**空 ${empty} 格是故意的：** 剩下的招都會讓總輸出少 3% 以上，不拿比較強。單人和遠征需要時再補。` : "") + table;
 }
 const WAVE = { boss: ["世界王版", "世界王、副本王各 2 場，都沒倒下"], solo: ["單人版", "單人最高難度 4 場全過"], raid: ["遠征版", "遠征噩夢 4 場過 3 場"] };
-const patchName = (n, name) => n.replace(/^換上(.+)$/, (_, k) => `第五招換成${name(k)}`).replace("復活卡", "一格飾品換復活卡");
+const patchName = (n, name) => /^四招換成/.test(n) ? "四招換成" + n.slice(4).split("+").map(name).join("、") : n.replace(/^換上(.+)$/, (_, k) => `第五招換成${name(k)}`).replace("復活卡", "一格飾品換復活卡");
 function stageText(r, W, card, name) {
   const rows = [], wins = l => `${l.filter(x => x.win).length}/${l.length}`;
   for (const [w, [title, need]] of Object.entries(WAVE)) { const p = W[w]; if (!p) { rows.push(`| ${title} | 測試中 | — | ${need} | — |`); continue; } const mine = p.added.filter(a => a.wave === w); rows.push(`| **${title}** | ${mine.length ? mine.map(a => patchName(a.name, name)).join("、") : p.pass ? "不用補" : "補了也沒有更好，維持原樣"} | ${Math.max(0, Math.round(p.loss * 100))}% | ${need} | ${mine.length ? `${wins(p.first)} → ` : ""}**${wins(p.rows)}** |`); }
