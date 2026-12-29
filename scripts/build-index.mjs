@@ -14,6 +14,7 @@ for (const file of files) {
   if (file.startsWith("guides/")) errors.push(...checkGuide(page, jobs).map(text => `${file}：${text}`));
   anchors.set(file, new Set([...page.body.matchAll(/<a id="([^"]+)">/g)].map(m => m[1])));
   for (const [, link] of withoutCode(page.body).matchAll(/\]\((?!https?:|mailto:)([^)\s]+)\)/g)) links.push([file, link]);
+  if (/\\\]\([^)\s]+\)/.test(withoutCode(page.body))) errors.push(`${file}：有連結的方括號沒有成對`);
   pages.push({ id, file, ...page.meta });
   rows.push(...searchRows(page.body).map(row => ({ page: id, ...row, title: row.title || page.meta.title })));
 }
