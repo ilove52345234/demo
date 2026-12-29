@@ -1,6 +1,6 @@
 # demo
 
-網站：https://ilove52345234.github.io/ro-survivors-guides/
+網站：https://ilove52345234.github.io/demo/
 
 所有內容都是 Markdown。瀏覽器讀取 MD 後才渲染成頁面，改內容不用改程式。
 

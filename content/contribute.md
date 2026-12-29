@@ -5,7 +5,7 @@ summary: 攻略都是 Markdown 檔，複製模板填好就能發布。
 
 ## 新增一篇攻略
 
-1. 複製 [標準模板](https://github.com/ilove52345234/ro-survivors-guides/blob/main/templates/guide.md)。
+1. 複製 [標準模板](https://github.com/ilove52345234/demo/blob/main/templates/guide.md)。
 2. 在 `content/guides/` 新增檔案，檔名用英文，例如 `knight-pierce.md`。
 3. 填好檔頭和十個章節。
 4. 送出 PR。檢查通過並合併後，網站會自動更新，首頁和職業專區也會自動出現這篇。
