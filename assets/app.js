@@ -1,0 +1,131 @@
+import { marked } from "../vendor/marked.js";
+import DOMPurify from "../vendor/purify.js";
+import { parsePage, search } from "../lib/content.js";
+
+const $ = id => document.getElementById(id);
+const load = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw Error(`${path}：${r.status}`); return r; };
+const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children.filter(c => c != null)); return node; };
+const [site, jobs, pages] = await Promise.all(["site.json", "content/jobs.json", "content/index.json"].map(p => load(p).then(r => r.json())));
+const byId = new Map(pages.map(p => [p.id, p])), byFile = new Map(pages.map(p => [p.file, p])), job = new Map(jobs.map(j => [j.id, j]));
+const guides = pages.filter(p => p.id.startsWith("guides/")), wiki = pages.filter(p => p.id.startsWith("wiki/")), chapters = wiki.filter(p => !p.parent).sort((a, b) => a.order - b.order);
+const groups = [...new Set(chapters.map(p => p.group))];
+const main = $("main"), nav = $("nav"), toc = $("toc");
+const route = (id, anchor) => "#/" + id + (anchor ? "@" + encodeURIComponent(anchor) : "");
+const icon = name => el("img", { src: `${site.assetBase}assets/icons/${name}.png`, alt: "", width: 32, height: 32, loading: "lazy" });
+$("play").href = site.game;
+
+function buildNav() {
+  const section = (title, items) => el("section", {}, el("h2", { textContent: title }), el("ul", {}, ...items.map(([text, href]) => el("li", {}, el("a", { href, textContent: text })))));
+  nav.append(section("職業攻略", [["職業攻略專區", "#/jobs"], ...guides.map(g => [g.title, route(g.id)]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
+}
+
+function jobTree() {
+  const tile = j => {
+    const own = guides.filter(g => g.job === j.id);
+    return el("a", { className: own.length ? "job has" : "job", href: own.length ? route(own[0].id) : route("wiki/jobs/" + j.id) }, icon(j.icon), el("b", { textContent: j.name }), el("small", { textContent: own.length ? `${own.length} 篇攻略` : "尚無攻略" }));
+  };
+  return el("div", { className: "tree" }, ...jobs.filter(j => j.next).map(first => el("div", { className: "branch" }, tile(first), first.next.length ? el("div", { className: "next" }, ...first.next.map(id => tile(job.get(id)))) : null)));
+}
+const guideCard = g => el("a", { className: "guide", href: route(g.id) }, icon(job.get(g.job).icon), el("div", {}, el("b", { textContent: g.title }), el("p", { textContent: g.summary }), el("small", { textContent: [job.get(g.job).name, ...g.modes, `${g.version} 版`, g.status].join(" · ") })));
+const windowBox = (title, ...body) => el("section", { className: "win" }, el("h2", { textContent: title }), el("div", { className: "pane" }, ...body));
+
+function showHome() {
+  main.replaceChildren(el("h1", { textContent: "RO Survivors 攻略站" }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
+    windowBox("選擇職業", jobTree()), windowBox("最新攻略", ...guides.map(guideCard)),
+    windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
+}
+function showJobs() {
+  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: "點有攻略的職業直接看攻略；還沒有攻略的職業會帶你到百科的職業介紹。" }), windowBox("職業樹", jobTree()), windowBox("全部攻略", ...guides.map(guideCard)),
+    el("p", {}, "想補上缺的職業？請看", el("a", { href: "#/contribute", textContent: "投稿與模板" }), "。"));
+}
+
+// 標準 Markdown 遇到「**重點：**內文」這種中文標點相鄰的寫法不會變粗體，這裡放寬
+marked.use({ extensions: [{ name: "cjkStrong", level: "inline", start: src => src.indexOf("**"), tokenizer(src) {
+  const m = /^\*\*(?!\s)([^*\n]+?)(?<!\s)\*\*(?!\*)/.exec(src);
+  if (m) return { type: "cjkStrong", raw: m[0], tokens: this.lexer.inlineTokens(m[1]) };
+}, renderer(token) { return `<strong>${this.parser.parseInline(token.tokens)}</strong>`; } }] });
+
+const MARKS = { NOTE: "說明", TIP: "建議", WARNING: "注意", IMPORTANT: "重點" };
+async function showPage(page, anchor, ticket) {
+  const { meta, body } = parsePage(await (await load("content/" + page.file)).text());
+  if (ticket !== turn) return;
+  const holder = el("div", { className: "md" });
+  holder.innerHTML = DOMPurify.sanitize(marked.parse(body), { SANITIZE_DOM: false });
+  holder.querySelectorAll("h2,h3,h4,h5").forEach((h, i) => { h.id ||= "h" + i; });
+  for (const a of holder.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (/^[a-z]+:/i.test(href)) { a.rel = "noopener"; continue; }
+    const [path, hash] = href.split("#"), file = path ? new URL(path, "http://x/" + page.file).pathname.slice(1) : page.file, target = byFile.get(decodeURIComponent(file));
+    if (target) a.href = route(target.id, hash && decodeURIComponent(hash));
+  }
+  for (const quote of holder.querySelectorAll("blockquote")) {
+    const first = quote.querySelector("p"), kind = first?.textContent.match(/^\[!(\w+)\]/)?.[1];
+    if (!MARKS[kind]) continue;
+    first.innerHTML = first.innerHTML.replace(/^\[!\w+\]\s*/, ""); quote.className = "mark " + kind.toLowerCase(); quote.prepend(el("strong", { textContent: MARKS[kind] }));
+  }
+  holder.querySelectorAll("img").forEach(img => { img.loading = "lazy"; });
+  for (const table of holder.querySelectorAll("table")) {
+    const wrap = el("div", { className: "table", tabIndex: 0 }); table.replaceWith(wrap); wrap.append(table);
+    const rows = [...table.tBodies[0]?.rows ?? []];
+    if (rows.length < 25) continue;
+    const count = el("span", { textContent: `${rows.length} 筆` }), input = el("input", { type: "search", placeholder: "篩選這張表", ariaLabel: "篩選這張表" });
+    input.addEventListener("input", () => { const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const row of rows) { row.hidden = !words.every(w => row.textContent.toLowerCase().includes(w)); n += !row.hidden; } count.textContent = `${n} 筆`; });
+    wrap.before(el("div", { className: "filter" }, input, count));
+  }
+  const parts = [el("h1", { textContent: meta.title }), el("p", { className: "lead", textContent: meta.summary })];
+  if (page.id.startsWith("guides/")) parts.push(el("dl", { className: "facts" }, ...[["職業", job.get(meta.job).name], ["流派", meta.build], ["適合", meta.modes.join("、")], ["五招", meta.skills.join("、")], ["遊戲版本", meta.version], ["更新", meta.updated], ["作者", meta.author], ["狀態", meta.status]].map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })))));
+  const family = page.parent ?? page.id.replace(/^wiki\//, ""), siblings = wiki.filter(p => p.parent === family);
+  if (siblings.length && page.id.startsWith("wiki/")) {
+    const rank = p => { const i = jobs.findIndex(j => p.id.endsWith("/" + j.id)); return i < 0 ? 99 : i; };
+    parts.push(el("nav", { className: "tabs", ariaLabel: "分頁" }, el("a", { href: route("wiki/" + family), textContent: "總覽", className: page.parent ? "" : "on" }), ...siblings.sort((a, b) => rank(a) - rank(b)).map(p => el("a", { href: route(p.id), textContent: p.label, className: p === page ? "on" : "" }))));
+  }
+  const outdated = page.id.startsWith("guides/") && meta.version !== wiki[0].version;
+  if (outdated) parts.push(el("blockquote", { className: "mark warning" }, el("strong", { textContent: "注意" }), el("p", { textContent: `這篇寫於 ${meta.version} 版，百科已更新到 ${wiki[0].version} 版，數值可能不同。` })));
+  main.replaceChildren(...parts, holder, el("footer", {}, page.id.startsWith("wiki/") ? `由遊戲 ${meta.version} 版內建百科匯出。` : "內容有誤或想補充？", el("a", { href: `${site.repo}/blob/main/content/${page.file}`, textContent: "查看 MD 原始檔", rel: "noopener" })));
+  const heads = [...holder.querySelectorAll("h2,h3")], some = heads.length > 60 ? heads.filter(h => h.tagName === "H2") : heads;
+  if (some.length > 1) toc.replaceChildren(el("h2", { textContent: "本頁章節" }), el("ul", {}, ...some.map(h => el("li", { className: h.tagName.toLowerCase() }, el("a", { href: route(page.id, h.id), textContent: h.textContent.trim() })))));
+  document.title = `${meta.title}｜${site.title}`;
+  if (anchor) reveal(anchor);
+}
+function reveal(anchor) {
+  const node = document.getElementById(anchor); if (!node) return;
+  const target = node.closest("tr") ?? (node.matches("h2,h3,h4,h5") ? node : node.closest("p")?.nextElementSibling ?? node);
+  document.querySelectorAll(".found").forEach(n => n.classList.remove("found"));
+  target.classList.add("found"); target.scrollIntoView({ block: target.matches("tr") ? "center" : "start" });
+}
+
+let index;
+async function showSearch(query, ticket) {
+  index ??= load("content/search.json").then(r => r.json()).then(rows => rows.map(row => ({ ...row, pageTitle: byId.get(row.page).title })));
+  const hits = search(await index, query);
+  if (ticket !== turn) return;
+  main.replaceChildren(el("h1", { textContent: `搜尋「${query}」` }), hits.length ? el("ol", { className: "hits" }, ...hits.map(hit => el("li", {}, el("a", { href: route(hit.page, hit.anchor) }, el("b", { textContent: hit.title }), el("small", { textContent: hit.pageTitle }), el("p", { textContent: hit.text }))))) : el("p", { textContent: "找不到符合的內容。試試較短的名稱，例如只輸入「雪熊」。" }));
+}
+
+let turn = 0, shown;
+async function go() {
+  const ticket = ++turn, raw = location.hash.replace(/^#\/?/, "");
+  if (raw === "main") return main.focus();
+  const [path, anchor] = raw.split("@").map(decodeURIComponent), page = byId.get(path);
+  nav.classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
+  if (page && shown === path) return anchor ? reveal(anchor) : scrollTo(0, 0);
+  shown = undefined; toc.replaceChildren(); document.title = site.title;
+  const here = page?.parent ? "wiki/" + page.parent : path;
+  nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + here));
+  if (!path.startsWith("search/") && !anchor) scrollTo(0, 0);
+  try {
+    if (!path) showHome();
+    else if (path === "jobs") showJobs();
+    else if (path.startsWith("search/")) await showSearch(path.slice(7), ticket);
+    else if (page) { await showPage(page, anchor, ticket); if (ticket === turn) shown = path; }
+    else main.replaceChildren(el("h1", { textContent: "找不到這一頁" }), el("p", {}, "網址可能已經改變。", el("a", { href: "#/", textContent: "回首頁" })));
+  } catch (error) { if (ticket === turn) main.replaceChildren(el("h1", { textContent: "載入失敗" }), el("p", { textContent: `請檢查網路後重新整理。（${error.message}）` })); }
+}
+$("menu").addEventListener("click", () => $("menu").setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+let timer;
+const find = () => { const q = $("q").value.trim(); if (q) { const next = "#/search/" + encodeURIComponent(q); if (location.hash.startsWith("#/search/")) { history.replaceState(null, "", next); go(); } else location.hash = next; } };
+$("q").addEventListener("input", e => { clearTimeout(timer); if (!e.isComposing) timer = setTimeout(find, 180); });
+$("q").addEventListener("compositionend", find);
+$("find").addEventListener("submit", e => { e.preventDefault(); find(); });
+addEventListener("hashchange", go);
+buildNav(); go();

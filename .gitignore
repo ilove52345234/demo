@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+.env*
+content/index.json
+content/search.json
+_site/
