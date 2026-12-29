@@ -1,0 +1,252 @@
+[
+{
+"id": "knight-spear-boomerang",
+"skills": [
+"spear_boomerang",
+"charge_attack",
+"advanced_spiral",
+"advanced_aura_blade",
+"endure"
+]
+},
+{
+"id": "knight-charge-attack",
+"skills": [
+"charge_attack",
+"spear_boomerang",
+"advanced_aura_blade",
+"advanced_concentration",
+"endure"
+]
+},
+{
+"id": "crusader-shield-boomerang",
+"skills": [
+"shield_boomerang",
+"holy_cross",
+"provoke",
+"auto_guard",
+"endure"
+]
+},
+{
+"id": "crusader-holy-cross",
+"skills": [
+"holy_cross",
+"spear_quicken",
+"advanced_martyr",
+"advanced_gospel",
+"endure"
+]
+},
+{
+"id": "wizard-jupitel-thunder",
+"skills": [
+"jupitel_thunder",
+"advanced_magic_power",
+"fire_pillar",
+"advanced_soul_drain",
+"frost_diver"
+]
+},
+{
+"id": "wizard-meteor-storm",
+"skills": [
+"meteor_storm",
+"fire_pillar",
+"advanced_magic_power",
+"lord_of_vermilion",
+"frost_diver"
+]
+},
+{
+"id": "sage-volcano",
+"skills": [
+"volcano",
+"advanced_double_casting",
+"advanced_fog",
+"soul_strike",
+"deluge"
+]
+},
+{
+"id": "sage-soul-strike",
+"skills": [
+"soul_strike",
+"advanced_double_casting",
+"heavens_drive",
+"advanced_mind_breaker",
+"frost_diver"
+]
+},
+{
+"id": "hunter-beast-strafing",
+"skills": [
+"beast_strafing",
+"detecting",
+"advanced_true_sight",
+"concentration",
+"advanced_wind_walk"
+]
+},
+{
+"id": "hunter-claymore-trap",
+"skills": [
+"claymore_trap",
+"detecting",
+"concentration",
+"advanced_falcon_assault",
+"advanced_wind_walk"
+]
+},
+{
+"id": "bard-arrow-vulcan",
+"skills": [
+"arrow_vulcan",
+"advanced_special_singer",
+"advanced_marionette",
+"concentration",
+"siegfried"
+]
+},
+{
+"id": "bard-dissonance",
+"skills": [
+"dissonance",
+"advanced_special_singer",
+"concentration",
+"arrow_vulcan",
+"siegfried"
+]
+},
+{
+"id": "dancer-arrow-vulcan",
+"skills": [
+"arrow_vulcan",
+"advanced_special_singer",
+"concentration",
+"advanced_marionette",
+"siegfried"
+]
+},
+{
+"id": "dancer-dissonance",
+"skills": [
+"dissonance",
+"advanced_special_singer",
+"concentration",
+"arrow_vulcan",
+"siegfried"
+]
+},
+{
+"id": "priest-holy-light",
+"skills": [
+"holy_light",
+"benedictio",
+"impositio",
+"magnificat",
+"blessing"
+]
+},
+{
+"id": "priest-magnus-exorcismus",
+"skills": [
+"magnus_exorcismus",
+"benedictio",
+"advanced_basilica",
+"safety_wall",
+"advanced_assumptio"
+]
+},
+{
+"id": "monk-finger-offensive",
+"skills": [
+"finger_offensive",
+"advanced_investigate",
+"fury",
+"blessing",
+"advanced_steel_body"
+]
+},
+{
+"id": "monk-holy-light",
+"skills": [
+"holy_light",
+"fury",
+"blessing",
+"advanced_zen",
+"advanced_steel_body"
+]
+},
+{
+"id": "assassin-throw-stone",
+"skills": [
+"throw_stone",
+"advanced_deadly_poison",
+"advanced_meteor_assault",
+"hiding",
+"shadowstep"
+]
+},
+{
+"id": "rogue-throw-stone",
+"skills": [
+"throw_stone",
+"advanced_preserve",
+"advanced_full_strip",
+"advanced_strip_armor",
+"hiding"
+]
+},
+{
+"id": "rogue-graffiti",
+"skills": [
+"graffiti",
+"advanced_full_strip",
+"advanced_strip_armor",
+"advanced_chase_walk",
+"hiding"
+]
+},
+{
+"id": "blacksmith-axe-boomerang",
+"skills": [
+"axe_boomerang",
+"advanced_overthrust_max",
+"advanced_weapon_refine",
+"crazy_uproar",
+"enlarge_weight"
+]
+},
+{
+"id": "blacksmith-axe-tornado",
+"skills": [
+"axe_tornado",
+"advanced_overthrust_max",
+"advanced_weapon_refine",
+"axe_boomerang",
+"enlarge_weight"
+]
+},
+{
+"id": "alchemist-acid-terror",
+"skills": [
+"acid_terror",
+"advanced_berserk_pitcher",
+"summon_flora",
+"advanced_acid_bomb",
+"enlarge_weight"
+]
+},
+{
+"id": "alchemist-summon-flora",
+"skills": [
+"summon_flora",
+"acid_terror",
+"demonstration",
+"advanced_berserk_pitcher",
+"enlarge_weight"
+]
+}
+]

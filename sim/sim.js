@@ -249,20 +249,21 @@ SIM.plain = t => { try { return String(t.desc(t.maxRank)).replace(/<[^>]+>/g, ""
 SIM.compose = (x, labs) => {
   const { job, gender = "m", main, skills } = x, c = catalog(job, gender), kit = { ...KITS[x.kit], ...x.kitOver }, a = affixes(), ownLab = labs[main], wid = x.weapon ?? ownLab.weapon, weapon = c.items.weapon.find(d => d.id === wid); if (!weapon) throw Error("沒有武器 " + wid);
   const share = {}; let sum = 0; for (const k of skills) if (labs[k] && !labs[k].zero) { const v = Math.sqrt(labs[k].one * labs[k].many) * (k === main ? x.focus ?? 3 : 1); share[k] = v; sum += v; } // 主力會吃到所有升級卡，比重放大
-  const lines = { ...Object.fromEntries(skills.map(k => [k, labs[k]?.line]).filter(l => l[1])), ...x.lines }, wish = x.wish ?? {}, value = {};
+  const lines = { ...Object.fromEntries(skills.filter(k => k !== x.open || k === main).map(k => [k, labs[k]?.line]).filter(l => l[1])), ...x.lines }, wish = x.wish ?? {}, value = {};
   for (const t of c.tree) { const s = SIM.plain(t); let v = 0; for (const [k, n] of Object.entries(share)) { const g = labs[k].gains[t.id]; if (g) v += n / sum * Math.max(0, (Math.log(Math.max(.2, 1 + g[0])) + Math.log(Math.max(.2, 1 + g[1]))) / 2); }
     if (v < .008) v = 0; const boss = pct(s, /\+([\d.]+)% ?對頭目/) || pct(s, /對菁英怪與頭目傷害 \+([\d.]+)%/) || pct(s, /對頭目與不死族傷害 \+([\d.]+)%/); v += boss * .8; // 測試場的波利不是頭目，實測看不到，另外補上
     if (!t.mod && !t.learn) v += toughness(s) * (x.tough ?? .5); else if (t.mod && skills.includes(t.mod.skill) && !share[t.mod.skill]) v += .04; // 增益技自己的天賦
-    if (/^advanced_/.test(t.id)) v = skills.includes(t.id.split(".")[0]) ? .5 : v; value[t.id] = v + (wish[t.id] ?? 0); }
+    if (/^advanced_/.test(t.id)) v = skills.includes(t.id.split(".")[0]) ? .5 : v; value[t.id] = v + (wish[t.id] ?? 0); if (!Number.isFinite(value[t.id])) throw Error("天賦價值算不出來 " + t.id); }
   const b = { id: "guide-" + x.id, guide: x.id, job, gender, attrs: kit.attrs, spec: x.spec, main, skills, stand: x.stand, talents: {}, stats: fitStats({ ...kit.want, ...x.want }), pet: ["goblin_leader", 1000, true], gear: [] };
-  b.talents = SIM.arrange(b, t => value[t.id], t => skills.includes(t.learn), t => { const l = t.path?.split("."); return l && lines[l[0]] && l[1] !== lines[l[0]]; });
+  // 開局技能會占一格，不在五招內的就不點
+  b.talents = SIM.arrange(b, t => value[t.id], t => skills.includes(t.learn) || !!x.open && t.start?.skill === x.open, t => { if (t.start && !skills.includes(t.start.skill)) return true; const l = t.path?.split("."); return l && lines[l[0]] && l[1] !== lines[l[0]]; });
   const wear = { weapon: wid, ...!weapon.two && c.items.shield.some(d => d.id === 2107) ? { shield: 2107 } : {}, ...WEAR }, haste = c.jewels.y?.find(e => (e.skill ?? e.what) === main && e.utils?.includes("haste"));
   const cardsFor = slot => slot === "weapon" ? kit.weapon : slot === "shield" ? [4066, 4128] : slot.startsWith("head") ? kit.head : slot === "armor" ? kit.armor : slot === "garment" ? kit.garment : slot === "shoes" ? kit.shoes : x.acc ?? [4144, 4144];
   b.gear = Object.entries(wear).map(([slot, id]) => { const d = c.items[slot].find(y => y.id === id); if (!d) throw Error(slot + " 不能穿 " + id); const gem = G.tx("g", d.kind) ? `g.${kit.attrs[0]}.2` : G.tx("o", d.kind) ? "o.critDmg.2" : haste ? `y.${main}.haste.2` : `b.${G.fw.b[0]}.2`;
     return [slot, id, 4, 5, d.refine ? 4 : 0, [[kit.attrs[0], a.v[kit.attrs[0]]], [kit.attrs[1], a.v[kit.attrs[1]]], [kit.offense, a.v[kit.offense]], ["hp", a.v.hp], ["skill", RULE.skillAffix, main]], cardsFor(slot).slice(0, d.holes), Array(c.holes).fill(gem)]; });
   b.picks = ownLab.picks; const use = SIM.usable(b), bad = skills.filter(k => !use.pool.includes(k) && !use.starts.includes(k)), h = SIM.hero(b);
   const spent = {}; for (const [id, n] of Object.entries(b.talents)) { const j = id.split(".")[0]; spent[j] = (spent[j] ?? 0) + n; }
-  return { build: b, value, check: { legal: SIM.isLegal(b), missing: use.missing, bad, points: Object.values(b.talents).reduce((m, n) => m + n, 0), spent, wtype: weapon.type, holes: weapon.holes, slotCards: b.gear.map(g => [g[0], g[6].length]) } };
+  if (x.open && !use.starts.includes(x.open)) bad.push("開局 " + x.open); return { build: b, value, check: { starts: use.starts, legal: SIM.isLegal(b), missing: use.missing, bad, points: Object.values(b.talents).reduce((m, n) => m + n, 0), spent, wtype: weapon.type, holes: weapon.holes, slotCards: b.gear.map(g => [g[0], g[6].length]) } };
 };
 
 // ---- 真實戰鬥 ----
@@ -306,6 +307,9 @@ function steer(w, st) {
     const d = Math.hypot(k.x - p.x, k.y - p.y) * (chest ? .35 : k.kind === "meat" ? (low ? .2 : 3) : 1); if (d < gd) { gd = d; goal = k; } }
   if (st.worldBoss && gd > 260) goal = null;
   const target = shaman ?? boss, stand = shaman ? 130 : st.stand;
+  // 還沒有任何技能時只能靠普攻：靠近最近的怪，停在普攻剛好打得到的距離，不然永遠升不了級
+  const fist = !w.slots.length && st.punch !== false ? w.weapons.find(k => k.id === w.basicAttack) : null; let prey = null, arm = 0;
+  if (fist) { let pd = 1e9; for (const e of near) { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < pd && !e.def.boss) { pd = d; prey = e; } } arm = st.arm = (fist.reach?.(w) ?? (st.shot ?? 150)) * .85; }
   let bx = 0, by = 0, bs = -1e18;
   for (let i = 0; i <= 16; i++) {
     const a = i / 16 * Math.PI * 2, go = i < 16, ux = go ? Math.cos(a) : 0, uy = go ? Math.sin(a) : 0; let s = go ? 0 : .5;
@@ -313,8 +317,9 @@ function steer(w, st) {
       const x = p.x + ux * L, y = p.y + uy * L;
       if (go && w.walk && !w.walk.lineClear(p.x, p.y, x, y)) s -= 400 / (L / 40);
       if (x < w.bounds.x0 + 60 || x > w.bounds.x1 - 60 || y < w.bounds.y0 + 60 || y > w.bounds.y1 - 60) s -= 60;
-      for (const e of near) { const d = Math.hypot(e.x - x, e.y - y) - (e.def.radius ?? 16), safe = e.def.boss ? st.close ?? 70 : 45; if (d < safe + 60) s -= (e.def.boss ? 26 : 9) * Math.max(0, (safe + 60 - d) / 60) ** 2; }
+      for (const e of near) { const d = Math.hypot(e.x - x, e.y - y) - (e.def.radius ?? 16), safe = e.def.boss ? st.close ?? 70 : prey ? Math.min(45, arm - 60) : 45; if (d < safe + 60) s -= (e.def.boss ? 26 : 9) * Math.max(0, (safe + 60 - d) / 60) ** 2; }
       for (const z of zones) { const d = Math.hypot(z.x - x, z.y - y), r = z.w / 2 + 22; if (z.w > 0 && d < r) s -= 160 * (1.2 - d / r); }
+      if (prey) s -= Math.max(0, Math.hypot(prey.x - x, prey.y - y) - (prey.def.radius ?? 16) - arm) * .3;
       if (target) { const d = Math.hypot(target.x - x, target.y - y); s -= Math.abs(d - stand) * (shaman || st.worldBoss ? .12 : .03); }
       if (goal) s -= Math.hypot(goal.x - x, goal.y - y) * .07 * (goal.kind === "chest" ? 1.6 : 1);
     }
@@ -335,7 +340,7 @@ SIM.SCENES = {
 };
 // 每秒計分上限：開場 220，線性升到 300 秒後的 300（standalone-world-boss-protocol.js）
 const cap = (a, z) => { const at = s => s < 300 ? 220 * s + 80 * s * s / 600 : 78000 + 300 * (s - 300); return at(z) - at(a); };
-SIM.battle = async (b, { mode, seed, secs = 600, offset = 0, max = 2400 }) => {
+SIM.battle = async (b, { punch: o_punch = true, shot = 150, mode, seed, secs = 600, offset = 0, max = 2400 }) => {
   const scene = SIM.SCENES[mode], hunt = !!scene.hunt, { pickLevel, pickChest } = pilot(b), chars = SIM.hero(b);
   let run = null; const windows = [], event = { id: "sim", share: 1, left: 1, max: 1, startsAt: 0, endsAt: Date.now() + 9e6, prizes: false };
   await seedAll(seed);
@@ -348,7 +353,7 @@ SIM.battle = async (b, { mode, seed, secs = 600, offset = 0, max = 2400 }) => {
     const w = await G.start(chars, { ...G.An, ...hunt ? { pace: 2 } : { pace: 1, ...scene.diff } }, hunt ? G.bossOf(mode).stage : scene.stage);
     await seedAll(seed);
     w.perksLeft = { reroll: 7, reroll_card: 10, banish: 4, banish_up: 2, focus: 3, revive: 0 }; w.perksMax = { ...w.perksLeft };
-    const st = { react: 0, zones: [], ux: 0, uy: 0, stand: b.stand ?? 170, worldBoss: hunt }, m = meter(w), queue = []; let over = null, boss = 0;
+    const st = { react: 0, zones: [], ux: 0, uy: 0, stand: b.stand ?? 170, worldBoss: hunt, punch: o_punch, shot }, m = meter(w), queue = []; let over = null, boss = 0;
     const sub = w.damageEnemy.bind(w); w.damageEnemy = (e, ...a) => { const hp = e.hp, r = sub(e, ...a); if (e.def.boss) boss += Math.max(0, Math.min(hp, hp - e.hp)); return r; };
     const addZone = w.zoneDecal.bind(w);
     w.zoneDecal = (kind, t) => { const z = addZone(kind, t); if (kind !== "clock") { const drop = z.dispose.bind(z); z.seenAt = w.time; st.zones.push(z); z.dispose = () => { z.gone = true; drop(); }; } return z; };

@@ -4,8 +4,9 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"; 
 import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { attackMode, compareBoss, mean, rankSkills } from "../lib/skilltest.js";
 import { jobs, meta, POWER, skillLink, talentLink, wan } from "./skill-report.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, dry = process.argv.includes("--dry"), root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFileSync(root + p, "utf8"), version = "2.14.1", today = "2026-12-29";
-const rows = read(`sim/results/skills-${version}.jsonl`).split("\n").filter(Boolean).map(JSON.parse), labsOf = job => Object.fromEntries(rows.filter(r => r.id === job && !r.error).map(r => [r.skill, { ...r, one: r.zero ? 0 : mean(r.one), many: r.zero ? 0 : Math.max(mean(r.many), r.open ?? 0) }])); // 選型看不限血量的群體輸出
-const load = f => existsSync(root + f) ? read(f).split("\n").filter(Boolean).map(JSON.parse) : [], duels = load(`sim/results/duel-${version}.jsonl`), partners = load(`sim/results/partners-${version}.jsonl`), RATE = JSON.parse(read(`sim/results/boss-rate-${version}.json`)).rate, USE = { 助: "輔助主力", 生: "生存", 補: "補輸出" }, signed = x => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
+const rows = read(`sim/results/skills-${version}.jsonl`).split("\n").filter(Boolean).map(JSON.parse);
+export const labsOf = job => Object.fromEntries(rows.filter(r => r.id === job && !r.error).map(r => [r.skill, { ...r, one: r.zero ? 0 : mean(r.one), many: r.zero ? 0 : Math.max(mean(r.many), r.open ?? 0) }])); // 選型看不限血量的群體輸出
+const load = f => existsSync(root + f) ? read(f).split("\n").filter(Boolean).map(JSON.parse) : [], duels = load(`sim/results/duel-${version}.jsonl`), openers = load(`sim/results/openers-${version}.jsonl`), partners = load(`sim/results/partners-${version}.jsonl`), RATE = JSON.parse(read(`sim/results/boss-rate-${version}.json`)).rate, USE = { 助: "輔助主力", 生: "生存", 補: "補輸出" }, signed = x => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
 // 技能效果一律引用百科原文，不手寫
 const ROLE = {}; for (const f of readdirSync(root + "content/wiki/skills")) for (const part of read("content/wiki/skills/" + f).split(/(?=<a id=")/)) { const id = /^<a id="[a-z_]+?-([a-z_]+)"><\/a>/.exec(part)?.[1], name = /^### (?:!\[\]\([^)]*\) )?(.+)$/m.exec(part)?.[1], tags = part.split("\n").findIndex(l => / · .*`$/.test(l.trim())); if (id && name) ROLE[id] ??= { name: name.trim(), text: part.split("\n").slice(tags + 1).filter(l => l.trim() && !/^[#\[<>|]|^技能寶石|^-/.test(l))[0]?.trim() ?? "" }; }
 // 百科表格：圖示 | 名稱 | 效果 | 取得
@@ -34,12 +35,17 @@ const talentTable = (r, order, labs) => {
   const parts = []; for (const x of st) { const last = parts.at(-1); if (last?.stage === x.stage) last.list.push(x); else parts.push({ stage: x.stage, list: [x] }); }
   return parts.map((p, i) => `### ${i + 1}. ${p.stage} ${p.list.reduce((s, x) => s + x.n, 0)} 點\n\n| 順序 | 天賦 | 點數 | 效果 | 為什麼點 |\n|---:|---|---:|---|---|\n${p.list.map((x, j) => `| ${j + 1} | ${talentLink(x.id, "../")} | ${x.n} | ${(x.t?.text ?? "").replace(/\|/g, "／").replace(/^學習技能[^:：]*[:：]\s*/, "學會：").replace(/\.$/, "").slice(0, 70)} | ${talentWhy(x.id, r, labs)} |`).join("\n")}`).join("\n\n");
 };
+// 遊戲把 benedictio 和 advanced_assumptio 都譯成「聖母之祈福」，同時帶兩招時要分得出來
+if (ROLE.advanced_assumptio) ROLE.advanced_assumptio.name = "聖母之祈福（減傷護幕）";
 export function guide(r, b, check, labs) {
   const skills = r.skills, main = meta.skills[r.main].name, mode = attackMode(r.main, meta.skills[r.main]), rank = rankSkills(rows.filter(x => x.id === r.job)), at = rank.findIndex(x => x.skill === r.main), me = rank[at], name = k => meta.skills[k]?.name ?? ROLE[k].name;
   const lead = b.attrs[0], stats = Object.entries(b.stats).filter(([, v]) => v > 1).sort((x, y) => y[1] - x[1]), gear = b.gear.filter(g => g[0] !== "acc2"), cards = gear.flatMap(g => g[6]);
   const gap = compareBoss(rows.filter(x => x.id === r.job), duels.filter(x => x.id === r.job), RATE), king = gap.find(x => x.skill === r.main), help = Object.fromEntries((partners.find(x => x.id === r.job && x.main === r.main && !x.error)?.rows ?? []).filter(x => !x.error).map(x => [x.skill, x]));
   const skillRow = k => { const l = labs[k], m = meta.skills[k], dmg = l && !l.zero, h = help[k], got = h && (Math.abs(h.one) >= .02 || Math.abs(h.many) >= .02) ? `單體 ${signed(h.one)}、群體 ${signed(h.many)}` : "測不出（木樁不攻擊）"; return `| ${m && l ? skillLink(r.job, k, "../") : ROLE[k].name} | ${k === r.main ? "**主力**" : USE[r.use[k]]} | ${ROLE[k].text}${dmg ? `（${attackMode(k, m)}）` : ""} | ${k === r.main ? "—" : got} | ${k === r.main ? "**一直升**" : "拿到就好"} |`; };
-  const points = [`**主力是${main}，吃${POWER[labs[r.main].scaling]}。** ${r.pros}`, `**武器用${EQ[b.gear[0][1]]?.name}。** ${r.weapon ? "這把同時符合五招的武器限制。" : "在有 T4 來源的武器中，單體與群體合計最高。"}`, `**另外四招**：${["助", "生", "補"].map(u => [u, skills.filter(k => r.use[k] === u)]).filter(([, l]) => l.length).map(([u, l]) => `${USE[u]}用${l.map(name).join("、")}`).join("；")}。`, `**弱點**：${r.cons}`, `**五招拿滿後只升${main}。** 還沒抽到主力前，把重抽和放逐留著。`];
+  const mineOpen = openers.filter(x => x.id === r.id && !x.invalid && x.raid3), auto = mineOpen.find(x => x.open === r.open); // 天賦本來就點得到開局技能時，「無」那列其實也有開局技能，不列
+  const tries = mineOpen.filter(x => x.open || !r.open || !auto || x.skills.join() !== auto.skills.join() || JSON.stringify(x.raid3) !== JSON.stringify(auto.raid3)), wins = l => l ? `${l.filter(z => z[0]).length}/${l.length}` : "不用測";
+  const first = r.open ? `開局就有${name(r.open)}` : tries.length ? "開局沒有技能，先靠普攻升級" : "開局沒有技能，這個職業沒有能開局帶技能的天賦";
+  const points = [`**主力是${main}，吃${POWER[labs[r.main].scaling]}。** ${r.pros}`, `**武器用${EQ[b.gear[0][1]]?.name}。** ${r.weapon ? "這把同時符合五招的武器限制。" : "在有 T4 來源的武器中，單體與群體合計最高。"}`, `**另外四招**：${["助", "生", "補"].map(u => [u, skills.filter(k => r.use[k] === u)]).filter(([, l]) => l.length).map(([u, l]) => `${USE[u]}用${l.map(name).join("、")}`).join("；")}。`, `**弱點**：${r.cons}`, `**${first}。** ${r.open ? "天賦要點到「開局即擁有」那一格，1 級不必只靠普攻。" : "第一次升級一定要拿攻擊技能，先不要拿增益。"}`, `**五招拿滿後只升${main}。** 還沒抽到主力前，把重抽和放逐留著。`];
   return `---
 title: ${jobs[r.job]}：${main}${main.includes(r.build) ? "" : `（${r.build}）`}
 job: ${r.job}
@@ -53,6 +59,8 @@ updated: ${today}
 author: ilove52345234
 status: 理論
 ---
+
+<a id="strength"></a>
 
 ## 強度分析
 
@@ -87,7 +95,7 @@ ${main}綜合第 ${at + 1} 名，單體第 ${me.rank.one}、群體第 ${me.rank.
 ${points.map((x, i) => `${i + 1}. ${x}`).join("\n")}
 
 > [!IMPORTANT]
-> 適用 Lv 99、JOB 100、裝備 T4 的${jobs[r.job]}。這篇目前是**理論攻略**：單招輸出有實測，整套打法還沒驗證。
+> 適用 Lv 99、JOB 100、裝備 T4 的${jobs[r.job]}。這篇目前是**理論攻略**：單招輸出和兩場世界王已實測，單人項目測試中。
 
 ## 素質
 
@@ -110,6 +118,16 @@ ${talentTable(r, b.order, labs)}
 ${skills.map(skillRow).join("\n")}
 
 增幅是在木樁上加入這一招後，總輸出多了多少。生存技看的是保命，不看增幅。
+
+### 開局技能
+
+${r.open ? `這套點了「開局即擁有${name(r.open)}」的天賦。` : first + "。"}${tries.length ? `下面是挑選時各跑 4 場的比較，種子和正式測試不同。
+
+| 開局技能 | 換掉 | 噩夢 | 困難 |
+|---|---|---:|---:|
+${tries.map(x => `| ${x.open === (r.open ?? null) ? "**" : ""}${x.open ? name(x.open) : "無"}${x.open === (r.open ?? null) ? "**（採用）" : ""} | ${x.drop ? name(x.drop) : "—"} | ${wins(x.raid3)} | ${wins(x.raid2)} |`).join("\n")}
+
+噩夢過 3 場以上就不再測困難。` : ""}
 
 ### 局內順序
 
@@ -158,7 +176,7 @@ ${count(cards).filter(([c]) => CARD[c]).map(([c, n]) => `| ${link(CARD, c)}${n >
 
 ## 實測數據
 
-單招成績在上面的排行。整套測試還沒跑，下面是**測試前寫好的預測**，用來判定這篇要維持、修改還是棄用，標準見[攻略計劃與驗證流程](../strength/plan.md)。
+單招成績在上面的排行。整套測試中，兩場世界王的成績在最上面的[強度分析](#strength)。下面是**測試前寫好的預測**，用來判定這篇要維持、修改還是棄用，標準見[攻略計劃與驗證流程](../strength/plan.md)。
 
 | 項目 | 預測 |
 |---|---|
@@ -169,12 +187,12 @@ ${count(cards).filter(([c]) => CARD[c]).map(([c, n]) => `| ${link(CARD, c)}${n >
 
 ## 已知限制
 
-- 整套打法還沒有模擬，也沒有線上實測。
+- 單人項目還在模擬，也沒有線上實測。
 - 天賦增幅是單獨點滿量到的，一起點時不會剛好相加。
 ${(r.limits ?? []).map(x => `- ${x}\n`).join("")}
 ## 更新紀錄
 
-- ${today}：理論版。依技能實測排行選型，尚未驗證整套。
+- ${today}：理論版。依技能實測排行選型，兩場世界王已測，單人項目測試中。
 `; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pick = arg("ids", "").split(",").filter(Boolean), list = ROUTES.filter(r => !r.written && (!pick.length || pick.includes(r.id))), app = await boot(), s = await app.newPage(); let bad = 0;

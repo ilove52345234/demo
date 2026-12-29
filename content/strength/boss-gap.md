@@ -45,21 +45,22 @@ version: 2.14.1
 | 賢者 | [火焰之壁](../wiki/skills/mage.md#mage-fire_wall) | 32.0 萬 | 70.5 萬 | **+120%** |
 | 巫師 | [火焰之壁](../wiki/skills/mage.md#mage-fire_wall) | 42.3 萬 | 70.6 萬 | **+67%** |
 | 神槍手 | [五連擊](../wiki/skills/gunslinger.md#gunslinger-rapid_shower) | 38.4 萬 | 63.0 萬 | **+64%** |
+| 獵人 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 45.7 萬 | 70.8 萬 | **+55%** |
+| 舞孃 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 43.2 萬 | 64.6 萬 | **+50%** |
+| 吟遊詩人 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 45.1 萬 | 65.7 萬 | **+46%** |
 | 騎士 | [投擲長矛攻擊](../wiki/skills/knight.md#knight-spear_boomerang) | 98.7 萬 | 112 萬 | **+13%** |
 | 十字軍 | [盾牌衝擊](../wiki/skills/swordsman.md#swordsman-shield_bash) | 29.5 萬 | 31.9 萬 | **+8%** |
 | 賢者 | [心靈爆破](../wiki/skills/mage.md#mage-napalm) | 48.9 萬 | 50.2 萬 | **+3%** |
+| 武僧 | [猛龍誇強](../wiki/skills/monk.md#monk-combo_finish) | 62.3 萬 | 59.8 萬 | **−4%** |
 | 獵人 | [爆散陷阱](../wiki/skills/hunter.md#hunter-claymore_trap) | 111 萬 | 103 萬 | **−7%** |
 | 武僧 | [彈指神通](../wiki/skills/monk.md#monk-finger_offensive) | 170 萬 | 147 萬 | **−13%** |
-| 武僧 | [猛虎硬爬山](../wiki/skills/monk.md#monk-advanced_palm_strike) | 80.5 萬 | 69.3 萬 | **−14%** |
-| 巫師 | [心靈爆破](../wiki/skills/mage.md#mage-napalm) | 52.2 萬 | 44.8 萬 | **−14%** |
-| 鐵匠 | [回力斧](../wiki/skills/blacksmith.md#blacksmith-axe_boomerang) | 171 萬 | 130 萬 | **−24%** |
-| 忍者 | [投擲飛鏢](../wiki/skills/ninja.md#ninja-shuriken) | 122 萬 | 92.7 萬 | **−24%** |
 
 ### 實戰比木樁弱最多
 
 | 職業 | 技能 | 木樁單體 | 世界王 | 差距 |
 |---|---|---:|---:|---:|
 | 武僧 | [氣絕崩擊](../wiki/skills/monk.md#monk-advanced_chain_crush) | 209 萬 | 7.8 萬 | **−96%** |
+| 獵人 | [獵鷹突擊](../wiki/skills/hunter.md#hunter-advanced_falcon_assault) | 280 萬 | 13.7 萬 | **−95%** |
 | 鍊金術師 | [生命體召喚](../wiki/skills/alchemist.md#alchemist-call_homunculus) | 451 萬 | 28.4 萬 | **−94%** |
 | 騎士 | [螺旋擊刺](../wiki/skills/knight.md#knight-advanced_spiral) | 223 萬 | 14.6 萬 | **−93%** |
 | 十字軍 | [連續盾擊](../wiki/skills/crusader.md#crusader-advanced_shield_chain) | 203 萬 | 14.6 萬 | **−93%** |
@@ -70,7 +71,6 @@ version: 2.14.1
 | 獵人 | [閃電衝擊](../wiki/skills/hunter.md#hunter-blitz_beat) | 330 萬 | 39.3 萬 | **−88%** |
 | 賢者 | [精神耗弱術](../wiki/skills/sage.md#sage-advanced_soul_burn) | 189 萬 | 22.9 萬 | **−88%** |
 | 忍者 | [雷擊碎](../wiki/skills/ninja.md#ninja-lightning_strike) | 52.1 萬 | 6.4 萬 | **−88%** |
-| 祭司 | [神聖重擊](../wiki/skills/acolyte.md#acolyte-holy_smite) | 119 萬 | 15.0 萬 | **−87%** |
 
 <a id="knight"></a>
 
@@ -168,15 +168,20 @@ version: 2.14.1
 | 實戰名次 | 技能 | 木樁單體 | 世界王實戰 | 差距 | 名次變化 | 不鑽地時 | 鑽地 | 不躲石化 | 頭目倍率 | 攻擊方式 | 最佳站距 | 挨打 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [動物猛擊](../wiki/skills/hunter.md#hunter-beast_strafing) | 343 萬 | 110 萬 | **−68%** | — | 968 萬 | 192 秒 | 109 萬（石化 26 秒） | ×1 | 投射 | 120 | 0.2 條命 |
-| 2 | [爆散陷阱](../wiki/skills/hunter.md#hunter-claymore_trap) | 111 萬 | 103 萬 | **−7%** | ↑4 | 218 萬 | 172 秒 | 99.5 萬（石化 32 秒） | ×1 | 指定地面 | 70 | 1.1 條命 |
+| 2 | [爆散陷阱](../wiki/skills/hunter.md#hunter-claymore_trap) | 111 萬 | 103 萬 | **−7%** | ↑6 | 218 萬 | 172 秒 | 99.5 萬（石化 32 秒） | ×1 | 指定地面 | 70 | 1.1 條命 |
 | 3 | [幻影箭](../wiki/skills/hunter.md#hunter-phantasmic_arrow) | 338 萬 | 97.1 萬 | **−71%** | ↓1 | 1,308 萬 | 179 秒 | 101 萬（石化 4 秒） | ×1 | 貫穿投射 | 70 | 0.3 條命 |
-| 4 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 165 萬 | 46.4 萬 | **−72%** | — | 77.5 萬 | 121 秒 | 47.3 萬（石化 24 秒） | ×1 | 貫穿投射 | 70 | 1.3 條命 |
-| 5 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 117 萬 | 42.8 萬 | **−63%** | — | 67.6 萬 | 122 秒 | 44.2 萬（石化 2 秒） | ×0.4 | 指定地面 | 180 | 0.8 條命 |
-| 6 | [箭雨](../wiki/skills/archer.md#archer-arrow_shower) | 74.4 萬 | 41.5 萬 | **−44%** | ↑1 | 76.4 萬 | 120 秒 | 46.4 萬（石化 6 秒） | ×1 | 遠程鎖定 | 260 | 0.5 條命 |
-| 7 | [閃電衝擊](../wiki/skills/hunter.md#hunter-blitz_beat) | 330 萬 | 39.3 萬 | **−88%** | ↓4 | 64.0 萬 | 117 秒 | 33.5 萬（石化 26 秒） | ×1 | 遠程鎖定 | 70 | 2.6 條命 |
-| 8 | [二連矢](../wiki/skills/archer.md#archer-double_strafe) | 65.4 萬 | 16.3 萬 | **−75%** | — | 18.5 萬 | 89 秒 | 15.5 萬（石化 14 秒） | ×0.35 | 投射 | 350 | 0.4 條命 |
-| 9 | [奧術射擊](../wiki/skills/archer.md#archer-arcane_shot) | 12.6 萬 | 6.8 萬 | **−46%** | — | 7.2 萬 | 81 秒 | 6.2 萬（石化 6 秒） | ×1 | 遠程鎖定 | 120 | 4.0 條命 |
-| 10 | [撤退](../wiki/skills/archer.md#archer-retreat) | 6.0 萬 | 6647 | **−89%** | — | 6647 | 71 秒 | 7175（石化 4 秒） | ×1 | 貫穿投射 | 70 | 0.8 條命 |
+| 4 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 45.7 萬 | 70.8 萬 | **+55%** | ↑9 | 127 萬 | 153 秒 | 66.9 萬（石化 14 秒） | ×1 | 遠程鎖定 | 120 | 0.8 條命 |
+| 5 | [銳利射擊](../wiki/skills/hunter.md#hunter-advanced_sharpshot) | 126 萬 | 62.3 萬 | **−50%** | ↑1 | 181 萬 | 140 秒 | 65.1 萬（石化 0 秒） | ×1 | 貫穿投射 | 70 | 1.3 條命 |
+| 6 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 165 萬 | 46.4 萬 | **−72%** | ↓1 | 77.5 萬 | 121 秒 | 47.3 萬（石化 24 秒） | ×1 | 貫穿投射 | 70 | 1.3 條命 |
+| 7 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 117 萬 | 42.8 萬 | **−63%** | — | 67.6 萬 | 122 秒 | 44.2 萬（石化 2 秒） | ×0.4 | 指定地面 | 180 | 0.8 條命 |
+| 8 | [箭雨](../wiki/skills/archer.md#archer-arrow_shower) | 74.4 萬 | 41.5 萬 | **−44%** | ↑1 | 76.4 萬 | 120 秒 | 46.4 萬（石化 6 秒） | ×1 | 遠程鎖定 | 260 | 0.5 條命 |
+| 9 | [閃電衝擊](../wiki/skills/hunter.md#hunter-blitz_beat) | 330 萬 | 39.3 萬 | **−88%** | ↓6 | 64.0 萬 | 117 秒 | 33.5 萬（石化 26 秒） | ×1 | 遠程鎖定 | 70 | 2.6 條命 |
+| 10 | [霜凍陷阱](../wiki/skills/hunter.md#hunter-advanced_freezing_trap) | 48.9 萬 | 34.2 萬 | **−30%** | ↑2 | 45.6 萬 | 113 秒 | 33.8 萬（石化 16 秒） | ×1 | 指定地面 | 70 | 0.7 條命 |
+| 11 | [定位陷阱](../wiki/skills/hunter.md#hunter-advanced_ankle_snare) | 59.1 萬 | 26.9 萬 | **−55%** | — | 37.6 萬 | 102 秒 | 28.3 萬（石化 13 秒） | ×1 | 指定地面 | 120 | 1.3 條命 |
+| 12 | [二連矢](../wiki/skills/archer.md#archer-double_strafe) | 65.4 萬 | 16.3 萬 | **−75%** | ↓2 | 18.5 萬 | 89 秒 | 15.5 萬（石化 14 秒） | ×0.35 | 投射 | 350 | 0.4 條命 |
+| 13 | [獵鷹突擊](../wiki/skills/hunter.md#hunter-advanced_falcon_assault) | 280 萬 | 13.7 萬 | **−95%** | ↓9 | 22.3 萬 | 85 秒 | 13.5 萬（石化 22 秒） | ×1 | 遠程鎖定 | 120 | 3.2 條命 |
+| 14 | [奧術射擊](../wiki/skills/archer.md#archer-arcane_shot) | 12.6 萬 | 6.8 萬 | **−46%** | — | 7.2 萬 | 81 秒 | 6.2 萬（石化 6 秒） | ×1 | 遠程鎖定 | 120 | 4.0 條命 |
+| 15 | [撤退](../wiki/skills/archer.md#archer-retreat) | 6.0 萬 | 6647 | **−89%** | — | 6647 | 71 秒 | 7175（石化 4 秒） | ×1 | 貫穿投射 | 70 | 0.8 條命 |
 
 <a id="bard"></a>
 
@@ -185,10 +190,18 @@ version: 2.14.1
 | 實戰名次 | 技能 | 木樁單體 | 世界王實戰 | 差距 | 名次變化 | 不鑽地時 | 鑽地 | 不躲石化 | 頭目倍率 | 攻擊方式 | 最佳站距 | 挨打 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [奧義箭亂舞](../wiki/skills/bard.md#bard-arrow_vulcan) | 388 萬 | 126 萬 | **−67%** | — | 1,097 萬 | 206 秒 | 128 萬（石化 16 秒） | ×1 | 投射 | 70 | 0.2 條命 |
-| 2 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 134 萬 | 38.1 萬 | **−72%** | ↑1 | 56.4 萬 | 112 秒 | 35.9 萬（石化 18 秒） | ×1 | 貫穿投射 | 70 | 2.8 條命 |
-| 3 | [不諧和音](../wiki/skills/bard.md#bard-dissonance) | 171 萬 | 36.3 萬 | **−79%** | ↓1 | 48.6 萬 | 114 秒 | 34.8 萬（石化 24 秒） | ×0.4 | 自身周圍 | 70 | 1.5 條命 |
-| 4 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 117 萬 | 34.0 萬 | **−71%** | — | 49.8 萬 | 111 秒 | 34.7 萬（石化 8 秒） | ×0.4 | 指定地面 | 180 | 0.6 條命 |
-| 5 | [命運的塔羅牌](../wiki/skills/bard.md#bard-advanced_tarot) | 82.4 萬 | 16.9 萬 | **−80%** | — | 22.0 萬 | 88 秒 | 18.7 萬（石化 8 秒） | ×1 | 指定地面 | 180 | 1.9 條命 |
+| 2 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 45.1 萬 | 65.7 萬 | **+46%** | ↑6 | 111 萬 | 145 秒 | 63.5 萬（石化 24 秒） | ×1 | 遠程鎖定 | 120 | 1.1 條命 |
+| 3 | [箭雨](../wiki/skills/archer.md#archer-arrow_shower) | 70.1 萬 | 41.1 萬 | **−41%** | ↑3 | 61.2 萬 | 121 秒 | 44.0 萬（石化 14 秒） | ×1 | 遠程鎖定 | 70 | 0.8 條命 |
+| 4 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 134 萬 | 38.1 萬 | **−72%** | ↓1 | 56.4 萬 | 112 秒 | 35.9 萬（石化 18 秒） | ×1 | 貫穿投射 | 70 | 2.8 條命 |
+| 5 | [不諧和音](../wiki/skills/bard.md#bard-dissonance) | 171 萬 | 36.3 萬 | **−79%** | ↓3 | 48.6 萬 | 114 秒 | 34.8 萬（石化 24 秒） | ×0.4 | 自身周圍 | 70 | 1.5 條命 |
+| 6 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 117 萬 | 34.0 萬 | **−71%** | ↓2 | 49.8 萬 | 111 秒 | 34.7 萬（石化 8 秒） | ×0.4 | 指定地面 | 180 | 0.6 條命 |
+| 7 | [冷笑話](../wiki/skills/bard.md#bard-advanced_frost_joke) | 26.7 萬 | 16.9 萬 | **−37%** | ↑4 | 18.9 萬 | 92 秒 | 18.7 萬（石化 8 秒） | ×1 | 自身周圍 | 180 | 1.9 條命 |
+| 8 | [命運的塔羅牌](../wiki/skills/bard.md#bard-advanced_tarot) | 82.4 萬 | 16.9 萬 | **−80%** | ↓3 | 22.0 萬 | 88 秒 | 18.7 萬（石化 8 秒） | ×1 | 指定地面 | 180 | 1.9 條命 |
+| 9 | [傀儡師的把戲](../wiki/skills/bard.md#bard-advanced_marionette) | 32.2 萬 | 15.2 萬 | **−53%** | — | 16.6 萬 | 85 秒 | 14.7 萬（石化 22 秒） | ×1 | 指定地面 | 70 | 5.8 條命 |
+| 10 | [二連矢](../wiki/skills/archer.md#archer-double_strafe) | 61.5 萬 | 13.0 萬 | **−79%** | ↓3 | 14.0 萬 | 80 秒 | 12.5 萬（石化 4 秒） | ×0.35 | 投射 | 350 | 0.3 條命 |
+| 11 | [落花伴著月光下的水車小屋](../wiki/skills/bard.md#bard-advanced_moonlit) | 29.9 萬 | 12.3 萬 | **−59%** | ↓1 | 14.9 萬 | 84 秒 | 14.0 萬（石化 18 秒） | ×1 | 腳下地面 | 70 | 3.3 條命 |
+| 12 | [奧術射擊](../wiki/skills/archer.md#archer-arcane_shot) | 11.2 萬 | 4.9 萬 | **−56%** | — | 5.3 萬 | 74 秒 | 5.0 萬（石化 8 秒） | ×1 | 遠程鎖定 | 180 | 2.8 條命 |
+| 13 | [撤退](../wiki/skills/archer.md#archer-retreat) | 6.1 萬 | 6355 | **−90%** | — | 6355 | 71 秒 | 9959（石化 0 秒） | ×1 | 貫穿投射 | 70 | 0.3 條命 |
 
 <a id="dancer"></a>
 
@@ -197,10 +210,18 @@ version: 2.14.1
 | 實戰名次 | 技能 | 木樁單體 | 世界王實戰 | 差距 | 名次變化 | 不鑽地時 | 鑽地 | 不躲石化 | 頭目倍率 | 攻擊方式 | 最佳站距 | 挨打 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [奧義箭亂舞](../wiki/skills/dancer.md#dancer-arrow_vulcan) | 318 萬 | 133 萬 | **−58%** | — | 807 萬 | 208 秒 | 135 萬（石化 14 秒） | ×1 | 投射 | 70 | 0.2 條命 |
-| 2 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 134 萬 | 38.1 萬 | **−72%** | ↑1 | 56.4 萬 | 112 秒 | 35.9 萬（石化 18 秒） | ×1 | 貫穿投射 | 70 | 2.8 條命 |
-| 3 | [不諧和音](../wiki/skills/dancer.md#dancer-dissonance) | 160 萬 | 34.0 萬 | **−79%** | ↓1 | 46.0 萬 | 109 秒 | 32.7 萬（石化 8 秒） | ×0.4 | 自身周圍 | 180 | 1.5 條命 |
-| 4 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 114 萬 | 33.7 萬 | **−70%** | — | 53.5 萬 | 113 秒 | 32.4 萬（石化 2 秒） | ×0.4 | 指定地面 | 180 | 0.7 條命 |
-| 5 | [命運的塔羅牌](../wiki/skills/dancer.md#dancer-advanced_tarot) | 98.1 萬 | 19.6 萬 | **−80%** | — | 27.4 萬 | 89 秒 | 20.4 萬（石化 10 秒） | ×1 | 指定地面 | 70 | 3.2 條命 |
+| 2 | [火焰箭](../wiki/skills/archer.md#archer-fire_arrow) | 43.2 萬 | 64.6 萬 | **+50%** | ↑6 | 96.7 萬 | 145 秒 | 64.2 萬（石化 24 秒） | ×1 | 遠程鎖定 | 120 | 0.9 條命 |
+| 3 | [箭雨](../wiki/skills/archer.md#archer-arrow_shower) | 68.4 萬 | 39.1 萬 | **−43%** | ↑3 | 60.2 萬 | 120 秒 | 39.2 萬（石化 24 秒） | ×1 | 遠程鎖定 | 70 | 0.9 條命 |
+| 4 | [衝鋒箭](../wiki/skills/archer.md#archer-arrow_repel) | 134 萬 | 38.1 萬 | **−72%** | ↓1 | 56.4 萬 | 112 秒 | 35.9 萬（石化 18 秒） | ×1 | 貫穿投射 | 70 | 2.8 條命 |
+| 5 | [不諧和音](../wiki/skills/dancer.md#dancer-dissonance) | 160 萬 | 34.0 萬 | **−79%** | ↓3 | 46.0 萬 | 109 秒 | 32.7 萬（石化 8 秒） | ×0.4 | 自身周圍 | 180 | 1.5 條命 |
+| 6 | [箭矢暴雨](../wiki/skills/archer.md#archer-arrow_rain) | 114 萬 | 33.7 萬 | **−70%** | ↓2 | 53.5 萬 | 113 秒 | 32.4 萬（石化 2 秒） | ×0.4 | 指定地面 | 180 | 0.7 條命 |
+| 7 | [命運的塔羅牌](../wiki/skills/dancer.md#dancer-advanced_tarot) | 98.1 萬 | 19.6 萬 | **−80%** | ↓2 | 27.4 萬 | 89 秒 | 20.4 萬（石化 10 秒） | ×1 | 指定地面 | 70 | 3.2 條命 |
+| 8 | [傀儡師的把戲](../wiki/skills/dancer.md#dancer-advanced_marionette) | 32.3 萬 | 14.9 萬 | **−54%** | ↑1 | 16.7 萬 | 85 秒 | 14.9 萬（石化 18 秒） | ×1 | 指定地面 | 70 | 4.4 條命 |
+| 9 | [二連矢](../wiki/skills/archer.md#archer-double_strafe) | 65.5 萬 | 14.0 萬 | **−79%** | ↓2 | 15.8 萬 | 85 秒 | 13.9 萬（石化 0 秒） | ×0.35 | 投射 | 350 | 0.4 條命 |
+| 10 | [落花伴著月光下的水車小屋](../wiki/skills/dancer.md#dancer-advanced_moonlit) | 30.1 萬 | 12.1 萬 | **−60%** | — | 15.0 萬 | 84 秒 | 13.9 萬（石化 18 秒） | ×1 | 腳下地面 | 70 | 3.1 條命 |
+| 11 | [驚聲尖叫](../wiki/skills/dancer.md#dancer-advanced_scream) | 14.0 萬 | 7.3 萬 | **−48%** | — | 7.4 萬 | 80 秒 | 8.5 萬（石化 12 秒） | ×1 | 自身周圍 | 70 | 4.8 條命 |
+| 12 | [奧術射擊](../wiki/skills/archer.md#archer-arcane_shot) | 11.2 萬 | 4.9 萬 | **−56%** | — | 5.3 萬 | 74 秒 | 5.0 萬（石化 6 秒） | ×1 | 遠程鎖定 | 180 | 2.8 條命 |
+| 13 | [撤退](../wiki/skills/archer.md#archer-retreat) | 6.2 萬 | 4606 | **−93%** | — | 4606 | 68 秒 | 4378（石化 0 秒） | ×1 | 貫穿投射 | 180 | 0.1 條命 |
 
 <a id="priest"></a>
 
@@ -211,8 +232,15 @@ version: 2.14.1
 | 1 | [神聖之光](../wiki/skills/acolyte.md#acolyte-holy_light) | 168 萬 | 77.1 萬 | **−54%** | ↑1 | 197 萬 | 162 秒 | 74.5 萬（石化 24 秒） | ×0.65 | 遠程鎖定 | 70 | 0.7 條命 |
 | 2 | [神聖殿堂](../wiki/skills/priest.md#priest-advanced_basilica) | 161 萬 | 51.3 萬 | **−68%** | ↑1 | 124 萬 | 129 秒 | 50.1 萬（石化 14 秒） | ×1 | 腳下地面 | 120 | 2.1 條命 |
 | 3 | [十字驅魔攻擊](../wiki/skills/priest.md#priest-magnus_exorcismus) | 324 萬 | 45.9 萬 | **−86%** | ↓2 | 104 萬 | 128 秒 | 52.8 萬（石化 10 秒） | ×0.4 | 指定地面 | 70 | 1.7 條命 |
-| 4 | [天使之光](../wiki/skills/acolyte.md#acolyte-signum_crucis) | 35.3 萬 | 18.0 萬 | **−49%** | ↑1 | 26.4 萬 | 88 秒 | 19.5 萬（石化 6 秒） | ×1 | 指定地面 | 180 | 3.0 條命 |
-| 5 | [神聖重擊](../wiki/skills/acolyte.md#acolyte-holy_smite) | 119 萬 | 15.0 萬 | **−87%** | ↓1 | 19.5 萬 | 85 秒 | 16.6 萬（石化 24 秒） | ×0.35 | 貼身 | 120 | 3.3 條命 |
+| 4 | [光耀之堂](../wiki/skills/priest.md#priest-sanctuary) | 30.8 萬 | 20.7 萬 | **−33%** | ↑2 | 25.0 萬 | 92 秒 | 19.5 萬（石化 30 秒） | ×1 | 腳下地面 | 120 | 1.1 條命 |
+| 5 | [天使之光](../wiki/skills/acolyte.md#acolyte-signum_crucis) | 35.3 萬 | 18.0 萬 | **−49%** | — | 26.4 萬 | 88 秒 | 19.5 萬（石化 6 秒） | ×1 | 指定地面 | 180 | 3.0 條命 |
+| 6 | [神聖重擊](../wiki/skills/acolyte.md#acolyte-holy_smite) | 119 萬 | 15.0 萬 | **−87%** | ↓2 | 19.5 萬 | 85 秒 | 16.6 萬（石化 24 秒） | ×0.35 | 貼身 | 120 | 3.3 條命 |
+| 7 | [天使之淚](../wiki/skills/acolyte.md#acolyte-aqua_benedicta) | 19.0 萬 | 8.5 萬 | **−55%** | — | 9.8 萬 | 78 秒 | 7.5 萬（石化 14 秒） | ×1 | 指定地面 | 70 | 4.7 條命 |
+| 8 | [天使之怒](../wiki/skills/priest.md#priest-advanced_lex_aeterna) | 12.6 萬 | 7.6 萬 | **−39%** | ↑1 | 8.1 萬 | 78 秒 | 7.7 萬（石化 10 秒） | ×1 | 遠程鎖定 | 120 | 3.9 條命 |
+| 9 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 4.6 萬 | **+Infinity%** | ↑3 | 4.7 萬 | 73 秒 | 4.7 萬（石化 30 秒） | ×0.35 | 環繞 | 120 | 4.9 條命 |
+| 10 | [治癒術](../wiki/skills/acolyte.md#acolyte-heal) | 6.9 萬 | 4.4 萬 | **−36%** | — | 4.6 萬 | 73 秒 | 4.8 萬（石化 14 秒） | ×1 | 自身周圍 | 120 | 3.8 條命 |
+| 11 | [聖母之祈福](../wiki/skills/priest.md#priest-benedictio) | 12.9 萬 | 3.9 萬 | **−70%** | ↓3 | 4.0 萬 | 75 秒 | 3.7 萬（石化 16 秒） | ×0.4 | 自身周圍 | 120 | 4.1 條命 |
+| 12 | [緩速術](../wiki/skills/acolyte.md#acolyte-decrease_agi) | 6987 | 1873 | **−73%** | ↓1 | 1873 | 68 秒 | 1675（石化 8 秒） | ×0.4 | 自身周圍 | 70 | 3.0 條命 |
 
 <a id="monk"></a>
 
@@ -222,10 +250,20 @@ version: 2.14.1
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [彈指神通](../wiki/skills/monk.md#monk-finger_offensive) | 170 萬 | 147 萬 | **−13%** | ↑4 | 828 萬 | 212 秒 | 137 萬（石化 18 秒） | ×1 | 投射 | 120 | 0.1 條命 |
 | 2 | [神聖之光](../wiki/skills/acolyte.md#acolyte-holy_light) | 171 萬 | 90.1 萬 | **−47%** | ↑2 | 247 萬 | 171 秒 | 86.2 萬（石化 14 秒） | ×0.65 | 遠程鎖定 | 120 | 0.7 條命 |
-| 3 | [猛虎硬爬山](../wiki/skills/monk.md#monk-advanced_palm_strike) | 80.5 萬 | 69.3 萬 | **−14%** | ↑3 | 135 萬 | 147 秒 | 68.0 萬（石化 8 秒） | ×1 | 貼身 | 70 | 0.8 條命 |
-| 4 | [連環全身掌](../wiki/skills/monk.md#monk-chain_combo) | 321 萬 | 34.4 萬 | **−89%** | ↓3 | 52.9 萬 | 102 秒 | 33.6 萬（石化 15 秒） | ×1 | 貼身 | 120 | 2.9 條命 |
-| 5 | [浸透勁](../wiki/skills/monk.md#monk-advanced_investigate) | 179 萬 | 33.4 萬 | **−81%** | ↓2 | 46.0 萬 | 106 秒 | 31.9 萬（石化 16 秒） | ×1 | 貼身 | 120 | 2.2 條命 |
-| 6 | [氣絕崩擊](../wiki/skills/monk.md#monk-advanced_chain_crush) | 209 萬 | 7.8 萬 | **−96%** | ↓4 | 9.5 萬 | 76 秒 | 9.6 萬（石化 20 秒） | ×1 | 貼身 | 70 | 3.2 條命 |
+| 3 | [猛虎硬爬山](../wiki/skills/monk.md#monk-advanced_palm_strike) | 80.5 萬 | 69.3 萬 | **−14%** | ↑4 | 135 萬 | 147 秒 | 68.0 萬（石化 8 秒） | ×1 | 貼身 | 70 | 0.8 條命 |
+| 4 | [猛龍誇強](../wiki/skills/monk.md#monk-combo_finish) | 62.3 萬 | 59.8 萬 | **−4%** | ↑5 | 174 萬 | 139 秒 | 58.2 萬（石化 10 秒） | ×1 | 貼身 | 120 | 0.9 條命 |
+| 5 | [連環全身掌](../wiki/skills/monk.md#monk-chain_combo) | 321 萬 | 34.4 萬 | **−89%** | ↓4 | 52.9 萬 | 102 秒 | 33.6 萬（石化 15 秒） | ×1 | 貼身 | 120 | 2.9 條命 |
+| 6 | [浸透勁](../wiki/skills/monk.md#monk-advanced_investigate) | 179 萬 | 33.4 萬 | **−81%** | ↓3 | 46.0 萬 | 106 秒 | 31.9 萬（石化 16 秒） | ×1 | 貼身 | 120 | 2.2 條命 |
+| 7 | [天使之光](../wiki/skills/acolyte.md#acolyte-signum_crucis) | 31.0 萬 | 33.3 萬 | **+8%** | ↑3 | 48.7 萬 | 109 秒 | 32.0 萬（石化 40 秒） | ×1 | 指定地面 | 70 | 2.1 條命 |
+| 8 | [阿修羅霸凰拳](../wiki/skills/monk.md#monk-asura_strike) | 29.6 萬 | 25.5 萬 | **−14%** | ↑3 | 38.1 萬 | 101 秒 | 28.5 萬（石化 4 秒） | ×1 | 貼身 | 260 | 0.5 條命 |
+| 9 | [伏虎拳](../wiki/skills/monk.md#monk-advanced_glacier_fist) | 78.1 萬 | 20.0 萬 | **−74%** | ↓1 | 29.9 萬 | 93 秒 | 21.7 萬（石化 6 秒） | ×1 | 貼身 | 70 | 1.8 條命 |
+| 10 | [神聖重擊](../wiki/skills/acolyte.md#acolyte-holy_smite) | 124 萬 | 18.6 萬 | **−85%** | ↓4 | 21.5 萬 | 88 秒 | 18.4 萬（石化 24 秒） | ×0.35 | 貼身 | 70 | 3.7 條命 |
+| 11 | [蓄氣](../wiki/skills/monk.md#monk-call_spirits) | 2312 | 11.4 萬 | **+4836%** | ↑4 | 11.4 萬 | 81 秒 | 10.6 萬（石化 4 秒） | ×1 | 環繞 | 70 | 2.5 條命 |
+| 12 | [天使之淚](../wiki/skills/acolyte.md#acolyte-aqua_benedicta) | 18.9 萬 | 9.6 萬 | **−49%** | — | 10.8 萬 | 79 秒 | 9.5 萬（石化 16 秒） | ×1 | 指定地面 | 70 | 3.5 條命 |
+| 13 | [氣絕崩擊](../wiki/skills/monk.md#monk-advanced_chain_crush) | 209 萬 | 7.8 萬 | **−96%** | ↓11 | 9.5 萬 | 76 秒 | 9.6 萬（石化 20 秒） | ×1 | 貼身 | 70 | 3.2 條命 |
+| 14 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 5.8 萬 | **+Infinity%** | ↑2 | 5.7 萬 | 73 秒 | 5.9 萬（石化 18 秒） | ×0.35 | 環繞 | 120 | 4.8 條命 |
+| 15 | [治癒術](../wiki/skills/acolyte.md#acolyte-heal) | 6.0 萬 | 4.3 萬 | **−28%** | ↓2 | 4.6 萬 | 76 秒 | 4.0 萬（石化 20 秒） | ×1 | 自身周圍 | 70 | 4.4 條命 |
+| 16 | [緩速術](../wiki/skills/acolyte.md#acolyte-decrease_agi) | 6498 | 2373 | **−63%** | ↓2 | 2373 | 70 秒 | 2464（石化 8 秒） | ×0.4 | 自身周圍 | 70 | 3.0 條命 |
 
 <a id="assassin"></a>
 
@@ -234,10 +272,18 @@ version: 2.14.1
 | 實戰名次 | 技能 | 木樁單體 | 世界王實戰 | 差距 | 名次變化 | 不鑽地時 | 鑽地 | 不躲石化 | 頭目倍率 | 攻擊方式 | 最佳站距 | 挨打 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [毒刃](../wiki/skills/assassin.md#assassin-venom_knife) | 186 萬 | 130 萬 | **−30%** | ↑1 | 324 萬 | 204 秒 | 124 萬（石化 12 秒） | ×1 | 投射 | 70 | 0.3 條命 |
-| 2 | [投擲石頭](../wiki/skills/thief.md#thief-throw_stone) | 193 萬 | 83.1 萬 | **−57%** | ↓1 | 185 萬 | 166 秒 | 84.8 萬（石化 8 秒） | ×0.65 | 投射 | 70 | 0.5 條命 |
-| 3 | [撒菱](../wiki/skills/thief.md#thief-caltrops) | 148 萬 | 69.1 萬 | **−53%** | ↑1 | 184 萬 | 151 秒 | 64.0 萬（石化 22 秒） | ×1 | 腳下地面 | 120 | 0.5 條命 |
-| 4 | [黑暗瞬間](../wiki/skills/assassin.md#assassin-advanced_meteor_assault) | 170 萬 | 59.5 萬 | **−65%** | ↓1 | 124 萬 | 137 秒 | 73.9 萬（石化 12 秒） | ×1 | 自身周圍 | 120 | 1.3 條命 |
-| 5 | [飛刀扇](../wiki/skills/thief.md#thief-fan_of_knives) | 74.8 萬 | 28.1 萬 | **−62%** | — | 33.9 萬 | 101 秒 | 27.7 萬（石化 4 秒） | ×0.55 | 自身周圍 | 180 | 3.2 條命 |
+| 2 | [無影之牙](../wiki/skills/assassin.md#assassin-grimtooth) | 98.4 萬 | 83.6 萬 | **−15%** | ↑4 | 1,032 萬 | 162 秒 | 79.3 萬（石化 14 秒） | ×1 | 中距離 | 70 | 0.3 條命 |
+| 3 | [投擲石頭](../wiki/skills/thief.md#thief-throw_stone) | 193 萬 | 83.1 萬 | **−57%** | ↓2 | 185 萬 | 166 秒 | 84.8 萬（石化 8 秒） | ×0.65 | 投射 | 70 | 0.5 條命 |
+| 4 | [撒菱](../wiki/skills/thief.md#thief-caltrops) | 148 萬 | 69.1 萬 | **−53%** | ↑1 | 184 萬 | 151 秒 | 64.0 萬（石化 22 秒） | ×1 | 腳下地面 | 120 | 0.5 條命 |
+| 5 | [黑暗瞬間](../wiki/skills/assassin.md#assassin-advanced_meteor_assault) | 170 萬 | 59.5 萬 | **−65%** | ↓2 | 124 萬 | 137 秒 | 73.9 萬（石化 12 秒） | ×1 | 自身周圍 | 120 | 1.3 條命 |
+| 6 | [音速投擲](../wiki/skills/assassin.md#assassin-sonic_blow) | 153 萬 | 41.4 萬 | **−73%** | ↓2 | 77.9 萬 | 115 秒 | 39.2 萬（石化 22 秒） | ×1 | 貼身 | 120 | 3.5 條命 |
+| 7 | [毒液製作](../wiki/skills/assassin.md#assassin-advanced_create_poison) | 60.7 萬 | 33.4 萬 | **−45%** | ↑2 | 48.0 萬 | 109 秒 | 33.9 萬（石化 20 秒） | ×1 | 指定地面 | 70 | 2.2 條命 |
+| 8 | [飛刀扇](../wiki/skills/thief.md#thief-fan_of_knives) | 74.8 萬 | 28.1 萬 | **−62%** | — | 33.9 萬 | 101 秒 | 27.7 萬（石化 4 秒） | ×0.55 | 自身周圍 | 180 | 3.2 條命 |
+| 9 | [噴砂](../wiki/skills/thief.md#thief-sand_attack) | 21.7 萬 | 20.5 萬 | **−6%** | ↑3 | 24.9 萬 | 97 秒 | 21.0 萬（石化 16 秒） | ×1 | 中距離 | 70 | 0.2 條命 |
+| 10 | [病毒散撥](../wiki/skills/assassin.md#assassin-venom_dust) | 33.5 萬 | 18.4 萬 | **−45%** | — | 20.9 萬 | 91 秒 | 19.1 萬（石化 20 秒） | ×1 | 指定地面 | 70 | 1.2 條命 |
+| 11 | [毒藥瓶](../wiki/skills/thief.md#thief-poison_bomb) | 14.8 萬 | 11.0 萬 | **−26%** | ↑2 | 11.7 萬 | 82 秒 | 10.9 萬（石化 16 秒） | ×1 | 中距離 | 70 | 1.4 條命 |
+| 12 | [心靈震波](../wiki/skills/assassin.md#assassin-advanced_soul_rend) | 33.0 萬 | 7.6 萬 | **−77%** | ↓1 | 8.7 萬 | 78 秒 | 8.6 萬（石化 6 秒） | ×1 | 遠程鎖定 | 70 | 4.1 條命 |
+| 13 | [施毒](../wiki/skills/thief.md#thief-envenom) | 94.3 萬 | 3.4 萬 | **−96%** | ↓6 | 3.2 萬 | 75 秒 | 3.7 萬（石化 10 秒） | ×0.65 | 貼身 | 70 | 3.0 條命 |
 
 <a id="rogue"></a>
 
@@ -250,6 +296,16 @@ version: 2.14.1
 | 3 | [背刺](../wiki/skills/rogue.md#rogue-back_stab) | 193 萬 | 61.8 萬 | **−68%** | ↓1 | 118 萬 | 138 秒 | 57.0 萬（石化 22 秒） | ×1 | 貼身 | 70 | 1.0 條命 |
 | 4 | [卸除鎧甲](../wiki/skills/rogue.md#rogue-advanced_strip_armor) | 170 萬 | 53.7 萬 | **−68%** | ↓1 | 91.0 萬 | 127 秒 | 56.4 萬（石化 14 秒） | ×1 | 遠程鎖定 | 180 | 0.5 條命 |
 | 5 | [塗鴉](../wiki/skills/rogue.md#rogue-graffiti) | 91.4 萬 | 47.7 萬 | **−48%** | — | 80.9 萬 | 128 秒 | 48.3 萬（石化 22 秒） | ×1 | 指定地面 | 70 | 0.5 條命 |
+| 6 | [飛刀扇](../wiki/skills/thief.md#thief-fan_of_knives) | 72.2 萬 | 27.7 萬 | **−62%** | ↑1 | 33.7 萬 | 102 秒 | 26.0 萬（石化 26 秒） | ×0.55 | 自身周圍 | 120 | 2.1 條命 |
+| 7 | [緊密的約束](../wiki/skills/rogue.md#rogue-advanced_close_confine) | 42.9 萬 | 25.0 萬 | **−42%** | ↑1 | 35.4 萬 | 101 秒 | 28.0 萬（石化 8 秒） | ×1 | 自身周圍 | 70 | 1.4 條命 |
+| 8 | [所有卸除](../wiki/skills/rogue.md#rogue-advanced_full_strip) | 35.8 萬 | 21.9 萬 | **−39%** | ↑1 | 26.7 萬 | 94 秒 | 20.7 萬（石化 26 秒） | ×1 | 遠程鎖定 | 120 | 2.3 條命 |
+| 9 | [噴砂](../wiki/skills/thief.md#thief-sand_attack) | 15.6 萬 | 20.8 萬 | **+34%** | ↑4 | 24.9 萬 | 92 秒 | 19.8 萬（石化 20 秒） | ×1 | 中距離 | 70 | 0.5 條命 |
+| 10 | [脅持](../wiki/skills/rogue.md#rogue-intimidate) | 14.6 萬 | 18.9 萬 | **+30%** | ↑4 | 29.4 萬 | 96 秒 | 19.9 萬（石化 20 秒） | ×1 | 貼身 | 70 | 1.9 條命 |
+| 11 | [潛擊](../wiki/skills/rogue.md#rogue-raid) | 24.8 萬 | 8.6 萬 | **−65%** | ↓1 | 9.4 萬 | 78 秒 | 9.0 萬（石化 10 秒） | ×0.55 | 自身周圍 | 70 | 2.2 條命 |
+| 12 | [毒藥瓶](../wiki/skills/thief.md#thief-poison_bomb) | 11.0 萬 | 8.4 萬 | **−24%** | ↑3 | 9.2 萬 | 81 秒 | 8.2 萬（石化 8 秒） | ×1 | 中距離 | 260 | 0.2 條命 |
+| 13 | [偷錢](../wiki/skills/rogue.md#rogue-steal_coin) | 17.0 萬 | 5.7 萬 | **−67%** | ↓1 | 5.9 萬 | 72 秒 | 6.2 萬（石化 14 秒） | ×1 | 貼身 | 120 | 4.6 條命 |
+| 14 | [施毒](../wiki/skills/thief.md#thief-envenom) | 79.4 萬 | 5.4 萬 | **−93%** | ↓8 | 4.7 萬 | 78 秒 | 4.6 萬（石化 20 秒） | ×0.65 | 貼身 | 120 | 2.7 條命 |
+| 15 | [自由保護](../wiki/skills/rogue.md#rogue-advanced_preserve) | 18.5 萬 | 3.7 萬 | **−80%** | ↓4 | 3.5 萬 | 71 秒 | 3.3 萬（石化 10 秒） | ×1 | 遠程鎖定 | 70 | 3.8 條命 |
 
 <a id="blacksmith"></a>
 
@@ -261,8 +317,15 @@ version: 2.14.1
 | 2 | [旋風斧](../wiki/skills/blacksmith.md#blacksmith-axe_tornado) | 94.1 萬 | 33.5 萬 | **−64%** | ↑2 | 40.8 萬 | 110 秒 | 30.7 萬（石化 18 秒） | ×0.55 | 自身周圍 | 70 | 2.4 條命 |
 | 3 | [手推車終結技](../wiki/skills/blacksmith.md#blacksmith-advanced_cart_termination) | 182 萬 | 29.6 萬 | **−84%** | ↓2 | 41.7 萬 | 102 秒 | 29.9 萬（石化 10 秒） | ×1 | 貼身 | 120 | 2.7 條命 |
 | 4 | [野蠻凶砍](../wiki/skills/blacksmith.md#blacksmith-advanced_shatter) | 58.9 萬 | 26.3 萬 | **−55%** | ↑1 | 38.5 萬 | 100 秒 | 29.0 萬（石化 10 秒） | ×1 | 自身周圍 | 70 | 3.2 條命 |
-| 5 | [大地之擊](../wiki/skills/blacksmith.md#blacksmith-advanced_hammer_fall) | 51.4 萬 | 25.0 萬 | **−51%** | ↑1 | 33.5 萬 | 100 秒 | 26.0 萬（石化 12 秒） | ×1 | 自身周圍 | 70 | 3.9 條命 |
-| 6 | [金錢攻擊](../wiki/skills/merchant.md#merchant-mammonite) | 115 萬 | 16.4 萬 | **−86%** | ↓3 | 18.9 萬 | 84 秒 | 16.9 萬（石化 4 秒） | ×0.65 | 貼身 | 120 | 4.3 條命 |
+| 5 | [尋找礦石](../wiki/skills/blacksmith.md#blacksmith-ore_discovery) | 35.4 萬 | 25.9 萬 | **−27%** | ↑2 | 35.0 萬 | 102 秒 | 26.9 萬（石化 8 秒） | ×0.55 | 指定地面 | 260 | 1.3 條命 |
+| 6 | [大地之擊](../wiki/skills/blacksmith.md#blacksmith-advanced_hammer_fall) | 51.4 萬 | 25.0 萬 | **−51%** | — | 33.5 萬 | 100 秒 | 26.0 萬（石化 12 秒） | ×1 | 自身周圍 | 70 | 3.9 條命 |
+| 7 | [露天商店](../wiki/skills/merchant.md#merchant-vending) | 8.9 萬 | 18.3 萬 | **+107%** | ↑4 | 24.3 萬 | 91 秒 | 17.2 萬（石化 12 秒） | ×1 | 指定地面 | 70 | 3.6 條命 |
+| 8 | [金錢攻擊](../wiki/skills/merchant.md#merchant-mammonite) | 115 萬 | 16.4 萬 | **−86%** | ↓5 | 18.9 萬 | 84 秒 | 16.9 萬（石化 4 秒） | ×0.65 | 貼身 | 120 | 4.3 條命 |
+| 9 | [手推車攻擊](../wiki/skills/merchant.md#merchant-cart_revolution) | 25.3 萬 | 12.1 萬 | **−52%** | — | 16.3 萬 | 86 秒 | 13.8 萬（石化 12 秒） | ×0.8 | 中距離 | 180 | 3.3 條命 |
+| 10 | [衝擊震地](../wiki/skills/blacksmith.md#blacksmith-rush_quake) | 27.9 萬 | 7.8 萬 | **−72%** | ↓2 | 8.2 萬 | 75 秒 | 7.8 萬（石化 20 秒） | ×0.55 | 自身周圍 | 120 | 4.0 條命 |
+| 11 | [金幣雨](../wiki/skills/merchant.md#merchant-zeny_rain) | 13.3 萬 | 6.8 萬 | **−49%** | ↓1 | 7.3 萬 | 75 秒 | 6.6 萬（石化 18 秒） | ×0.55 | 指定地面 | 70 | 4.4 條命 |
+| 12 | [貪婪](../wiki/skills/blacksmith.md#blacksmith-greed) | 5.2 萬 | 1.4 萬 | **−72%** | — | 1.5 萬 | 70 秒 | 1.5 萬（石化 4 秒） | ×0.55 | 自身周圍 | 120 | 3.4 條命 |
+| 13 | [手推車衝撞](../wiki/skills/merchant.md#merchant-cart_rush) | 3322 | 7600 | **+129%** | — | 7511 | 68 秒 | 2366（石化 2 秒） | ×1 | 貼身 | 180 | 2.6 條命 |
 
 <a id="alchemist"></a>
 
@@ -273,8 +336,15 @@ version: 2.14.1
 | 1 | [生物調撥](../wiki/skills/alchemist.md#alchemist-summon_flora) | 1,247 萬 | 185 萬 | **−85%** | — | 737 萬 | 225 秒 | 174 萬（石化 14 秒） | ×1 | 腳下地面 | 120 | 0.6 條命 |
 | 2 | [強酸攻擊](../wiki/skills/alchemist.md#alchemist-acid_terror) | 251 萬 | 163 萬 | **−35%** | ↑1 | 691 萬 | 230 秒 | 149 萬（石化 22 秒） | ×1 | 投射 | 120 | 0.8 條命 |
 | 3 | [火煙瓶投擲](../wiki/skills/alchemist.md#alchemist-demonstration) | 121 萬 | 46.9 萬 | **−61%** | ↑1 | 70.1 萬 | 124 秒 | 42.7 萬（石化 20 秒） | ×1 | 指定地面 | 120 | 1.0 條命 |
-| 4 | [植物栽培](../wiki/skills/alchemist.md#alchemist-advanced_cultivation) | 91.7 萬 | 40.8 萬 | **−56%** | ↑1 | 75.2 萬 | 114 秒 | 44.3 萬（石化 22 秒） | ×1 | 指定地面 | 70 | 3.2 條命 |
-| 5 | [生命體召喚](../wiki/skills/alchemist.md#alchemist-call_homunculus) | 451 萬 | 28.4 萬 | **−94%** | ↓3 | 96.2 萬 | 103 秒 | 26.9 萬（石化 0 秒） | ×1 | 環繞 | 70 | 2.5 條命 |
+| 4 | [植物栽培](../wiki/skills/alchemist.md#alchemist-advanced_cultivation) | 91.7 萬 | 40.8 萬 | **−56%** | ↑2 | 75.2 萬 | 114 秒 | 44.3 萬（石化 22 秒） | ×1 | 指定地面 | 70 | 3.2 條命 |
+| 5 | [強酸火煙瓶投擲](../wiki/skills/alchemist.md#alchemist-advanced_acid_bomb) | 38.7 萬 | 32.9 萬 | **−15%** | ↑2 | 48.4 萬 | 111 秒 | 32.6 萬（石化 4 秒） | ×1 | 指定地面 | 350 | 1.8 條命 |
+| 6 | [生命體召喚](../wiki/skills/alchemist.md#alchemist-call_homunculus) | 451 萬 | 28.4 萬 | **−94%** | ↓4 | 96.2 萬 | 103 秒 | 26.9 萬（石化 0 秒） | ×1 | 環繞 | 70 | 2.5 條命 |
+| 7 | [手推車攻擊](../wiki/skills/merchant.md#merchant-cart_revolution) | 28.1 萬 | 17.8 萬 | **−37%** | ↑1 | 20.9 萬 | 89 秒 | 17.4 萬（石化 28 秒） | ×0.8 | 中距離 | 70 | 4.9 條命 |
+| 8 | [露天商店](../wiki/skills/merchant.md#merchant-vending) | 9.4 萬 | 16.7 萬 | **+77%** | ↑3 | 23.4 萬 | 94 秒 | 17.3 萬（石化 6 秒） | ×1 | 指定地面 | 350 | 1.3 條命 |
+| 9 | [氣泡蟲召喚](../wiki/skills/alchemist.md#alchemist-advanced_sphere_mine) | 26.9 萬 | 15.3 萬 | **−43%** | — | 16.5 萬 | 87 秒 | 17.0 萬（石化 2 秒） | ×1 | 指定地面 | 180 | 2.8 條命 |
+| 10 | [金錢攻擊](../wiki/skills/merchant.md#merchant-mammonite) | 106 萬 | 13.2 萬 | **−88%** | ↓5 | 18.3 萬 | 86 秒 | 15.5 萬（石化 2 秒） | ×0.65 | 貼身 | 70 | 4.1 條命 |
+| 11 | [金幣雨](../wiki/skills/merchant.md#merchant-zeny_rain) | 12.8 萬 | 7.0 萬 | **−45%** | ↓1 | 7.2 萬 | 75 秒 | 6.8 萬（石化 8 秒） | ×0.55 | 指定地面 | 180 | 3.9 條命 |
+| 12 | [手推車衝撞](../wiki/skills/merchant.md#merchant-cart_rush) | 2507 | 1.5 萬 | **+483%** | — | 1.4 萬 | 69 秒 | 2.0 萬（石化 2 秒） | ×1 | 貼身 | 70 | 2.6 條命 |
 
 <a id="star_gladiator"></a>
 
@@ -284,10 +354,12 @@ version: 2.14.1
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | 1 | [太陽的溫暖](../wiki/skills/star_gladiator.md#star_gladiator-warmth_sun) | 193 萬 | 117 萬 | **−39%** | ↑1 | 431 萬 | 194 秒 | 113 萬（石化 18 秒） | ×1 | 自身周圍 | 70 | 0.5 條命 |
 | 2 | [新月踢](../wiki/skills/star_gladiator.md#star_gladiator-new_moon_kick) | 335 萬 | 107 萬 | **−68%** | ↓1 | 371 萬 | 184 秒 | 112 萬（石化 16 秒） | ×1 | 貼身 | 180 | 0.5 條命 |
-| 3 | [流星墜落](../wiki/skills/star_gladiator.md#star_gladiator-falling_star) | 82.3 萬 | 60.8 萬 | **−26%** | ↑2 | 130 萬 | 141 秒 | 56.8 萬（石化 6 秒） | ×1 | 中距離 | 180 | 0.7 條命 |
+| 3 | [流星墜落](../wiki/skills/star_gladiator.md#star_gladiator-falling_star) | 82.3 萬 | 60.8 萬 | **−26%** | ↑3 | 130 萬 | 141 秒 | 56.8 萬（石化 6 秒） | ×1 | 中距離 | 180 | 0.7 條命 |
 | 4 | [太陽爆發](../wiki/skills/star_gladiator.md#star_gladiator-solar_burst) | 146 萬 | 56.9 萬 | **−61%** | ↓1 | 81.2 萬 | 130 秒 | 60.6 萬（石化 4 秒） | ×1 | 中距離 | 180 | 1.3 條命 |
 | 5 | [滿月踢](../wiki/skills/star_gladiator.md#star_gladiator-full_moon_kick) | 142 萬 | 26.3 萬 | **−81%** | ↓1 | 38.5 萬 | 106 秒 | 28.3 萬（石化 16 秒） | ×0.4 | 自身周圍 | 70 | 1.4 條命 |
-| 6 | [迴旋踢](../wiki/skills/taekwon.md#taekwon-tornado_kick) | 66.7 萬 | 12.0 萬 | **−82%** | — | 11.3 萬 | 83 秒 | 12.3 萬（石化 6 秒） | ×0.4 | 自身周圍 | 120 | 2.4 條命 |
+| 6 | [砸踢](../wiki/skills/taekwon.md#taekwon-heel_drop) | 103 萬 | 21.3 萬 | **−79%** | ↓1 | 25.5 萬 | 90 秒 | 20.1 萬（石化 12 秒） | ×0.35 | 貼身 | 120 | 4.5 條命 |
+| 7 | [迴旋踢](../wiki/skills/taekwon.md#taekwon-tornado_kick) | 66.7 萬 | 12.0 萬 | **−82%** | — | 11.3 萬 | 83 秒 | 12.3 萬（石化 6 秒） | ×0.4 | 自身周圍 | 120 | 2.4 條命 |
+| 8 | [轉身踢](../wiki/skills/taekwon.md#taekwon-roundhouse) | 50.0 萬 | 7.5 萬 | **−85%** | — | 8.7 萬 | 78 秒 | 10.2 萬（石化 6 秒） | ×0.4 | 自身周圍 | 70 | 2.3 條命 |
 
 <a id="soul_linker"></a>
 
@@ -300,6 +372,7 @@ version: 2.14.1
 | 3 | [艾斯敦](../wiki/skills/soul_linker.md#soul_linker-estun) | 87.0 萬 | 56.2 萬 | **−35%** | ↑1 | 84.4 萬 | 136 秒 | 54.3 萬（石化 16 秒） | ×1 | 遠程鎖定 | 70 | 1.2 條命 |
 | 4 | [砸踢](../wiki/skills/taekwon.md#taekwon-heel_drop) | 91.8 萬 | 16.2 萬 | **−82%** | ↓1 | 18.3 萬 | 89 秒 | 18.0 萬（石化 24 秒） | ×0.35 | 貼身 | 70 | 5.8 條命 |
 | 5 | [迴旋踢](../wiki/skills/taekwon.md#taekwon-tornado_kick) | 51.1 萬 | 7.3 萬 | **−86%** | — | 9.3 萬 | 75 秒 | 8.0 萬（石化 8 秒） | ×0.4 | 自身周圍 | 70 | 4.7 條命 |
+| 6 | [轉身踢](../wiki/skills/taekwon.md#taekwon-roundhouse) | 46.6 萬 | 7.1 萬 | **−85%** | — | 7.3 萬 | 75 秒 | 6.8 萬（石化 6 秒） | ×0.4 | 自身周圍 | 70 | 4.4 條命 |
 
 <a id="ninja"></a>
 
@@ -324,3 +397,4 @@ version: 2.14.1
 | 3 | [四面埋伏](../wiki/skills/gunslinger.md#gunslinger-ground_drift) | 49.0 萬 | 19.0 萬 | **−61%** | ↓1 | 22.9 萬 | 88 秒 | 20.1 萬（石化 0 秒） | ×0.4 | 指定地面 | 180 | 4.2 條命 |
 | 4 | [百步穿楊](../wiki/skills/gunslinger.md#gunslinger-tracking) | 40.9 萬 | 14.8 萬 | **−64%** | ↓1 | 15.8 萬 | 84 秒 | 13.9 萬（石化 6 秒） | ×0.35 | 遠程鎖定 | 350 | 1.7 條命 |
 | 5 | [亡命之徒](../wiki/skills/gunslinger.md#gunslinger-desperado) | 35.7 萬 | 10.1 萬 | **−72%** | — | 11.2 萬 | 82 秒 | 10.6 萬（石化 22 秒） | ×0.4 | 自身周圍 | 70 | 5.4 條命 |
+| 6 | [火力全開](../wiki/skills/gunslinger.md#gunslinger-spread_attack) | 18.0 萬 | 4.8 萬 | **−73%** | — | 5.6 萬 | 75 秒 | 5.4 萬（石化 18 秒） | ×0.4 | 自身周圍 | 70 | 6.2 條命 |

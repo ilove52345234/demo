@@ -2,9 +2,9 @@
 export const MAINS = [
   ["knight", "spear_boomerang"], ["knight", "charge_attack"], ["crusader", "shield_boomerang"], ["crusader", "holy_cross"],
   ["wizard", "jupitel_thunder"], ["wizard", "meteor_storm"], ["sage", "volcano"], ["sage", "soul_strike"],
-  ["hunter", "beast_strafing"], ["hunter", "phantasmic_arrow"], ["bard", "arrow_vulcan"], ["bard", "dissonance"], ["dancer", "arrow_vulcan"], ["dancer", "dissonance"],
+  ["hunter", "beast_strafing"], ["hunter", "claymore_trap"], ["bard", "arrow_vulcan"], ["bard", "dissonance"], ["dancer", "arrow_vulcan"], ["dancer", "dissonance"],
   ["priest", "holy_light"], ["priest", "magnus_exorcismus"], ["monk", "finger_offensive"], ["monk", "holy_light"],
-  ["assassin", "venom_knife"], ["assassin", "caltrops"], ["rogue", "throw_stone"], ["rogue", "graffiti"],
+  ["assassin", "venom_knife"], ["assassin", "throw_stone"], ["rogue", "throw_stone"], ["rogue", "graffiti"],
   ["blacksmith", "axe_boomerang"], ["blacksmith", "axe_tornado"], ["alchemist", "acid_terror"], ["alchemist", "summon_flora"],
   ["star_gladiator", "warmth_sun"], ["star_gladiator", "new_moon_kick"], ["soul_linker", "esma"], ["soul_linker", "estin"],
   ["ninja", "huuma"], ["ninja", "kunai"], ["gunslinger", "rapid_shower"], ["gunslinger", "triple_action"],

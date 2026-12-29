@@ -1,4 +1,4 @@
-import { rank, summarize } from "../lib/strength.js";
+import { better, verdict, rank, summarize } from "../lib/strength.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -72,4 +72,22 @@ test("實戰與木樁的差距", async () => {
   assert.deepEqual(list.map(r => r.skill), ["a", "b"]);
   assert.deepEqual([list[0].gap, list[0].rank, list[0].dummyRank, list[0].rate], [2, 1, 2, 1]); assert.equal(list[0].pure, 900); assert.deepEqual([list[0].stone, list[0].stoned], [12, 250]);
   assert.deepEqual([list[1].gap, list[1].rank, list[1].dummyRank, list[1].rate], [-.5, 2, 1, .4]);
+});
+
+test("同職業兩篇攻略：四項實戰贏得多的較強，平手看遠征", () => {
+  const s = (level, wins, world, dungeon, top) => ({ level, raid: { wins, n: 10, deaths: 1, dps: 1 }, world: { score: world, dps: 1 }, dungeon: { score: dungeon, dps: 1 }, top: { wins: top, n: 10, deaths: 1, dps: 1 } });
+  const a = s(3, 6, 100, 100, 5), b = s(2, 9, 200, 90, 4), c = s(2, 9, 200, 200, 5);
+  assert.deepEqual([b, a].sort(better), [a, b]); // a 贏遠征、副本、最高難度
+  assert.deepEqual([c, a].sort(better), [c, a]); // c 贏兩場世界王，最高難度平手
+  assert.deepEqual([s(2, 9, 200, 100, 5), a].sort(better)[0], a); // 一比一時看遠征
+});
+
+test("判定：達到預測就維持，沒達到就修改，改滿兩次才會棄用", () => {
+  const g = (level, score = 50000) => ({ level, raid: { wins: 6, n: 6, deaths: 1, dps: 1 }, world: { score, dps: 1 }, dungeon: { score, dps: 1 }, top: { wins: 4, n: 4, deaths: 0, dps: 1 } });
+  assert.equal(verdict({ want: 2, now: g(3), rival: g(3), tried: 0 }), "維持");
+  assert.equal(verdict({ want: 3, now: g(2), rival: g(3), tried: 1 }), "修改");
+  assert.equal(verdict({ want: 3, now: g(2, 60000), rival: g(3), tried: 2 }), "維持"); // 改滿兩次但沒有四項全輸：保留，預測寫成沒達到
+  assert.equal(verdict({ want: 3, now: g(2, 40000), rival: { ...g(3), top: { wins: 5, n: 5, deaths: 0, dps: 2 } }, tried: 2 }), "棄用");
+  assert.equal(verdict({ want: 1, now: g(0, 60000), rival: g(3), tried: 2 }), "棄用"); // 連標準難度都過不了
+  assert.equal(verdict({ want: 2, now: g(2), rival: g(3), tried: 0, contrast: true }), "修改");
 });
