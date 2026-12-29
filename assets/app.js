@@ -30,7 +30,7 @@ const guideCard = g => el("a", { className: "guide", href: route(g.id) }, icon(j
 const windowBox = (title, ...body) => el("section", { className: "win" }, el("h2", { textContent: title }), el("div", { className: "pane" }, ...body));
 
 function showHome() {
-  main.replaceChildren(el("h1", { textContent: "RO Survivors 攻略站" }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
+  main.replaceChildren(el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
     windowBox("選擇職業", jobTree()), windowBox("最新攻略", ...guides.map(guideCard)),
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
 }
