@@ -67,7 +67,7 @@ ${table("top", ["通關", "平均死亡", "真實 DPS"], e => { const s = e.top 
 ${table("raid", ["能穩定過的最高難度", "通關", "平均死亡", "真實 DPS"], e => { const s = e.raid ?? e.wait.raid; return s ? [e.raid ? LEVELS[e.level] : "簡單也未達 95%", w(s), d(s.deaths), wan(s.dps)] : ["測試中", "—", "—", "—"]; })}
 ## 同職業兩篇比較
 
-整體較強的排前面。較強是指兩場世界王、單人最高難度、單人遠征四項中贏得多，平手看遠征；有一篇還沒測完的項目不比。
+整體較強的排前面。較強是指兩場世界王、單人最高難度、單人遠征四項中贏得多，平手看遠征；未達 95% 算輸。
 
 | 職業 | 攻略 | 世界王積分 | 副本王積分 | 單人最高難度 | 遠征 |
 |---|---|---:|---:|---:|---|
@@ -79,7 +79,7 @@ const analyse = (e, r) => {
   return [`- **最好的一項：** ${pick(at[0][1])}，第 ${at[0][1]} 名。`, at.at(-1)[1] === at[0][1] ? "" : `- **最差的一項：** ${pick(at.at(-1)[1])}，第 ${at.at(-1)[1]} 名。`, `- **木樁和實戰：** ${real - dummy >= 6 ? "實戰名次比木樁差，木樁成績不能當作實際強度。" : dummy - real >= 6 ? "實戰名次比木樁好，木樁低估了它。" : "兩者名次接近。"}${lost ? `世界王 ${e.world.n} 場有 ${e.world.n - e.world.wins} 場倒下過。` : ""}`].filter(Boolean).join("\n");
 };
 const late = (name, s, why) => s ? `| ${name} | ${wan(s.dps)} | — | ${d(s.deaths)} | ${w(s)} | ${why} |` : `| ${name} | 測試中 | — | — | — | ${why} |`;
-const notes = e => [[false, "還沒測完，先不排名。**列出的是目前最好的換法，還沒達到 95%；沒有成績的還在跑。"], [true, "過不了，不排名。**換卡片、調整素質都試過，過關率仍不到 95%。列出的是最好的一套。"]].map(([over, text]) => { const l = [["top", "單人"], ["raid", "遠征"]].filter(([k]) => !e[k] && !!e.over[k] === over).map(q => q[1]); return l.length ? `> [!WARNING]\n> **${l.join("和")}${text}\n\n` : ""; }).join("");
+const notes = e => [[false, "還沒測完，先不排名。**列出的是目前最好的換法，還沒達到 95%；沒有成績的還在跑。"], [true, "過不了，不排名。**換卡片、調整素質（祭司和武僧神聖之光另加微調天賦）都試過，過關率仍不到 95%。列出的是最好的一套。"]].map(([over, text]) => { const l = [["top", "單人"], ["raid", "遠征"]].filter(([k]) => !e[k] && !!e.over[k] === over).map(q => q[1]); return l.length ? `> [!WARNING]\n> **${l.join("和")}${text}\n\n` : ""; }).join("");
 const blockFor = g => { const r = standing(g), at = k => `**第 ${r[k]} 名**`, e = g; return `<!-- strength:start 由 sim/report.mjs 產生，不要手改 -->
 
 ${notes(e)}這篇在全部 ${total} 篇攻略中的名次。完整名單看[全攻略強度排名](../strength/ranking.md)，測法看[模擬測試方法](../strength/methods.md)。單人和遠征是[換裝後](#stages)的成績。

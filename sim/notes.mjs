@@ -13,7 +13,7 @@ export const NOTES = {
   "monk-finger-offensive": { doubt: "放棄金剛不壞後，單人高難度會不會倒" },
   "assassin-venom-knife": { pros: "遠距離投射，高階拳刃修練再加傷害，頭目不減傷。", cons: "刺客血少，沒有位移技可以脫身。", doubt: "木樁上致命塗毒最強，實際打王卻輸給高階拳刃修練那組，單人是不是也一樣" },
   "assassin-throw-stone": { solo: "保持距離不停丟，怪靠近就讓無影之牙和黑暗瞬間清掉。" },
-  "rogue-graffiti": { pros: "不用貼身，群體第一，卸除鎧甲讓塗鴉更痛。" },
+  "rogue-graffiti": { pros: "不用貼身，群體是流氓第一，卸除鎧甲讓塗鴉更痛。" },
   "blacksmith-axe-boomerang": { doubt: "大地之擊在木樁上更強，打王卻輸給這一組，清怪多的地圖可能相反" },
   "alchemist-acid-terror": { boss: "站約 120，保持不斷丟，再用氣泡蟲補傷害。", doubt: "拿掉生物調撥後，單體夠不夠" },
   "alchemist-summon-flora": { doubt: "花不會動，單人高難度被追著跑時還有沒有輸出" },

@@ -64,3 +64,18 @@ test("加測還沒做完的寫「加測中」，全部做完才寫不建議", ()
   assert.equal(row({ swap }), "| 單人冰之洞窟 | 換三件仍不到 95%，加測中 | 0% → 21% | 20% |"); assert.equal(line({ swap }), "- **打單人冰之洞窟：** 換三件仍只過 21/100，加測中。");
   assert.match(row({ swap, points: bad }), /調整素質再換三件仍不到 95%，加測中/); assert.match(row({ swap, points: bad, opener: bad }), /不建議/); assert.match(line({ swap, points: bad, opener: bad }), /不建議。調整素質再換三件仍只過 41/);
 });
+
+test("兩批合計達 95% 就算過關，首批少一兩場也一樣；合計不到就不算", () => {
+  const near = (wins, exam) => tuned(level("raid3", 9, null, ng(wins, exam)));
+  const pass = settle({ swap, points: { levels: [near(47, 48)] } });
+  assert.equal(pass.levels.length, 1); assert.equal(pass.levels[0].pick.wins, 47); assert.equal(pass.levels[0].pick.sure, false); assert.equal(pass.levels[0].point, "VIT 40、AGI 40");
+  assert.equal(settle({ swap, points: { levels: [near(49, 45)] } }).levels.length, 2);
+});
+
+test("沒過關時列出三批裡最好的一套；加測沒輪到的難度寫加測中", () => {
+  const two = { id: "monk-holy-light", levels: [level("raid1", 0, null, ng(10, 11)), level("raid0", 0, null, ng(12, 11))] }, bad = m => tuned(level(m, 0, null, ng(20, 21)));
+  const got = settle({ swap: two, points: { levels: [bad("raid1")] }, opener: { opener: open, levels: [tuned(level("raid1", 0, null, ng(30, 31)))] } });
+  assert.equal(got.levels[0].closest.wins, 30); assert.equal(got.levels[0].open, undefined); assert.match(rowsOf(got, worn, card, talent)[0], /微調天賦、素質再換三件仍不到 95%，不建議 \| 0% → 61%/);
+  assert.equal(got.levels[1].open, true); assert.equal(got.final, false);
+  assert.equal(settle({ swap: { ...two, id: "x-y" }, points: { levels: [bad("raid1"), bad("raid0")] } }).final, true);
+});

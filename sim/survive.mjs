@@ -48,7 +48,8 @@ async function search(modes, curve) { const tried = new Map(), out = { modes, tr
   if (!out.pick) { const top = [...tried.values()].sort((a, b) => b.progress - a.progress)[0], s = await test(top.c, false), e = await fight(s.x, exam, modes, "正式：" + s.c.name); out.closest = { ...tidy(s), x: s.x, exam: e }; say("最接近", s.c.name, show(e)); }
   out.tried = [...tried.values()].map(tidy); return out; }
 if (POINTS) { report.points = true; if (OPEN) { const b = await build(world); report.opener = { skill: OPEN, before: b.talents, after: b0.talents }; if (JSON.stringify({ ...b, talents: 0 }) !== JSON.stringify({ ...b0, talents: 0 })) throw Error("開局天賦動到天賦以外的東西"); } const old = lines("swaps-2.14.1.jsonl").find(q => q.id === id && q.stage === stage), b1 = b0, bare = b => JSON.stringify({ ...b, stats: 0 });
-  for (const level of old.levels.filter(l => !l.pick)) { const scan = [], hint = fromKey(level.closest.key, holes);
+  const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null; if (only) report.only = only; // 只補測一個難度
+  for (const level of old.levels.filter(l => !l.pick && (!only || l.modes[0] === only))) { const scan = [], hint = fromKey(level.closest.key, holes);
     for (const p of points(b1.stats, !!OPEN)) { base = { ...x0, want: { ...x0.want, ...p.want } }; b0 = await build(base); if (!b0 || bare(b0) !== bare(b1)) throw Error("動到配點以外的東西：" + p.name);
       for (const c of [none, hint]) { const x = await wear(c), s = { point: p, base, b0, c, x, loss: await loss(x), ...await fight(x, pick, level.modes, p.name + "＋" + c.name, true) }; scan.push(s); say(level.modes.join(), p.name, c.name, `損失 ${pct(s.loss)}`, show(s)); } }
     const best = bestPoint(scan); ({ base, b0 } = best); say("採用配點", best.point.name, JSON.stringify(b0.stats)); const s = await search(level.modes, false);

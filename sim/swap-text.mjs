@@ -10,14 +10,16 @@ export function phrase(key, worn, card) {
   return "把" + out.join("，");
 }
 const total = s => ({ wins: s.wins + s.exam.wins, n: s.n + s.exam.n }), rate = s => pct(s.wins / s.n);
+// 兩批合計達 95% 就算過關。程式挑選時首批沒到 48 場就先排除，確認批補上來的在這裡認回來
+const accept = l => { const c = l?.closest; if (!c || l.pick || c.n < 50 || c.exam.n < 50) return l; const s = total(c); return s.wins / s.n >= .95 ? { ...l, pick: { ...c, sure: false } } : l; };
 // 只換卡片過不了的難度，依序看「調整配點」和「開局天賦」的加測；開局天賦要配點測完仍過不了才採用
 export const OPENERS = ["priest-holy-light", "priest-magnus-exorcismus", "monk-holy-light"];
 export function settle({ swap, points, opener }) {
-  if (!swap) return null; const levels = [], at = (r, l) => r?.levels.find(q => q.modes[0] === l.modes[0]), won = l => l.closest ? total(l.closest).wins : -1, done = !!points && (!OPENERS.includes(swap.id) || !!opener);
-  for (const l of swap.levels) { let q = l; const p = at(points, l), o = at(opener, l), base = l.tried[0];
-    if (!l.pick && p) { if (p.pick) q = { ...p, base }; else if (o?.pick) q = { ...o, base, opener: opener.opener }; else q = { ...won(p) >= won(l) ? p : l, base, tuned: true }; }
-    levels.push(q.pick || done ? q : { ...q, open: true }); if (q.pick) break; }
-  return { ...swap, levels, final: !!levels.at(-1).pick || done };
+  if (!swap) return null; const levels = [], at = (r, l) => accept(r?.levels.find(q => q.modes[0] === l.modes[0])), won = l => l.closest ? total(l.closest).wins : -1, done = !!points && (!OPENERS.includes(swap.id) || !!opener);
+  for (const raw of swap.levels) { const l = accept(raw); let q = l; const p = at(points, l), o = at(opener, l), base = l.tried[0];
+    if (!l.pick && p) { if (p.pick) q = { ...p, base }; else if (o?.pick) q = { ...o, base, opener: opener.opener }; else { const best = won(p) >= won(l) ? p : l; q = o && won(o) > won(best) ? { ...o, base, tuned: true, opener: opener.opener } : { ...best, base, tuned: true }; } }
+    levels.push(q.pick || done && p ? q : { ...q, open: true }); if (q.pick) break; } // 加測跑到時間上限、沒輪到的難度也算還在加測
+  return { ...swap, levels, final: !levels.at(-1).open };
 }
 // 讀三批結果，合併成每篇攻略的 { solo, raid }
 export const FILES = { swap: "swaps", points: "points", opener: "opener" };
@@ -28,7 +30,7 @@ const extra = (l, talent) => { const out = [];
   if (l.point && l.point !== "素質不變") out.push("素質改點 " + Object.entries(l.stats).filter(([, v]) => v > 3).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k.toUpperCase()} ${v}`).join("、"));
   return out; };
 const change = (l, s, worn, card, talent) => { const more = extra(l, talent); return more.length ? [...more, ...s.key ? [phrase(s.key, worn, card)] : []].join("；") : phrase(s.key, worn, card); };
-const FAIL = l => l.tuned ? "調整素質再換三件仍" : "換三件仍";
+const FAIL = l => l.opener ? "微調天賦、素質再換三件仍" : l.tuned ? "調整素質再換三件仍" : "換三件仍";
 export const rowsOf = (report, worn, card, talent) => report.levels.map(l => { const base = rate(l.base ?? l.tried[0]), name = LEVEL[l.modes[0]], s = l.pick ?? l.closest, after = rate(total(s)), text = change(l, s, worn, card, talent), lost = pct(Math.max(0, s.loss));
   return l.pick ? `| **${name}** | ${text} | ${text !== "不用換" ? base + " → " : ""}**${after}**${s.single ? "（50 場）" : s.sure ? "" : "（壓線）"} | ${lost} |` : `| ${name} | ${FAIL(l)}不到 95%，${l.open ? "加測中" : "不建議"} | ${base} → ${after} | ${lost} |`; });
 // 遠征的換法拿去打單人也測過 50 場、達 95% 時，兩邊用同一種，攻略只要寫一句；單人本來就不用換的不算

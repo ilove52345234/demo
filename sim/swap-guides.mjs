@@ -7,7 +7,9 @@ const root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFil
 const store = k => `sim/results/${FILES[k]}-2.14.1.jsonl`, books = Object.fromEntries(Object.keys(FILES).map(k => [k, new Map((existsSync(root + store(k)) ? parse(read(store(k))) : []).map(r => [r.id + " " + r.stage, r]))]));
 if (at > 0) for (const f of readdirSync(process.argv[at + 1], { recursive: true }).filter(f => f.endsWith(".jsonl"))) {
   const r = parse(readFileSync(join(process.argv[at + 1], f), "utf8")).filter(q => q.kind === "report").at(-1);
-  if (!r?.done) { console.log("沒跑完，略過：" + f); continue; } books[r.opener ? "opener" : r.points ? "points" : "swap"].set(r.id + " " + r.stage, r);
+  if (!r?.done) { console.log("沒跑完，略過：" + f); continue; } const book = books[r.opener ? "opener" : r.points ? "points" : "swap"], key = r.id + " " + r.stage, had = book.get(key);
+  // 只補測一個難度的報告（--only）併進原本那份，不整份蓋掉
+  book.set(key, r.only && had ? { ...had, levels: [...had.levels.filter(l => l.modes[0] !== r.only), ...r.levels].sort((a, b) => b.modes[0].localeCompare(a.modes[0])) } : r);
 }
 for (const [k, m] of Object.entries(books)) if (m.size) writeFileSync(root + store(k), [...m.values()].sort((a, b) => (a.id + a.stage).localeCompare(b.id + b.stage)).map(r => JSON.stringify(r)).join("\n") + "\n");
 const all = gather(Object.fromEntries(Object.entries(books).map(([k, m]) => [k, [...m.values()]])));
@@ -36,8 +38,6 @@ ${[...solo, ...raid].join("\n")}
 「換後」是兩批各 50 場合計，做法見[換裝流程](../strength/methods.md#swap)。木樁輸出少，是站著打不會還手的木樁量的。實戰倒下就沒有輸出，所以換卡後的實戰 DPS 通常反而更高。${cut ? "這篇的遠征測到時間上限就停了，可能還有更好的換法。" : ""}
 ${[got.solo, got.raid].map(curveOf).filter(Boolean).map(c => "\n" + c + "\n").join("")}`);
   sub(/下表是\*\*世界王版\*\*[\s\S]*?(?=\n\| 部位 \|)/, `下表是**世界王版**，目標是全身 T4、精煉 +4。+5 以上失敗會連卡片和寶石一起消失。\n\n${stageLines(got, worn, card, talent).join("\n")}\n`);
-  const old = "這節的單人與遠征是**舊配置**的成績", note = `> [!NOTE]\n> ${old}，新換法的成績在[打單人或遠征要換什麼](#stages)。判定等全部重測完才更新。`;
-  if (!t.includes(old)) sub(/## 實測數據\n/, `## 實測數據\n\n${note}\n`);
   // 重點整理下方那句：遠征穩定過到哪一級、單人過不過得了
   if (got.raid) { const q = reached(got.raid), l = got.raid.levels.at(-1), re = /(?:舊配置在)?電腦走位模擬(?:中，[^*。]*\*\*沒辦法穩定單人過遠征\*\*（[^）]*）|[^*。]*能單人過遠征\*\*[^*]+\*\*(?:（過關率 \d+%）)?)(?:，(?:但)?(?:\*\*)?單人最高難度(?:也)?過不了(?:\*\*)?)?/, how = l.opener ? "換卡並微調素質、天賦後" : l.point ? "換卡並調整素質後" : l.pick?.key ? "換卡後" : "", solo = got.solo && !reached(got.solo) && got.solo.final;
     if (re.test(t)) sub(re, q ? `電腦走位模擬${how}能單人過遠征**${q.name}**（過關率 ${Math.round(q.wins / q.n * 100)}%）${solo ? "，但**單人最高難度過不了**" : ""}` : `電腦走位模擬中，${l.tuned ? "換卡並調整素質" : "只換卡片"}**沒辦法穩定單人過遠征**（四個難度都不到 95%）${solo ? "，單人最高難度也過不了" : ""}`); }

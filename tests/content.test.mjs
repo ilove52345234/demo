@@ -106,3 +106,15 @@ test("同職業攻略依排名頁的比較表排強度，並讀出四項實戰�
   assert.deepEqual(ranks.map(r => r[0]), ["世界王", "副本王", "單人最高難度", "單人遠征"]); assert.ok(ranks.every(r => Number.isInteger(r[1])));
   assert.deepEqual(realRanks("還沒測"), []);
 });
+
+test("同職業比較：加測做完仍未達 95% 算輸，還沒測完的才不比", () => {
+  const g = (score, top, over = {}) => ({ world: { score, dps: 1 }, dungeon: { score, dps: 1 }, level: 0, raid: { wins: score < 850 ? 10 : 9, n: 10, deaths: 1, dps: 1 }, top, over }), won = { wins: 99, n: 100, deaths: 1, dps: 1 };
+  assert.ok(better(g(900, null, { top: true }), g(800, won)) > 0); // 二比二，平手看遠征
+  const same = g(800, won); same.raid = { ...same.raid, wins: 9 }; assert.ok(better(g(900, null), same) < 0); // 沒測完就不比，兩場世界王贏
+});
+
+test("判定：標準難度過關率有一半，就不算連標準都過不了", () => {
+  const g = (level, score) => ({ level, raid: null, world: { score, dps: 1 }, dungeon: { score, dps: 1 }, top: null });
+  assert.equal(verdict({ want: 2, now: g(0, 60000), rival: g(3, 50000), tried: 3, standard: .92 }), "維持");
+  assert.equal(verdict({ want: 2, now: g(-1, 60000), rival: g(-1, 50000), tried: 3, standard: .02 }), "棄用");
+});
