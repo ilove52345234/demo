@@ -80,6 +80,16 @@ async function addIcons(holder) {
   }
 }
 
+// 排名頁的職業選單：選到的職業，在每張有「職業」欄的表裡整列高亮；離開再回來仍保留選擇
+let picked = "";
+function jobPicker(holder) {
+  const rows = [...holder.querySelectorAll("table")].flatMap(t => { const at = [...t.tHead.rows[0].cells].findIndex(c => c.textContent.trim() === "職業"); return at < 0 ? [] : [...t.tBodies[0].rows].map(row => [row, row.cells[at].textContent.trim()]); });
+  const select = el("select", { id: "job-pick" }, el("option", { value: "", textContent: "不指定" }), ...playable.map(j => el("option", { value: j.name, textContent: j.name })));
+  const paint = () => { picked = select.value; for (const [row, name] of rows) row.classList.toggle("picked", !!picked && name === picked); };
+  select.value = picked; select.addEventListener("change", paint); paint();
+  return el("div", { className: "picker" }, el("label", { htmlFor: "job-pick", textContent: "高亮職業" }), select);
+}
+
 const MARKS = { NOTE: "說明", TIP: "建議", WARNING: "注意", IMPORTANT: "重點" };
 async function showPage(page, anchor, ticket) {
   const { meta, body } = parsePage(await (await load("content/" + page.file)).text());
@@ -116,6 +126,7 @@ async function showPage(page, anchor, ticket) {
     input.addEventListener("input", () => { const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const row of rows) { row.hidden = !words.every(w => row.textContent.toLowerCase().includes(w)); n += !row.hidden; } count.textContent = `${n} 筆`; });
     wrap.before(el("div", { className: "filter" }, input, count));
   }
+  if (page.id === "strength/ranking") holder.querySelector("h2").before(jobPicker(holder));
   const guide = page.id.startsWith("guides/");
   const parts = [el("div", { className: meta.cover ? "hero" : "" }, guide ? icon(job.get(meta.job).icon) : null, el("div", {}, el("h1", { textContent: meta.title }), el("p", { className: "lead", textContent: meta.summary })))];
   if (meta.cover) parts[0].style.setProperty("--art", `url("${meta.cover.replace(/["\\]/g, "")}")`);
