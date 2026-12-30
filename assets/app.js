@@ -1,6 +1,6 @@
 import { marked } from "../vendor/marked.js";
 import DOMPurify from "../vendor/purify.js";
-import { parsePage, search } from "../lib/content.js";
+import { finalJobs, parsePage, search } from "../lib/content.js";
 
 const $ = id => document.getElementById(id);
 const load = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw Error(`${path}：${r.status}`); return r; };
@@ -28,12 +28,12 @@ function buildNav() {
   nav.append(section("強度與測試", lab.map(p => [p.title, route(p.id)])), section("職業攻略", [["職業攻略專區", "#/jobs"], ...guides.map(g => [g.title, route(g.id)]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
 }
 
-function jobTree() {
+function jobGrid() {
   const tile = j => {
     const own = guides.filter(g => g.job === j.id);
     return el("a", { className: own.length ? "job has" : "job", href: own.length ? route(own[0].id) : route("wiki/jobs/" + j.id) }, icon(j.icon), el("b", { textContent: j.name }), el("small", { textContent: own.length ? `${own.length} 篇攻略` : "尚無攻略" }));
   };
-  return el("div", { className: "tree" }, ...jobs.filter(j => j.next).map(first => el("div", { className: "branch" }, tile(first), first.next.length ? el("div", { className: "next" }, ...first.next.map(id => tile(job.get(id)))) : null)));
+  return el("div", { className: "tree" }, ...finalJobs(jobs).map(tile));
 }
 const guideCard = g => el("a", { className: "guide", href: route(g.id) }, icon(job.get(g.job).icon), el("div", {}, el("b", { textContent: g.title }), el("p", { textContent: g.summary }), el("small", { textContent: [job.get(g.job).name, ...g.modes, `${g.version} 版`, g.status].join(" · ") })));
 const windowBox = (title, ...body) => Object.assign(foldable("home:" + title, true, title, el("div", { className: "pane" }, ...body)), { className: "win" });
@@ -41,11 +41,11 @@ const windowBox = (title, ...body) => Object.assign(foldable("home:" + title, tr
 function showHome() {
   main.replaceChildren(el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
     windowBox("強度與測試", el("ul", { className: "lab" }, ...lab.map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary }))))),
-    windowBox("選擇職業", jobTree()), windowBox("最新攻略", ...guides.map(guideCard)),
+    windowBox("選擇職業", jobGrid()), windowBox("最新攻略", ...guides.map(guideCard)),
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
 }
 function showJobs() {
-  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: "點有攻略的職業直接看攻略；還沒有攻略的職業會帶你到百科的職業介紹。" }), windowBox("職業樹", jobTree()), windowBox("全部攻略", ...guides.map(guideCard)),
+  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: "點職業直接看攻略；還沒有攻略的職業會帶你到百科的職業介紹。" }), windowBox("選擇職業", jobGrid()), windowBox("全部攻略", ...guides.map(guideCard)),
     el("p", {}, "想補上缺的職業？請看", el("a", { href: "#/contribute", textContent: "投稿與模板" }), "。"));
 }
 

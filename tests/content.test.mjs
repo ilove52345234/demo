@@ -2,10 +2,11 @@ import { better, verdict, rank, summarize } from "../lib/strength.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { checkGuide, entryImages, GUIDE_SECTIONS, parsePage, search, searchRows } from "../lib/content.js";
+import { checkGuide, entryImages, finalJobs, GUIDE_SECTIONS, parsePage, search, searchRows } from "../lib/content.js";
 
 const template = await readFile(new URL("../templates/guide.md", import.meta.url), "utf8");
-const jobs = JSON.parse(await readFile(new URL("../content/jobs.json", import.meta.url))).map(j => j.id);
+const allJobs = JSON.parse(await readFile(new URL("../content/jobs.json", import.meta.url)));
+const jobs = finalJobs(allJobs).map(j => j.id);
 
 test("模板本身符合格式", () => assert.deepEqual(checkGuide(parsePage(template), jobs), []));
 test("缺章節、改名與順序錯誤都會被擋下", () => {
@@ -90,4 +91,10 @@ test("判定：達到預測就維持，沒達到就修改，改滿兩次才會�
   assert.equal(verdict({ want: 3, now: g(2, 40000), rival: { ...g(3), top: { wins: 5, n: 5, deaths: 0, dps: 2 } }, tried: 2 }), "棄用");
   assert.equal(verdict({ want: 1, now: g(0, 60000), rival: g(3), tried: 2 }), "棄用"); // 連標準難度都過不了
   assert.equal(verdict({ want: 2, now: g(2), rival: g(3), tried: 0, contrast: true }), "修改");
+});
+
+test("攻略職業不含有二轉的一轉職業，忍者和神槍手保留", () => {
+  assert.equal(jobs.length, 17); for (const id of ["swordsman", "mage", "archer", "acolyte", "thief", "merchant", "taekwon"]) assert.ok(!jobs.includes(id), id);
+  assert.deepEqual(jobs.slice(0, 2), ["knight", "crusader"]); assert.ok(jobs.includes("ninja") && jobs.includes("gunslinger"));
+  assert.match(checkGuide(parsePage(template.replace(/^job: .*/m, "job: swordsman")), jobs).join(), /不是職業代號/);
 });

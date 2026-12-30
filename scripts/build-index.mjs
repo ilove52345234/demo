@@ -2,10 +2,10 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkGuide, entryImages, parsePage, searchRows, withoutCode } from "../lib/content.js";
+import { checkGuide, entryImages, finalJobs, parsePage, searchRows, withoutCode } from "../lib/content.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
-const jobs = JSON.parse(await readFile(root + "jobs.json", "utf8")).map(job => job.id);
+const jobs = finalJobs(JSON.parse(await readFile(root + "jobs.json", "utf8"))).map(job => job.id);
 const files = (await readdir(root, { recursive: true })).filter(file => file.endsWith(".md")).sort();
 const images = {}, all = new Set(await readdir(root, { recursive: true }));
 const pages = [], rows = [], errors = [], anchors = new Map(), links = [];

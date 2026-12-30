@@ -29,17 +29,27 @@ summary: 攻略都是 Markdown 檔，複製模板填好就能發布。
 
 ## 職業代號
 
-| 一轉 | 二轉 |
+攻略只寫最終職業，有二轉的一轉職業不收。
+
+| 職業 | 代號 |
 |---|---|
-| 劍士 `swordsman` | 騎士 `knight`、十字軍 `crusader` |
-| 魔法師 `mage` | 巫師 `wizard`、賢者 `sage` |
-| 弓箭手 `archer` | 獵人 `hunter`、吟遊詩人 `bard`、舞孃 `dancer` |
-| 服事 `acolyte` | 祭司 `priest`、武僧 `monk` |
-| 盜賊 `thief` | 刺客 `assassin`、流氓 `rogue` |
-| 商人 `merchant` | 鐵匠 `blacksmith`、鍊金術師 `alchemist` |
-| 跆拳少年 `taekwon` | 拳聖 `star_gladiator`、悟靈士 `soul_linker` |
-| 忍者 `ninja` | 沒有二轉 |
-| 神槍手 `gunslinger` | 沒有二轉 |
+| 騎士 | `knight` |
+| 十字軍 | `crusader` |
+| 巫師 | `wizard` |
+| 賢者 | `sage` |
+| 獵人 | `hunter` |
+| 吟遊詩人 | `bard` |
+| 舞孃 | `dancer` |
+| 祭司 | `priest` |
+| 武僧 | `monk` |
+| 刺客 | `assassin` |
+| 流氓 | `rogue` |
+| 鐵匠 | `blacksmith` |
+| 鍊金術師 | `alchemist` |
+| 拳聖 | `star_gladiator` |
+| 悟靈士 | `soul_linker` |
+| 忍者 | `ninja` |
+| 神槍手 | `gunslinger` |
 
 ## 連到百科
 
