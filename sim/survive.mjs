@@ -1,9 +1,9 @@
-// 以世界王配置為底，只換卡片或裝備，找出換最少件就能過 95% 的配置：node sim/survive.mjs <攻略> <boss|solo|raid> <輸出檔> [--n 100] [--first 30] [--workers 4] [--limit 270]
+// 以世界王配置為底，只換卡片或裝備，找出換最少件就能過 95% 的配置：node sim/survive.mjs <攻略> <boss|solo|raid> <輸出檔> [--n 50] [--first 20] [--workers 4] [--limit 270]
 // 1. 目前線上配置、不換、復活卡 1～4 張各打滿 n 場  2. 換一件的全部試；沒有合格才試換兩件，再不行才換三件
 // 3. 其他組合先打 first 場，輸太多而不可能到 95% 就停，其餘打滿 n 場  4. 合格者選實戰輸出最高的，換另一批種子再打 n 場確認
 // 遠征噩夢找不到合格的，就往下一個難度用同樣方法找
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs"; import { lifeCards } from "./options.mjs"; import { apply, choose, count, extend, life, none, pairs, passed, singles } from "./swaps.mjs";
-const [id, stage, out] = process.argv.slice(2), arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : +process.argv[i + 1]; }, N = arg("n", 100), FIRST = Math.min(N, arg("first", 30)), LIMIT = arg("limit", 270), t0 = Date.now(), mins = () => (Date.now() - t0) / 6e4;
+const [id, stage, out] = process.argv.slice(2), arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : +process.argv[i + 1]; }, N = arg("n", 50), FIRST = Math.min(N, arg("first", 20)), LIMIT = arg("limit", 270), t0 = Date.now(), mins = () => (Date.now() - t0) / 6e4;
 const lines = f => readFileSync(new URL("results/" + f, import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)), r = ROUTES.find(q => q.id === id), labs = labsOf(r.job), rec = w => lines(`patch-${w}-2.14.1.jsonl`).find(q => q.id === id);
 const x0 = rec("boss").x, now = rec(stage).x, MODES = { boss: ["world", "dungeon"], solo: ["top"], raid: ["raid3"] }[stage], pick = Array.from({ length: N }, (_, i) => 1009 * (i + 1)), exam = Array.from({ length: N }, (_, i) => 500009 + i * 7717);
 writeFileSync(out, ""); const app = await boot(), lanes = await Promise.all(Array.from({ length: arg("workers", 4) }, () => app.lane())), save = o => appendFileSync(out, JSON.stringify(o) + "\n"), say = (...a) => console.log(mins().toFixed(1), "分", id, stage, ...a);
