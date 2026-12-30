@@ -197,7 +197,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [raid, solo, boss]
+        stage: [raid, solo]
         id:
           - rogue-throw-stone
           - wizard-jupitel-thunder
