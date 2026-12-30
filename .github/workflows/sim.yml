@@ -4,9 +4,10 @@ name: 雲端模擬
 # 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix；
 # 推到 cloud-hundred 每項打 100 場，並依效益 ÷ 輸出損失補生存（sim/survive.mjs），cloud-try 先用少量場次試跑兩篇
 # 推到 cloud-points 只測「只換卡片過不了」的項目，先調整配點再換最少的卡片（sim/survive.mjs --points）
+# 推到 cloud-opener 加測開局天賦（--opener），只測移 3 點就能點出主力攻擊技能的三篇
 on:
   push:
-    branches: [cloud-verify, cloud-run, cloud-ask, cloud-try, cloud-hundred, cloud-points]
+    branches: [cloud-verify, cloud-run, cloud-ask, cloud-try, cloud-hundred, cloud-points, cloud-opener]
 
 permissions:
   contents: read
@@ -327,4 +328,38 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: points-${{ matrix.id }}-${{ matrix.stage }}
+          path: out.jsonl
+
+  opener:
+    if: github.ref == 'refs/heads/cloud-opener'
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [raid, solo]
+        id: [priest-holy-light, priest-magnus-exorcismus, monk-holy-light]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: guides
+      - uses: actions/checkout@v6
+        with:
+          repository: Unknown-ai-game/ro-survivors-github-page
+          ref: f47de762b950cc1eedc70a08d3c7745cd3374c5e
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 安裝和本機同版本的瀏覽器
+        run: |
+          mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
+          npx playwright-core install --with-deps --only-shell chromium
+          echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
+      - run: node guides/sim/survive.mjs ${{ matrix.id }} ${{ matrix.stage }} "$GITHUB_WORKSPACE/out.jsonl" --points --opener holy_light
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opener-${{ matrix.id }}-${{ matrix.stage }}
           path: out.jsonl

@@ -16,3 +16,4 @@ test("選配點：有合格的取輸出最高，都不合格取撐最久", () =>
   const c = singles(holes)[0], s = (point, wins, dps, progress, full = true) => ({ point, c, wins, dps, progress, full, loss: 0, modes: { top: { n: 50, wins } } });
   assert.equal(bestPoint([s("a", 50, 80, 1), s("b", 48, 100, .98), s("d", 30, 200, .8)]).point, "b"); assert.equal(bestPoint([s("a", 3, 80, .4), s("b", 1, 100, .6, false)]).point, "b");
 });
+test("加測開局天賦時，也試素質不變", () => { assert.deepEqual(points({ vit: 2, agi: 95 }, true)[0], { name: "素質不變", want: {} }); assert.equal(points({ vit: 2, agi: 95 }, true).length, 5); assert.equal(points({ vit: 2, agi: 95 }).length, 4); });
