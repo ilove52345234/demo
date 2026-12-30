@@ -1,9 +1,10 @@
 name: 雲端模擬
 
-# 推到 cloud-verify 只比對機器結果是否一致；推到 cloud-run 才跑單人與噩夢的補生存和正式測試
+# 推到 cloud-verify 只比對機器結果是否一致；推到 cloud-run 才跑單人與噩夢的補生存和正式測試；
+# 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix
 on:
   push:
-    branches: [cloud-verify, cloud-run]
+    branches: [cloud-verify, cloud-run, cloud-ask]
 
 permissions:
   contents: read
@@ -111,3 +112,47 @@ jobs:
             guides/sim/results/2.14.1.jsonl
             guides/sim/results/patch-solo-2.14.1.jsonl
             guides/sim/results/patch-raid-2.14.1.jsonl
+
+  ask:
+    if: github.ref == 'refs/heads/cloud-ask'
+    strategy:
+      fail-fast: false
+      matrix:
+        q:
+          - hunter-beast-strafing top replay 20
+          - hunter-beast-strafing raid3 replay 20
+          - hunter-beast-strafing top base 60
+          - hunter-beast-strafing raid3 base 60
+          - hunter-claymore-trap top replay 20
+          - hunter-claymore-trap raid3 replay 20
+          - hunter-claymore-trap top base 60
+          - hunter-claymore-trap raid3 base 60
+          - hunter-beast-strafing top revive1 60
+          - hunter-beast-strafing top revive2 60
+          - hunter-beast-strafing raid3 revive1 60
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: guides
+      - uses: actions/checkout@v6
+        with:
+          repository: Unknown-ai-game/ro-survivors-github-page
+          ref: f47de762b950cc1eedc70a08d3c7745cd3374c5e
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 安裝和本機同版本的瀏覽器
+        run: |
+          mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
+          npx playwright-core install --with-deps --only-shell chromium
+          echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
+      - run: node guides/sim/ask.mjs ${{ matrix.q }} "$GITHUB_WORKSPACE/ask.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ask-${{ matrix.q }}
+          path: ask.json
