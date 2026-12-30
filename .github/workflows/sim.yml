@@ -2,7 +2,7 @@ name: 雲端模擬
 
 # 推到 cloud-verify 只比對機器結果是否一致；推到 cloud-run 才跑單人與噩夢的補生存和正式測試；
 # 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix；
-# 推到 cloud-hundred 每項加測到 100 場並比較復活卡張數，cloud-try 先用少量場次試跑兩篇
+# 推到 cloud-hundred 每項打 100 場，並依效益 ÷ 輸出損失補生存（sim/survive.mjs），cloud-try 先用少量場次試跑兩篇
 on:
   push:
     branches: [cloud-verify, cloud-run, cloud-ask, cloud-try, cloud-hundred]
@@ -163,8 +163,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: [a, b]
         id: [hunter-claymore-trap, wizard-meteor-storm]
+        stage: [boss, solo, raid]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
@@ -185,11 +185,11 @@ jobs:
           mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
           npx playwright-core install --with-deps --only-shell chromium
           echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
-      - run: node guides/sim/hundred.mjs ${{ matrix.id }} "$GITHUB_WORKSPACE/out.jsonl" --n 8
+      - run: node guides/sim/survive.mjs ${{ matrix.id }} ${{ matrix.stage }} "$GITHUB_WORKSPACE/out.jsonl" --n 8 --screen 4
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: try-${{ matrix.id }}-${{ matrix.run }}
+          name: try-${{ matrix.id }}-${{ matrix.stage }}
           path: out.jsonl
 
   hundred:
@@ -197,6 +197,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        stage: [raid, solo, boss]
         id:
           - rogue-throw-stone
           - wizard-jupitel-thunder
@@ -252,9 +253,9 @@ jobs:
           mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
           npx playwright-core install --with-deps --only-shell chromium
           echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
-      - run: node guides/sim/hundred.mjs ${{ matrix.id }} "$GITHUB_WORKSPACE/out.jsonl"
+      - run: node guides/sim/survive.mjs ${{ matrix.id }} ${{ matrix.stage }} "$GITHUB_WORKSPACE/out.jsonl"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hundred-${{ matrix.id }}
+          name: survive-${{ matrix.id }}-${{ matrix.stage }}
           path: out.jsonl

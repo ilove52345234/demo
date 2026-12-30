@@ -1,25 +1,13 @@
 // 死了才補生存：node sim/patch.mjs --wave boss|solo|raid [--ids a,b] [--workers 4]
 // 從全輸出（第二波起從上一波的結果）開始打；沒過才照「輸出損失由小到大」一次加一種，過關後再試著拿掉多餘的
 // 結果寫 sim/results/patch-<波>-2.14.1.jsonl；選配置用的種子和正式測試（500009 起）不同
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs"; import { lifeCards, lives, patches, revive, swapped } from "./options.mjs";
 const here = new URL("./", import.meta.url).pathname, arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; }, ids = (arg("--ids") ?? "").split(",").filter(Boolean), wave = arg("--wave"), lines = f => existsSync(here + f) ? readFileSync(here + f, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)) : [], file = w => `results/patch-${w}-2.14.1.jsonl`;
 // 只打 4 場會把運氣好的誤認成穩定，所以單人打 10 場過 9 場、噩夢也一樣；已經不可能達標就提早停
 const HARD = process.argv.includes("--hard"); // 10 場仍選到運氣好的，改用 20 場過 18 場
 const SEEDS = n => Array.from({ length: n }, (_, i) => 1009 * (i + 1));
 const PREV = { boss: null, solo: "boss", raid: "solo" }, SCENE = { boss: [["world", 1009], ["dungeon", 1009], ["world", 2018], ["dungeon", 2018]], solo: SEEDS(HARD ? 20 : 10).map(s => ["top", s]), raid: SEEDS(10).map(s => ["raid3", s]) }[wave]; if (!SCENE) throw Error("--wave boss|solo|raid");
-const NEED = { boss: 4, solo: HARD ? 18 : 9, raid: 9 }[wave], fill = id => [id, id, id, id], forged = lines("results/forge-2.14.1.jsonl"), partners = lines("results/partners-45-2.14.1.jsonl").filter(p => p.rows), stands = lines("results/duel-2.14.1.jsonl"), prev = PREV[wave] ? lines(file(PREV[wave])) : [], done = new Set(lines(file(wave)).map(r => r.id)), ALT = process.argv.includes("--alt"), MORE = process.argv.includes("--more"), REDO = process.argv.includes("--redo"), HEAVY = .15, mine = lines(file(wave)), app = await boot(), t0 = Date.now(), todo = ROUTES.filter(r => (!ids.length || ids.includes(r.id)) && (REDO ? mine.some(m => m.id === r.id && !m.redo) : MORE ? mine.some(m => m.id === r.id && (HARD ? !m.hard : !m.strict)) : ALT ? mine.some(m => m.id === r.id && !m.alt && (!m.pass || m.loss > HEAVY)) : !done.has(r.id)) && forged.some(f => f.id === r.id) && (!PREV[wave] || prev.some(p => p.id === r.id)));
-// 生存技：同職業兩條路線列過的都算候選，不合法的組合會自動跳過
-const lives = r => [...new Map(ROUTES.filter(q => q.job === r.job).flatMap(q => q.four).filter(f => f[1] === "生" && f[0] !== r.main).map(f => [f[0], f])).values()];
-// 每一種生存手段：名稱、怎麼改配置
-// 復活次數直接加總：飾品共 4 格，裝幾張就能復活幾次。名稱寫「總共幾張」，已經有那麼多張就略過
-const accs = x => ["acc1", "acc2"].flatMap(k => x.cards[k] ?? [x.cards.acc[0], x.cards.acc[0]]), lifeCards = x => accs(x).filter(c => c === 4144).length;
-const revive = n => [`復活卡 ${n} 張`, x => { if (lifeCards(x) >= n) return null; const c = Array.from({ length: 4 }, (_, i) => i < n ? 4144 : x.cards.acc[0]); return { ...x, cards: { ...x.cards, acc1: c.slice(0, 2), acc2: c.slice(2) } }; }];
-const patches = r => [
-  ...[1, 2, 3, 4].map(revive), ["鎧甲換血量卡", x => ({ ...x, cards: { ...x.cards, armor: fill(4054) } })], ["鎧甲換防重擊卡", x => ({ ...x, cards: { ...x.cards, armor: fill(4299) } })], ["披風換減傷卡", x => ({ ...x, cards: { ...x.cards, garment: fill(4174) } })],
-  ["頭飾換血量卡", x => ({ ...x, cards: { ...x.cards, head: fill(4372) } })], ["鞋子換血量卡", x => ({ ...x, cards: { ...x.cards, shoes: fill(4378) } })], ["VIT 點到 40", x => ({ ...x, want: { ...x.want, vit: 40 } })], ["剩餘天賦點生存", x => ({ ...x, tough: .5 })],
-  ...lives(r).map(f => ["換上" + f[0], x => x.skills.includes(f[0]) ? null : { ...x, skills: [...x.skills.slice(0, 4), f[0]] }]), ...r.open ? [["開局技能", x => x.skills.includes(r.open) ? { ...x, open: r.open } : { ...x, open: r.open, skills: [...x.skills.slice(0, 4), r.open] }]] : []];
-// 換分支：打王定案時換掉的四招如果含生存技，整組換回來也是一種補法；mode "kit" 連卡片都用原本偏生存的那套
-const swapped = (r, x, whole) => { const y = { ...x, spec: r.spec, skills: r.skills, open: r.open }; return whole ? { ...y, cards: { acc1: [4144, x.cards.acc[0]], acc: x.cards.acc }, want: undefined, tough: undefined, focus: undefined } : y; };
+const NEED = { boss: 4, solo: HARD ? 18 : 9, raid: 9 }[wave], forged = lines("results/forge-2.14.1.jsonl"), partners = lines("results/partners-45-2.14.1.jsonl").filter(p => p.rows), stands = lines("results/duel-2.14.1.jsonl"), prev = PREV[wave] ? lines(file(PREV[wave])) : [], done = new Set(lines(file(wave)).map(r => r.id)), ALT = process.argv.includes("--alt"), MORE = process.argv.includes("--more"), REDO = process.argv.includes("--redo"), HEAVY = .15, mine = lines(file(wave)), app = await boot(), t0 = Date.now(), todo = ROUTES.filter(r => (!ids.length || ids.includes(r.id)) && (REDO ? mine.some(m => m.id === r.id && !m.redo) : MORE ? mine.some(m => m.id === r.id && (HARD ? !m.hard : !m.strict)) : ALT ? mine.some(m => m.id === r.id && !m.alt && (!m.pass || m.loss > HEAVY)) : !done.has(r.id)) && forged.some(f => f.id === r.id) && (!PREV[wave] || prev.some(p => p.id === r.id)));
 async function climb(r, whole = null, from = null) {
   // 量木樁和實戰各用各的分頁：打過單人地圖的分頁，地圖資料被換掉，不能再量木樁
   const tabs = { bench: null, fight: null }, used = { bench: 0, fight: 0 }, labs = labsOf(r.job), turn = async (kind, f, a) => { if (!tabs[kind] || ++used[kind] > 12) { await tabs[kind]?.close(); tabs[kind] = await app.newPage(); used[kind] = 1; } return tabs[kind].page.evaluate(f, a); };

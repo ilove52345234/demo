@@ -61,6 +61,10 @@ ${sim}`;
     await Promise.race([page.waitForEvent("pageerror", { timeout: 0 }).then(e => { throw Error("遊戲載入失敗：" + e.message); }, () => new Promise(() => {})), page.waitForFunction(() => window.G && !document.querySelector("#sp-play").disabled, null, { timeout: 45000 })]);
     return { page, errors, close: () => context.close() };
     };
-    return { newPage, close };
+    // 每場開新分頁但共用快取：存檔資料先清空，所以和全新瀏覽器結果相同，載入較快；由 survive.mjs 的試跑比對
+    const lane = async () => { const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "zh-TW", serviceWorkers: "block" });
+      await context.addInitScript(() => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem("ro-survivors:settings", JSON.stringify({ lang: "zh-TW", muted: true, fxQuality: "off", damageNumbers: false, autoPause: false })); });
+      return { page: async () => { const page = await context.newPage(); await page.goto(url, { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => window.G && !document.querySelector("#sp-play").disabled, null, { timeout: 120000 }); return page; }, close: () => context.close() }; };
+    return { newPage, lane, close };
   } catch (e) { await close(); throw e; }
 }
