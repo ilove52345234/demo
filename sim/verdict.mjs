@@ -34,7 +34,7 @@ ${why}${only}
 | 世界王 | ${r.boss} | ${n(now.world.score)} 分，平均倒下 ${now.world.deaths.toFixed(1)} 次 | — |
 | 副本王 | 同上 | ${n(now.dungeon.score)} 分，平均倒下 ${now.dungeon.deaths.toFixed(1)} 次 | — |
 
-遠征通關率達 50% 就算能過。最沒把握的選擇是：${r.doubt}。四項成績與全職業名次在最上面的[強度分析](#strength)。
+遠征通關率達 50% 就算能過。最沒把握的選擇是：${r.doubt}。四項成績與全攻略名次在最上面的[強度分析](#strength)。
 
 ### 修改紀錄
 

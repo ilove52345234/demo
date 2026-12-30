@@ -8,7 +8,7 @@
 |---|---|
 | `content/guides/` | 職業攻略，手寫 |
 | `content/wiki/` | 遊戲內建百科，由程式匯出，**不要手改** |
-| `content/strength/` | 測試方法與全職業排名；`ranking.md` 由程式產生 |
+| `content/strength/` | 測試方法與全攻略排名；`ranking.md` 由程式產生 |
 | `templates/guide.md` | 攻略標準模板 |
 | `templates/sim/` | 四項測試的填寫模板 |
 | `sim/` | 模擬程式、各職業配置與逐場結果 |
