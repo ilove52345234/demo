@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { attackMode, compareBoss, mean, rankSkills } from "../lib/skilltest.js";
 import { jobs, meta, POWER, skillLink, talentLink, wan } from "./skill-report.mjs";
-const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, dry = process.argv.includes("--dry"), root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFileSync(root + p, "utf8"), version = "2.14.1", today = "2026-12-29";
+const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, dry = process.argv.includes("--dry"), root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFileSync(root + p, "utf8"), version = "2.14.1", today = new Date().toLocaleDateString("sv");
 const rows = read(`sim/results/skills-${version}.jsonl`).split("\n").filter(Boolean).map(JSON.parse);
 export const labsOf = job => Object.fromEntries(rows.filter(r => r.id === job && !r.error).map(r => [r.skill, { ...r, one: r.zero ? 0 : mean(r.one), many: r.zero ? 0 : Math.max(mean(r.many), r.open ?? 0) }])); // 選型看不限血量的群體輸出
 const load = f => existsSync(root + f) ? read(f).split("\n").filter(Boolean).map(JSON.parse) : [], games = load(`sim/results/playoff-${version}.jsonl`), duels = load(`sim/results/duel-${version}.jsonl`), partners = load(`sim/results/partners-45-${version}.jsonl`).filter(x => x.rows), forged = load(`sim/results/forge-${version}.jsonl`), waves = Object.fromEntries(["boss", "solo", "raid"].map(w => [w, load(`sim/results/patch-${w}-${version}.jsonl`)])), RATE = JSON.parse(read(`sim/results/boss-rate-${version}.json`)).rate, USE = { 助: "輔助主力", 生: "生存", 補: "補輸出" }, signed = x => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
@@ -47,13 +47,15 @@ function stepsText(r, f, boss, name) {
   const table = list.length > 1 ? `\n\n**打王決選：** 木樁最強的不一定最會打王，所以把候選拿去實際打世界王和副本王各 3 場。其他組合要高出 2% 以上，才會取代木樁最強的那組。\n\n| 四招 | 來源 | 真實 DPS | 世界王積分 |\n|---|---|---:|---:|\n${[...list].sort((a, b) => (b === mine) - (a === mine) || b.dps - a.dps).map(g => `| ${g === mine ? "**" : ""}${g.skills.slice(1).map(name).join("、") || "只帶主力"}${g === mine ? "**（採用）" : ""} | ${g.tag} | ${wan(g.dps)} | ${Math.round(g.score).toLocaleString("en-US")} |`).join("\n")}` : "";
   return (rows.length ? `| 順序 | 加入 | 總輸出再增加 |\n|---:|---|---:|\n${rows.join("\n")}` : "這個職業的其他招加進來都會讓總輸出變低，所以只帶主力。") + (empty > 0 ? `\n\n**空 ${empty} 格是故意的：** 剩下的招都會讓總輸出少 3% 以上，不拿比較強。單人和遠征需要時再補。` : "") + table;
 }
-const WAVE = { boss: ["世界王版", "世界王、副本王各 2 場，都沒倒下"], solo: ["單人版", "單人最高難度 10 場過 9 場"], raid: ["遠征版", "遠征噩夢 10 場過 9 場"] };
-const patchName = (n, name) => /^四招換成/.test(n) ? "四招換成" + n.slice(4).split("+").map(name).join("、") : n.replace(/^換上(.+)$/, (_, k) => `第五招換成${name(k)}`).replace("復活卡", "一格飾品換復活卡");
+const WAVE = { boss: ["世界王版", "世界王、副本王各 2 場，都沒倒下"], solo: ["單人版", "單人最高難度 20 場過 18 場"], raid: ["遠征版", "遠征噩夢 10 場過 9 場"] };
+const patchName = (n, name) => /^四招換成/.test(n) ? "四招換成" + n.slice(4).split("+").map(name).join("、") : n.replace(/^換上(.+)$/, (_, k) => `第五招換成${name(k)}`).replace(/^復活卡 (\d) 張$/, "飾品裝 $1 張復活卡").replace(/^復活卡$/, "飾品裝 1 張復活卡");
+// 復活卡一張一張加，只列最後裝了幾張
+const lastRevive = l => { const top = l.filter(a => /^復活卡/.test(a.name)).at(-1); return l.filter(a => !/^復活卡/.test(a.name) || a === top); };
 function stageText(r, W, card, name) {
   const rows = [], wins = l => `${l.filter(x => x.win).length}/${l.length}`;
-  for (const [w, [title, need]] of Object.entries(WAVE)) { const p = W[w]; if (!p) { rows.push(`| ${title} | 測試中 | — | ${need} | — |`); continue; } const mine = p.added.filter(a => a.wave === w); rows.push(`| **${title}** | ${mine.length ? mine.map(a => patchName(a.name, name)).join("、") : p.pass ? "不用補" : "補了也沒有更好，維持原樣"} | ${Math.max(0, Math.round(p.loss * 100))}% | ${need} | ${mine.length ? `沒補時 ${wins(p.first)}，補完 ` : ""}**${wins(p.rows)}** |`); }
+  for (const [w, [title, need]] of Object.entries(WAVE)) { const p = W[w]; if (!p) { rows.push(`| ${title} | 測試中 | — | ${need} | — |`); continue; } const mine = lastRevive(p.added.filter(a => a.wave === w)); rows.push(`| **${title}** | ${mine.length ? mine.map(a => patchName(a.name, name)).join("、") : p.pass ? "不用補" : "補了也沒有更好，維持原樣"} | ${Math.max(0, Math.round(p.loss * 100))}% | ${need} | ${mine.length ? `沒補時 ${wins(p.first)}，補完 ` : ""}**${wins(p.rows)}** |`); }
   const costs = Object.values(W).filter(p => p?.costs.length).at(-1), out = `| 版本 | 這一波補了什麼 | 木樁輸出少 | 過關標準 | 挑選時的成績 |\n|---|---|---:|---|---:|\n${rows.join("\n")}`;
-  return out + (costs ? `\n\n各種生存手段的代價，由小到大：\n\n| 手段 | 輸出損失 |\n|---|---:|\n${costs.costs.map(c => `| ${patchName(c.name, name)} | ${c.cost <= .005 ? "幾乎沒有" : Math.round(c.cost * 100) + "%"} |`).join("\n")}` : "") + "\n\n復活卡每局只能復活一次，裝兩張也不會變兩次，所以最多只放一格。\n\n「木樁輸出少」是站著打不會還手的木樁量的。單人和遠征倒下就沒有輸出，所以補了生存之後，**實戰的真實 DPS 常常反而更高**，要看[強度分析](#strength)的實測。";
+  return out + (costs ? `\n\n各種生存手段的代價，由小到大：\n\n| 手段 | 輸出損失 |\n|---|---:|\n${costs.costs.map(c => `| ${patchName(c.name, name)} | ${c.cost <= .005 ? "幾乎沒有" : Math.round(c.cost * 100) + "%"} |`).join("\n")}` : "") + "\n\n**復活卡可以疊加，**裝幾張就能復活幾次，最多 4 張。每張只換掉一格飾品的輸出卡，通常是最便宜的生存手段。\n\n「木樁輸出少」是站著打不會還手的木樁量的。單人和遠征倒下就沒有輸出，所以補了生存之後，**實戰的真實 DPS 常常反而更高**，要看[強度分析](#strength)的實測。";
 }
 export function guide(r, b, check, labs) {
   const skills = r.skills, main = meta.skills[r.main].name, mode = attackMode(r.main, meta.skills[r.main]), rank = rankSkills(rows.filter(x => x.id === r.job)), at = rank.findIndex(x => x.skill === r.main), me = rank[at], name = k => meta.skills[k]?.name ?? ROLE[k].name;
@@ -213,7 +215,8 @@ ${count(cards).filter(([c]) => CARD[c]).map(([c, n]) => `| ${link(CARD, c)}${n >
 ${(r.limits ?? []).map(x => `- ${x}\n`).join("")}
 ## 更新紀錄
 
-- ${today}：重寫。改成先全輸出、死了才補生存，四招改用「其他四招只有 1 級」的條件重選。
+- 2026-12-30：更正復活卡。先前誤以為只能復活一次，其實裝幾張就能復活幾次。單人和遠征都重新補過生存並重測。
+- 2026-12-29：重寫。改成先全輸出、死了才補生存，四招改用「其他四招只有 1 級」的條件重選。
 `; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pick = arg("ids", "").split(",").filter(Boolean), list = ROUTES.filter(r => !r.written && (!pick.length || pick.includes(r.id))), app = await boot(), s = await app.newPage(); let bad = 0;

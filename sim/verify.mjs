@@ -1,0 +1,14 @@
+// 換機器跑之前先驗證：重跑已存檔的場次，逐欄比對是否和存檔完全相同（執行耗時 ms 除外）
+// 用法：node sim/verify.mjs [--per 6] [--workers 3]；有任何一場不同就以失敗結束
+import { existsSync, readFileSync } from "node:fs"; import { createHash } from "node:crypto"; import { arch, platform } from "node:os"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs";
+const here = new URL("./", import.meta.url).pathname, arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : +process.argv[i + 1]; }, lines = f => readFileSync(here + f, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)), per = arg("per", 6);
+const stage = m => m === "top" ? "solo/" : m.startsWith("raid") ? "raid/" : "", build = (id, mode) => { const f = here + `builds/${stage(mode)}${id}.json`, text = readFileSync(existsSync(f) ? f : here + `builds/${id}.json`, "utf8"); return { b: JSON.parse(text), hash: createHash("sha1").update(text).digest("hex").slice(0, 8) }; };
+const spread = (l, n) => Array.from({ length: Math.min(n, l.length) }, (_, i) => l[Math.floor((i + .5) * l.length / Math.min(n, l.length))]), rows = lines("results/2.14.1.jsonl").filter(r => !r.error && r.id.startsWith("guide-") && build(r.id, r.mode).hash === r.hash);
+const queue = [...["skill1", "skill40", "world", "dungeon", "top", "raid3", "raid2"].flatMap(m => spread(rows.filter(r => r.mode === m), per)).map(row => ({ row })), ...spread(lines("results/patch-raid-2.14.1.jsonl"), per).map(value => ({ value }))];
+const total = queue.length, app = await boot(), t0 = Date.now(); let bad = 0, spent = 0, was = 0;
+await Promise.all(Array.from({ length: arg("workers", 3) }, async () => { while (queue.length) { const { row, value } = queue.shift(), s = await app.newPage(); try {
+  if (value) { const r = ROUTES.find(r => r.id === value.id), v = await s.page.evaluate(([x, l]) => SIM.lateValue(x, l), [value.x, labsOf(r.job)]), now = v ? Math.sqrt(Math.max(1, v[0]) * Math.max(1, v[1])) : 0; if (now !== value.v) { bad++; console.log("✗ 木樁", value.id, value.v, "→", now); } continue; }
+  const { b } = build(row.id, row.mode), r = JSON.parse(JSON.stringify(await s.page.evaluate(([b, mode, seed]) => mode.startsWith("skill") ? SIM.official(b, mode === "skill1" ? 1 : 40, seed) : SIM.play(b, { mode, seed }), [b, row.mode, row.seed]))), diff = Object.keys(r).filter(k => k !== "ms" && JSON.stringify(r[k]) !== JSON.stringify(row[k])).map(k => `${k} ${JSON.stringify(row[k])}→${JSON.stringify(r[k])}`);
+  spent += r.ms; was += row.ms; if (diff.length) { bad++; console.log("✗", row.id, row.mode, row.seed, diff.join("，").slice(0, 400)); }
+} catch (e) { bad++; console.log("✗ 錯誤", row?.id ?? value.id, String(e).slice(0, 300)); } finally { await s.close(); } } }));
+await app.close(); console.log(`${platform()}/${arch()}：比對 ${total} 項，不同 ${bad} 項；單場耗時是存檔的 ${(spent / was).toFixed(2)} 倍；共 ${((Date.now() - t0) / 6e4).toFixed(1)} 分`); process.exit(bad ? 1 : 0);
