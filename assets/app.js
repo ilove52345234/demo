@@ -109,6 +109,7 @@ async function showPage(page, anchor, ticket) {
   holder.querySelectorAll("img").forEach(img => { img.loading = "lazy"; });
   for (const table of holder.querySelectorAll("table")) {
     const wrap = el("div", { className: "table", tabIndex: 0 }); table.replaceWith(wrap); wrap.append(table);
+    if ([...table.tHead?.rows[0]?.cells ?? []].map(c => c.textContent.trim()).join() === "層,天賦,點數,效果,原因") table.classList.add("talents"); // 手機上改直排，原因不用左右滑
     const rows = [...table.tBodies[0]?.rows ?? []];
     if (rows.length < 25) continue;
     const count = el("span", { textContent: `${rows.length} 筆` }), input = el("input", { type: "search", placeholder: "篩選這張表", ariaLabel: "篩選這張表" });

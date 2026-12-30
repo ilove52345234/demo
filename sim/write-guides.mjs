@@ -2,7 +2,7 @@
 // 只覆寫狀態是「理論」的攻略；驗證後改寫過的攻略不會被動到
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
 import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { attackMode, compareBoss, mean, rankSkills } from "../lib/skilltest.js";
-import { jobs, meta, POWER, skillLink, talentLink, wan } from "./skill-report.mjs";
+import { jobs, meta, POWER, skillLink, wan } from "./skill-report.mjs";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1]; }, dry = process.argv.includes("--dry"), root = fileURLToPath(new URL("../", import.meta.url)), read = p => readFileSync(root + p, "utf8"), version = "2.14.1", today = new Date().toLocaleDateString("sv");
 const rows = read(`sim/results/skills-${version}.jsonl`).split("\n").filter(Boolean).map(JSON.parse);
 export const labsOf = job => Object.fromEntries(rows.filter(r => r.id === job && !r.error).map(r => [r.skill, { ...r, one: r.zero ? 0 : mean(r.one), many: r.zero ? 0 : Math.max(mean(r.many), r.open ?? 0) }])); // 選型看不限血量的群體輸出
@@ -18,23 +18,6 @@ const SLOT = { weapon: "武器", shield: "盾牌", head_top: "頭上", head_mid:
 const gemName = (g, main) => g.startsWith("g.") ? `${STAT[g.split(".")[1]]} 祖母綠` : g.startsWith("o.") ? "爆擊傷害黃玉" : g.startsWith("y.") ? `${main}冷卻黃水晶` : "海藍寶石";
 const STATWHY = { main: "主力傷害", agi: "冷卻與迴避", vit: "血量", luk: "爆擊", int: "詠唱與魔法攻擊", dex: "詠唱與遠程攻擊", str: "近戰攻擊" };
 const modeNote = { 貼身: "要走到敵人身邊才打得到，生存天賦不能省。", 中距離: "射程不長，頭目靠近時要邊打邊退。", 環繞: "繞著自己轉，敵人靠近才打得到。", 腳下地面: "放在自己腳下，離開範圍就沒傷害。要在安全時放，被逼走就等下一輪。", 指定地面: "落在敵人所在的地面，敵人跑開會落空。先放緩速或控場會更準。", 投射: "從遠處打，只打到前排。站遠一點就好。", 貫穿投射: "整條線都會打到。讓怪排成一直線，收益最高。", 自身周圍: "以自己為中心，怪圍上來時傷害最高，也最危險。", 遠程鎖定: "鎖定目標直接命中，不怕落空，可以保持距離。" };
-export function talentWhy(id, r, labs, learn) { // 每個天賦的理由都由實測或說明得出
-  const t = meta.talents[id], main = labs[r.main]?.gains?.[id], text = t.text ?? "";
-  if (t.learn) return t.learn === r.main ? "**必點**，學會主力" : r.skills.includes(t.learn) ? "五招之一" : "沒有用到這招，只為解鎖下一層";
-  const others = r.skills.filter(k => k !== r.main && labs[k]?.gains?.[id] && mean(labs[k].gains[id]) >= .03), own = r.skills.find(k => text.includes(meta.skills[k]?.name ?? ROLE[k]?.name ?? "\u0000"));
-  if (main && mean(main) >= .03) return `主力實測單體 ${main[0] >= 0 ? "+" : ""}${Math.round(main[0] * 100)}%、群體 ${main[1] >= 0 ? "+" : ""}${Math.round(main[1] * 100)}%`;
-  if (/頭目/.test(text)) return "打王。木樁不是頭目，實測看不到";
-  if (others.length) return `加強${others.map(k => meta.skills[k].name).join("、")}`;
-  if (own) return `加強${meta.skills[own]?.name ?? ROLE[own]?.name}`;
-  if (/最大 HP|受到傷害|迴避|護甲|HP\/秒|每秒回|格擋|回復/.test(text)) return "生存";
-  if (/移動速度/.test(text)) return "走位";
-  return "對這套幫助很小，只為解鎖下一層";
-}
-const talentTable = (r, order, labs) => {
-  const st = order.map(([id, n]) => { const t = meta.talents[id]; return { id, n, t, stage: /^advanced_/.test(id) ? "進階" : t.job === (r.game ?? r.job) ? jobs[r.job] : jobs[t.job] ?? t.job }; });
-  const parts = []; for (const x of st) { const last = parts.at(-1); if (last?.stage === x.stage) last.list.push(x); else parts.push({ stage: x.stage, list: [x] }); }
-  return parts.map((p, i) => `### ${i + 1}. ${p.stage} ${p.list.reduce((s, x) => s + x.n, 0)} 點\n\n| 順序 | 天賦 | 點數 | 效果 | 為什麼點 |\n|---:|---|---:|---|---|\n${p.list.map((x, j) => `| ${j + 1} | ${talentLink(x.id, "../")} | ${x.n} | ${(x.t?.text ?? "").replace(/\|/g, "／").replace(/^學習技能[^:：]*[:：]\s*/, "學會：").replace(/\.$/, "").slice(0, 70)} | ${talentWhy(x.id, r, labs)} |`).join("\n")}`).join("\n\n");
-};
 // 遊戲把 benedictio 和 advanced_assumptio 都譯成「聖母之祈福」，同時帶兩招時要分得出來
 if (ROLE.advanced_assumptio) ROLE.advanced_assumptio.name = "聖母之祈福（減傷護幕）";
 const share = x => `${x < 0 ? "−" : "+"}${Math.abs(x * 100).toFixed(0)}%`;
@@ -134,9 +117,7 @@ ${main}吃的是**${POWER[labs[r.main].scaling]}**。Lv 99 共有 1,273 點。
 
 ## 天賦
 
-共 ${check.points} 點，專精選能學到這些招的兩條分支。由上往下點，每一步都符合遊戲規則。百分比是在技能測試場單獨點滿該天賦量到的增幅。
-
-${talentTable(r, b.order, labs)}
+<!-- 這一節由 sim/talent-guides.mjs 依配置產生：一個專精一個區塊 -->
 
 ## 技能與選卡
 
