@@ -205,6 +205,7 @@ npm run sim:check      # 檢查合法與重播一致
 node sim/forge.mjs     # 組全輸出
 node sim/playoff.mjs   # 打王決選，再用 sim/crown.mjs --write 定案
 node sim/survive.mjs <攻略> <solo|raid> <輸出檔>   # 單人與遠征換最少裝備
+node sim/swap-guides.mjs --import <結果資料夾>      # 把換法寫進攻略
 npm run sim:measure    # 正式測試，寫入 sim/results/<版本>.jsonl
 npm run sim:report     # 更新排名頁與攻略的強度分析
 ```
