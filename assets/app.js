@@ -42,7 +42,7 @@ const guideCard = (g, i) => el("a", { className: "guide", href: route(g.id) }, e
   el("div", {}, el("b", { textContent: g.title }), g.status === "完成" ? null : el("em", { textContent: g.status }), el("p", { textContent: g.summary }), g.ranks.length ? el("div", { className: "ranks" }, ...g.ranks.map(([name, rank, level]) => el("span", {}, `${name}${level ? `（${level}）` : ""} `, el("b", { textContent: `第 ${rank} 名` })))) : null));
 const guideList = id => { const own = guidesOf(id); return own.length ? own.map(guideCard) : [el("p", {}, "還沒有攻略。先看", el("a", { href: route("wiki/jobs/" + id), textContent: "百科的職業介紹" }), "，或", el("a", { href: "#/contribute", textContent: "投稿一篇" }), "。")]; };
 const jobBlocks = () => el("div", { className: "blocks" }, ...playable.map(j => el("section", {}, el("h3", {}, icon(j.icon), el("a", { href: jobLink(j.id), textContent: j.name }), el("small", { textContent: `${guidesOf(j.id).length} 篇` })), ...guideList(j.id))));
-const ORDER_NOTE = "同職業依強度由高到低排：比兩場世界王、單人最高難度和單人遠征，贏的項目多就排前面，平手看遠征。名次是和其他職業較強的攻略相比，屬於電腦模擬結果。";
+const ORDER_NOTE = "同職業依強度由高到低排：比兩場世界王、單人最高難度和單人遠征，贏的項目多就排前面，平手看遠征。名次是和其他職業在該項最強的攻略相比，屬於電腦模擬結果。";
 const windowBox = (title, ...body) => Object.assign(foldable("home:" + title, true, title, el("div", { className: "pane" }, ...body)), { className: "win" });
 
 function showHome() {
