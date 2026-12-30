@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
+        os: [ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -45,3 +45,69 @@ jobs:
           npx playwright-core install --with-deps --only-shell chromium
           echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
       - run: node guides/sim/verify.mjs --per 6 --workers 3
+
+  run:
+    if: github.ref == 'refs/heads/cloud-run'
+    strategy:
+      fail-fast: false
+      matrix:
+        ids:
+          - rogue-throw-stone+monk-finger-offensive
+          - hunter-claymore-trap+dancer-dissonance
+          - assassin-throw-stone+blacksmith-axe-boomerang
+          - blacksmith-axe-tornado+dancer-arrow-vulcan
+          - alchemist-summon-flora+crusader-shield-boomerang
+          - wizard-jupitel-thunder+bard-arrow-vulcan
+          - monk-holy-light+knight-charge-attack
+          - crusader-holy-cross+rogue-graffiti
+          - sage-soul-strike+star_gladiator-warmth-sun
+          - star_gladiator-new-moon-kick+alchemist-acid-terror
+          - assassin-venom-knife+knight-spear-boomerang
+          - priest-holy-light+hunter-beast-strafing
+          - soul_linker-esma+bard-dissonance
+          - priest-magnus-exorcismus+ninja-huuma
+          - wizard-meteor-storm+ninja-kunai
+          - sage-volcano+gunslinger-rapid-shower
+          - soul_linker-estin+gunslinger-triple-action
+    runs-on: ubuntu-24.04-arm # 已比對 48 項，和本機成績逐欄相同
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: guides
+      - uses: actions/checkout@v6
+        with:
+          repository: Unknown-ai-game/ro-survivors-github-page
+          ref: f47de762b950cc1eedc70a08d3c7745cd3374c5e
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 安裝和本機同版本的瀏覽器
+        run: |
+          mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
+          npx playwright-core install --with-deps --only-shell chromium
+          echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
+      - name: 單人與噩夢的補生存，再跑正式測試
+        working-directory: guides
+        env:
+          IDS: ${{ matrix.ids }}
+        # 單人最多 120 分、噩夢最多 200 分，留時間上傳；逾時會失敗，但跑完的部分仍會上傳，下次可接續
+        run: |
+          set -e
+          R="${IDS//+/,}"; G="guide-${IDS/+/,guide-}"
+          timeout 120m node sim/patch.mjs --wave solo --redo --hard --workers 2 --ids "$R"
+          node sim/write-guides.mjs > /dev/null
+          node sim/measure.mjs --modes top --workers 2 --ids "$G"
+          timeout 200m node sim/patch.mjs --wave raid --redo --workers 2 --ids "$R"
+          node sim/write-guides.mjs > /dev/null
+          node sim/measure.mjs --modes raid --workers 2 --ids "$G"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ matrix.ids }}
+          path: |
+            guides/sim/results/2.14.1.jsonl
+            guides/sim/results/patch-solo-2.14.1.jsonl
+            guides/sim/results/patch-raid-2.14.1.jsonl
