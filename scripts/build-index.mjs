@@ -2,13 +2,14 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkGuide, entryImages, finalJobs, parsePage, searchRows, withoutCode } from "../lib/content.js";
+import { checkGuide, entryImages, finalJobs, guideOrder, parsePage, realRanks, searchRows, withoutCode } from "../lib/content.js";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 const jobs = finalJobs(JSON.parse(await readFile(root + "jobs.json", "utf8"))).map(job => job.id);
 const files = (await readdir(root, { recursive: true })).filter(file => file.endsWith(".md")).sort();
 const images = {}, all = new Set(await readdir(root, { recursive: true }));
 const pages = [], rows = [], errors = [], anchors = new Map(), links = [];
+const order = guideOrder(await readFile(root + "strength/ranking.md", "utf8"));
 for (const file of files) {
   const page = parsePage(await readFile(root + file, "utf8")), id = file.replace(/(\/index)?\.md$/, "");
   if (!page.meta.title) errors.push(`${file}：檔頭缺少 title`);
@@ -19,7 +20,7 @@ for (const file of files) {
   if (/\]\(https?:\/\/(127\.|localhost)/.test(withoutCode(page.body))) errors.push(`${file}：連結指向本機網址`);
   for (const [, src] of withoutCode(page.body).matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)) if (!all.has(posix.join(posix.dirname(file), src))) errors.push(`${file}：圖片不存在 ${src}`);
   for (const [anchor, src] of Object.entries(entryImages(page.body))) images[`${id}@${anchor}`] = /^https?:/.test(src) ? src : "content/" + posix.join(posix.dirname(file), src);
-  pages.push({ id, file, ...page.meta });
+  pages.push({ id, file, ...page.meta, ...file.startsWith("guides/") ? { ranks: realRanks(page.body), order: order.indexOf(id.slice(7)) } : {} });
   rows.push(...searchRows(page.body).map(row => ({ page: id, ...row, title: row.title || page.meta.title })));
 }
 for (const [file, link] of links) {

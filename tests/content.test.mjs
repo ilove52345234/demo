@@ -2,7 +2,7 @@ import { better, verdict, rank, summarize } from "../lib/strength.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { checkGuide, entryImages, finalJobs, GUIDE_SECTIONS, parsePage, search, searchRows } from "../lib/content.js";
+import { checkGuide, entryImages, finalJobs, guideOrder, GUIDE_SECTIONS, parsePage, realRanks, search, searchRows } from "../lib/content.js";
 
 const template = await readFile(new URL("../templates/guide.md", import.meta.url), "utf8");
 const allJobs = JSON.parse(await readFile(new URL("../content/jobs.json", import.meta.url)));
@@ -97,4 +97,12 @@ test("攻略職業不含有二轉的一轉職業，忍者和神槍手保留", ()
   assert.equal(jobs.length, 17); for (const id of ["swordsman", "mage", "archer", "acolyte", "thief", "merchant", "taekwon"]) assert.ok(!jobs.includes(id), id);
   assert.deepEqual(jobs.slice(0, 2), ["knight", "crusader"]); assert.ok(jobs.includes("ninja") && jobs.includes("gunslinger"));
   assert.match(checkGuide(parsePage(template.replace(/^job: .*/m, "job: swordsman")), jobs).join(), /不是職業代號/);
+});
+
+test("同職業攻略依排名頁的比較表排強度，並讀出四項實戰名次", async () => {
+  const read = f => readFile(new URL("../content/" + f, import.meta.url), "utf8"), order = guideOrder(parsePage(await read("strength/ranking.md")).body);
+  assert.equal(order.length, 34); assert.ok(order.indexOf("dancer-dissonance") < order.indexOf("dancer-arrow-vulcan"));
+  const ranks = realRanks(parsePage(await read("guides/dancer-arrow-vulcan.md")).body);
+  assert.deepEqual(ranks.map(r => r[0]), ["世界王", "副本王", "單人最高難度", "單人遠征"]); assert.ok(ranks.every(r => Number.isInteger(r[1])));
+  assert.deepEqual(realRanks("還沒測"), []);
 });

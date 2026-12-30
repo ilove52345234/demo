@@ -24,29 +24,38 @@ function foldable(key, open, title, ...body) {
 }
 
 function buildNav() {
-  const section = (title, items) => foldable("nav:" + title, title === "強度與測試", title, el("ul", {}, ...items.map(([text, href]) => el("li", {}, el("a", { href, textContent: text })))));
-  nav.append(section("強度與測試", lab.map(p => [p.title, route(p.id)])), section("職業攻略", [["職業攻略專區", "#/jobs"], ...guides.map(g => [g.title, route(g.id)]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
+  const section = (title, items) => foldable("nav:" + title, title === "強度與測試", title, el("ul", {}, ...items.map(([text, href, n]) => el("li", {}, el("a", { href }, text, n == null ? null : el("small", { textContent: `${n} 篇` }))))));
+  nav.append(section("強度與測試", lab.map(p => [p.title, route(p.id)])), section("職業攻略", [["職業攻略專區", "#/jobs"], ...finalJobs(jobs).map(j => [j.name, "#/jobs/" + j.id, guides.filter(g => g.job === j.id).length]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
 }
 
+// 同職業的攻略由強到弱；還沒測的排最後
+const guidesOf = id => guides.filter(g => g.job === id).sort((a, b) => (a.order < 0) - (b.order < 0) || a.order - b.order);
+const jobLink = id => "#/jobs/" + id, playable = finalJobs(jobs);
 function jobGrid() {
-  const tile = j => {
-    const own = guides.filter(g => g.job === j.id);
-    return el("a", { className: own.length ? "job has" : "job", href: own.length ? route(own[0].id) : route("wiki/jobs/" + j.id) }, icon(j.icon), el("b", { textContent: j.name }), el("small", { textContent: own.length ? `${own.length} 篇攻略` : "尚無攻略" }));
-  };
-  return el("div", { className: "tree" }, ...finalJobs(jobs).map(tile));
+  return el("div", { className: "tree" }, ...playable.map(j => { const n = guidesOf(j.id).length;
+    return el("a", { className: "job", href: jobLink(j.id) }, icon(j.icon), el("b", { textContent: j.name }), el("small", { textContent: n ? `${n} 篇攻略` : "尚無攻略" })); }));
 }
-const guideCard = g => el("a", { className: "guide", href: route(g.id) }, icon(job.get(g.job).icon), el("div", {}, el("b", { textContent: g.title }), el("p", { textContent: g.summary }), el("small", { textContent: [job.get(g.job).name, ...g.modes, `${g.version} 版`, g.status].join(" · ") })));
+const guideCard = (g, i) => el("a", { className: "guide", href: route(g.id) }, el("span", { className: "place" + (g.order < 0 ? " none" : ""), textContent: g.order < 0 ? "未測" : i + 1, title: g.order < 0 ? "還沒有強度成績" : `職業內強度第 ${i + 1}` }),
+  el("div", {}, el("b", { textContent: g.title }), g.status === "完成" ? null : el("em", { textContent: g.status }), el("p", { textContent: g.summary }), g.ranks.length ? el("div", { className: "ranks" }, ...g.ranks.map(([name, rank, level]) => el("span", {}, `${name}${level ? `（${level}）` : ""} `, el("b", { textContent: `第 ${rank} 名` })))) : null));
+const guideList = id => { const own = guidesOf(id); return own.length ? own.map(guideCard) : [el("p", {}, "還沒有攻略。先看", el("a", { href: route("wiki/jobs/" + id), textContent: "百科的職業介紹" }), "，或", el("a", { href: "#/contribute", textContent: "投稿一篇" }), "。")]; };
+const jobBlocks = () => el("div", { className: "blocks" }, ...playable.map(j => el("section", {}, el("h3", {}, icon(j.icon), el("a", { href: jobLink(j.id), textContent: j.name }), el("small", { textContent: `${guidesOf(j.id).length} 篇` })), ...guideList(j.id))));
+const ORDER_NOTE = "同職業依強度由高到低排：比兩場世界王、單人最高難度和單人遠征，贏的項目多就排前面，平手看遠征。名次是和其他職業較強的攻略相比，屬於電腦模擬結果。";
 const windowBox = (title, ...body) => Object.assign(foldable("home:" + title, true, title, el("div", { className: "pane" }, ...body)), { className: "win" });
 
 function showHome() {
   main.replaceChildren(el("div", { className: "banner" }, el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }), el("img", { src: "content/wiki/images/marin.png", alt: "" })),
     windowBox("強度與測試", el("ul", { className: "lab" }, ...lab.map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary }))))),
-    windowBox("選擇職業", jobGrid()), windowBox("最新攻略", ...guides.map(guideCard)),
+    windowBox("選擇職業", jobGrid()), windowBox("各職業攻略", jobBlocks()),
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
 }
 function showJobs() {
-  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: "點職業直接看攻略；還沒有攻略的職業會帶你到百科的職業介紹。" }), windowBox("選擇職業", jobGrid()), windowBox("全部攻略", ...guides.map(guideCard)),
-    el("p", {}, "想補上缺的職業？請看", el("a", { href: "#/contribute", textContent: "投稿與模板" }), "。"));
+  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: ORDER_NOTE }), windowBox("選擇職業", jobGrid()), windowBox("各職業攻略", jobBlocks()),
+    el("p", {}, "想補上新的打法？請看", el("a", { href: "#/contribute", textContent: "投稿與模板" }), "。"));
+}
+function showJob(j) {
+  document.title = `${j.name}攻略｜${site.title}`;
+  main.replaceChildren(el("div", { className: "job-head" }, icon(j.icon), el("div", {}, el("h1", { textContent: `${j.name}攻略` }), el("p", { className: "lead", textContent: `共 ${guidesOf(j.id).length} 篇，依強度由高到低排。` }))), ...guideList(j.id),
+    el("p", { className: "note", textContent: ORDER_NOTE }), el("p", {}, el("a", { href: route("wiki/jobs/" + j.id), textContent: `百科：${j.name}職業介紹` }), "　", el("a", { href: "#/jobs", textContent: "看其他職業" })));
 }
 
 // 標準 Markdown 遇到「**重點：**內文」這種中文標點相鄰的寫法不會變粗體，這裡放寬
@@ -107,6 +116,8 @@ async function showPage(page, anchor, ticket) {
   const parts = [el("div", { className: meta.cover ? "hero" : "" }, guide ? icon(job.get(meta.job).icon) : null, el("div", {}, el("h1", { textContent: meta.title }), el("p", { className: "lead", textContent: meta.summary })))];
   if (meta.cover) parts[0].style.setProperty("--art", `url("${meta.cover.replace(/["\\]/g, "")}")`);
   if (page.id.startsWith("guides/")) parts.push(el("dl", { className: "facts" }, ...[["職業", job.get(meta.job).name], ["流派", meta.build], ["適合", meta.modes.join("、")], ["五招", meta.skills.join("、")], ["遊戲版本", meta.version], ["更新", meta.updated], ["作者", meta.author], ["狀態", meta.status]].map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })))));
+  // 同職業其他攻略的切換鈕
+  if (guide) parts.splice(1, 0, el("nav", { className: "tabs", ariaLabel: "同職業攻略" }, el("a", { href: jobLink(meta.job), textContent: `${job.get(meta.job).name}全部攻略` }), ...guidesOf(meta.job).map(g => el("a", { href: route(g.id), textContent: g.build, className: g === page ? "on" : "" }))));
   const family = page.parent ?? page.id.replace(/^wiki\//, ""), siblings = wiki.filter(p => p.parent === family);
   if (siblings.length && page.id.startsWith("wiki/")) {
     const rank = p => { const i = jobs.findIndex(j => p.id.endsWith("/" + j.id)); return i < 0 ? 99 : i; };
@@ -143,15 +154,16 @@ async function go() {
   nav.classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
   if (page && shown === path) return anchor ? reveal(anchor) : scrollTo(0, 0);
   shown = undefined; toc.replaceChildren(); document.title = site.title;
-  const here = page?.parent ? "wiki/" + page.parent : path;
+  const oneJob = playable.find(j => path === "jobs/" + j.id), here = page?.job ? "jobs/" + page.job : page?.parent ? "wiki/" + page.parent : path;
   nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + here));
   nav.querySelector("a[aria-current]")?.closest("details")?.setAttribute("open", ""); // 目前這頁所在的分類一定展開
   // 視窗標題列顯示目前所在的分類
-  main.dataset.title = !path ? "冒險者圖書館" : path === "jobs" || path.startsWith("guides/") || path === "contribute" ? "職業攻略" : path.startsWith("strength/") ? "強度與測試" : path.startsWith("search/") ? "搜尋結果" : (page?.parent ? byId.get("wiki/" + page.parent) : page)?.group ?? "冒險者圖書館";
+  main.dataset.title = !path ? "冒險者圖書館" : /^(jobs|guides)(\/|$)/.test(path) || path === "contribute" ? "職業攻略" : path.startsWith("strength/") ? "強度與測試" : path.startsWith("search/") ? "搜尋結果" : (page?.parent ? byId.get("wiki/" + page.parent) : page)?.group ?? "冒險者圖書館";
   if (!path.startsWith("search/") && !anchor) scrollTo(0, 0);
   try {
     if (!path) showHome();
     else if (path === "jobs") showJobs();
+    else if (oneJob) showJob(oneJob);
     else if (path.startsWith("search/")) await showSearch(path.slice(7), ticket);
     else if (page) { await showPage(page, anchor, ticket); if (ticket === turn) shown = path; }
     else main.replaceChildren(el("h1", { textContent: "找不到這一頁" }), el("p", {}, "網址可能已經改變。", el("a", { href: "#/", textContent: "回首頁" })));
