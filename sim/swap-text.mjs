@@ -11,11 +11,17 @@ export function phrase(key, worn, card) {
 }
 const total = s => ({ wins: s.wins + s.exam.wins, n: s.n + s.exam.n }), rate = s => pct(s.wins / s.n);
 export const rowsOf = (report, worn, card) => report.levels.map(l => { const base = rate(l.tried[0]), name = LEVEL[l.modes[0]], s = l.pick ?? l.closest, after = rate(total(s)), text = phrase(s.key, worn, card), lost = pct(Math.max(0, s.loss));
-  return l.pick ? `| **${name}** | ${text} | ${s.key ? base + " → " : ""}**${after}**${s.sure ? "" : "（壓線）"} | ${lost} |` : `| ${name} | 換三件仍不到 95%，不建議 | ${base} → ${after} | ${lost} |`; });
+  return l.pick ? `| **${name}** | ${text} | ${s.key ? base + " → " : ""}**${after}**${s.single ? "（50 場）" : s.sure ? "" : "（壓線）"} | ${lost} |` : `| ${name} | 換三件仍不到 95%，不建議 | ${base} → ${after} | ${lost} |`; });
+// 遠征的換法拿去打單人也測過 50 場、達 95% 時，兩邊用同一種，攻略只要寫一句；單人本來就不用換的不算
+export function share(got) {
+  const a = got.solo?.levels.at(-1), b = got.raid?.levels.at(-1); if (!a?.pick?.key || !b?.pick?.key || a.pick.key === b.pick.key) return got;
+  const same = a.tried.find(t => t.key === b.pick.key && t.n >= 50 && t.wins / t.n >= .95); if (!same) return got;
+  return { ...got, solo: { ...got.solo, levels: [...got.solo.levels.slice(0, -1), { ...a, pick: { ...same, exam: same.exam ?? { wins: 0, n: 0 }, sure: true, single: !same.exam } }] } };
+}
 export function stageLines(reports, worn, card) {
   const say = (r, blank) => { if (!r) return [blank, "重測中。"]; const l = r.levels.at(-1), name = LEVEL[l.modes[0]]; if (l.pick) return [name, phrase(l.pick.key, worn, card) + (l.pick.key ? "即可。" : "。")]; const t = total(l.closest); return [name, `不建議。換三件仍只過 ${t.wins}/${t.n}。`]; };
   const a = say(reports.solo, "單人冰之洞窟"), b = say(reports.raid, "遠征");
   return a[1] === b[1] ? [`- **打${a[0]}、${b[0]}：** ${a[1]}`] : [a, b].map(q => `- **打${q[0]}：** ${q[1]}`);
 }
-export const curveOf = report => !report?.curve ? "" : `**復活卡裝幾張（${LEVEL[report.levels[0].modes[0]]}，各 50 場）：**\n\n| 復活卡 | 過關 | 實戰 DPS | 木樁輸出少 |\n|---:|---:|---:|---:|\n` + report.curve.map(c => `| ${c.k} 張 | ${c.wins}/${c.n} | ${Math.round(c.dps / 1e4)} 萬 | ${pct(Math.max(0, c.loss))} |`).join("\n");
+export const curveOf = report => !report?.curve?.some(c => c.wins) ? "" : `**復活卡裝幾張（${LEVEL[report.levels[0].modes[0]]}，各 50 場）：**\n\n| 復活卡 | 過關 | 實戰 DPS | 木樁輸出少 |\n|---:|---:|---:|---:|\n` + report.curve.map(c => `| ${c.k} 張 | ${c.wins}/${c.n} | ${Math.round(c.dps / 1e4)} 萬 | ${pct(Math.max(0, c.loss))} |`).join("\n");
 export const reached = report => { const l = report.levels.at(-1); return l.pick ? { name: LEVEL[l.modes[0]].slice(2), ...total(l.pick) } : null; };

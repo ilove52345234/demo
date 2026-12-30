@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict";
-import { phrase, stageLines, rowsOf } from "../sim/swap-text.mjs";
+import { share, phrase, stageLines, rowsOf } from "../sim/swap-text.mjs";
 const card = id => ({ 4144: "俄塞里斯", 4297: "玩具士兵", 4174: "惡魔波利", 4183: "流浪之狼", 1: "甲", 2: "乙" })[id];
 const worn = { acc1: [4297, 4297], acc2: [4297, 4297], garment: [4183, 4183] };
 test("換法寫成一句話，飾品合併、其他部位逐件寫", () => {
@@ -23,4 +23,11 @@ test("裝備章節只寫一句；單人與遠征相同就合併，沒測完寫�
   assert.deepEqual(stageLines({ raid, solo }, worn, card), ["- **打單人冰之洞窟、遠征噩夢：** 把一個飾品的 1 張玩具士兵換成俄塞里斯即可。"]);
   const bad = { stage: "solo", levels: [level("top", 0, null, ["acc1:4144x2", 1, 50, 5e6, .2, 0])] };
   assert.equal(stageLines({ raid, solo: bad }, worn, card)[0], "- **打單人冰之洞窟：** 不建議。換三件仍只過 1/100。");
+});
+test("遠征的換法打單人也合格就共用；單人不用換或沒測到就分開寫", () => {
+  const e = (key, wins, n = 50, exam) => ({ key, wins, n, loss: .1, exam }), r = (pick, tried) => ({ levels: [{ modes: ["top"], tried, pick: { ...pick, exam: { wins: 49, n: 50 }, sure: true } }] });
+  const raid = r(e("acc1:9x2", 49), []), used = solo => share({ solo, raid }).solo.levels[0].pick.key;
+  assert.equal(used(r(e("acc1:9x1", 49), [e("", 20), e("acc1:9x2", 48)])), "acc1:9x2");
+  assert.equal(used(r(e("acc1:9x1", 49), [e("acc1:9x2", 47)])), "acc1:9x1"); assert.equal(used(r(e("acc1:9x1", 49), [e("acc1:9x2", 20, 20)])), "acc1:9x1");
+  assert.equal(used(r(e("", 49), [e("acc1:9x2", 50)])), "");
 });
