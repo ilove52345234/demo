@@ -1,10 +1,11 @@
 name: 雲端模擬
 
 # 推到 cloud-verify 只比對機器結果是否一致；推到 cloud-run 才跑單人與噩夢的補生存和正式測試；
-# 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix
+# 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix；
+# 推到 cloud-hundred 每項加測到 100 場並比較復活卡張數，cloud-try 先用少量場次試跑兩篇
 on:
   push:
-    branches: [cloud-verify, cloud-run, cloud-ask]
+    branches: [cloud-verify, cloud-run, cloud-ask, cloud-try, cloud-hundred]
 
 permissions:
   contents: read
@@ -156,3 +157,104 @@ jobs:
         with:
           name: ask-${{ matrix.q }}
           path: ask.json
+
+  try:
+    if: github.ref == 'refs/heads/cloud-try'
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [a, b]
+        id: [hunter-claymore-trap, wizard-meteor-storm]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: guides
+      - uses: actions/checkout@v6
+        with:
+          repository: Unknown-ai-game/ro-survivors-github-page
+          ref: f47de762b950cc1eedc70a08d3c7745cd3374c5e
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 安裝和本機同版本的瀏覽器
+        run: |
+          mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
+          npx playwright-core install --with-deps --only-shell chromium
+          echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
+      - run: node guides/sim/hundred.mjs ${{ matrix.id }} "$GITHUB_WORKSPACE/out.jsonl" --n 8
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: try-${{ matrix.id }}-${{ matrix.run }}
+          path: out.jsonl
+
+  hundred:
+    if: github.ref == 'refs/heads/cloud-hundred'
+    strategy:
+      fail-fast: false
+      matrix:
+        id:
+          - rogue-throw-stone
+          - wizard-jupitel-thunder
+          - hunter-claymore-trap
+          - assassin-throw-stone
+          - blacksmith-axe-tornado
+          - alchemist-summon-flora
+          - monk-holy-light
+          - crusader-holy-cross
+          - sage-soul-strike
+          - priest-magnus-exorcismus
+          - wizard-meteor-storm
+          - soul_linker-esma
+          - soul_linker-estin
+          - gunslinger-triple-action
+          - gunslinger-rapid-shower
+          - ninja-kunai
+          - ninja-huuma
+          - sage-volcano
+          - priest-holy-light
+          - rogue-graffiti
+          - star_gladiator-new-moon-kick
+          - star_gladiator-warmth-sun
+          - knight-spear-boomerang
+          - knight-charge-attack
+          - bard-dissonance
+          - dancer-dissonance
+          - dancer-arrow-vulcan
+          - hunter-beast-strafing
+          - monk-finger-offensive
+          - assassin-venom-knife
+          - crusader-shield-boomerang
+          - alchemist-acid-terror
+          - bard-arrow-vulcan
+          - blacksmith-axe-boomerang
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: guides
+      - uses: actions/checkout@v6
+        with:
+          repository: Unknown-ai-game/ro-survivors-github-page
+          ref: f47de762b950cc1eedc70a08d3c7745cd3374c5e
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 安裝和本機同版本的瀏覽器
+        run: |
+          mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
+          npx playwright-core install --with-deps --only-shell chromium
+          echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
+      - run: node guides/sim/hundred.mjs ${{ matrix.id }} "$GITHUB_WORKSPACE/out.jsonl"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hundred-${{ matrix.id }}
+          path: out.jsonl
