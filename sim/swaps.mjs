@@ -19,3 +19,8 @@ export const apply = (x, c, holes) => { const cards = { ...x.cards }; for (const
 export const passed = (s, line = .95) => Object.values(s.modes).every(m => m.wins >= m.n * line - 1e-9);
 // 實戰輸出最高的優先；和最高的差 3% 以內視為相同，改選卡片換得少、木樁損失小的
 export const choose = l => { const top = Math.max(...l.map(q => q.dps)), near = q => q.dps >= top * .97; return [...l].sort((a, b) => near(b) - near(a) || (near(a) ? count(a.c).cards - count(b.c).cards || a.loss - b.loss : b.dps - a.dps)); };
+
+// 加測調整配點（素質可隨時免費重置）：補 VIT，AGI 很低的職業再試補 AGI；其餘點數照原本比例分
+export const points = s => [...[20, 40, 60, 80].filter(v => v > s.vit).map(vit => ({ name: `VIT ${vit}`, want: { vit } })), ...s.agi < 30 ? [40, 60].filter(v => v > s.vit).map(vit => ({ name: `VIT ${vit}、AGI 40`, want: { vit, agi: 40 } })) : []];
+export const fromKey = (k, holes) => combo(k ? k.split("|").map(q => { const p = [acc("acc1", 1), ...more(holes)].find(p => key([p]) === q); if (!p) throw Error("認不得的換法 " + q); return p; }) : []);
+export const bestPoint = l => { const good = l.filter(s => s.full && passed(s)); return good.length ? choose(good)[0] : [...l].sort((a, b) => b.progress - a.progress || b.dps - a.dps)[0]; };

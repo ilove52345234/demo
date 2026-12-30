@@ -2,7 +2,8 @@
 // 1. 目前線上配置、不換、復活卡 1～4 張各打滿 n 場  2. 換一件的全部試；沒有合格才試換兩件，再不行才換三件
 // 3. 其他組合先打 first 場，輸太多而不可能到 95% 就停，其餘打滿 n 場  4. 合格者選實戰輸出最高的，換另一批種子再打 n 場確認
 // 遠征噩夢找不到合格的，就往下一個難度用同樣方法找
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs"; import { lifeCards } from "./options.mjs"; import { apply, choose, count, extend, life, none, pairs, passed, singles } from "./swaps.mjs";
+// --points：只針對只換卡片過不了的難度，先選配點，再用同樣方法找最少的換卡；讀 results/swaps-2.14.1.jsonl
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs"; import { boot } from "./boot.mjs"; import { ROUTES } from "./routes.mjs"; import { labsOf } from "./write-guides.mjs"; import { lifeCards } from "./options.mjs"; import { apply, bestPoint, choose, count, extend, fromKey, life, none, pairs, passed, points, singles } from "./swaps.mjs";
 const [id, stage, out] = process.argv.slice(2), arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : +process.argv[i + 1]; }, N = arg("n", 50), FIRST = Math.min(N, arg("first", 20)), LIMIT = arg("limit", 270), t0 = Date.now(), mins = () => (Date.now() - t0) / 6e4;
 const lines = f => readFileSync(new URL("results/" + f, import.meta.url), "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l)), r = ROUTES.find(q => q.id === id), labs = labsOf(r.job), rec = w => lines(`patch-${w}-2.14.1.jsonl`).find(q => q.id === id);
 const x0 = rec("boss").x, now = rec(stage).x, MODES = { boss: ["world", "dungeon"], solo: ["top"], raid: ["raid3"] }[stage], pick = Array.from({ length: N }, (_, i) => 1009 * (i + 1)), exam = Array.from({ length: N }, (_, i) => 500009 + i * 7717);
@@ -29,14 +30,14 @@ async function fight(x, seeds, modes, tag, early = false) { const b = await buil
 const report = { kind: "report", id, stage, line: LINE, levels: [] };
 if (stage === "boss") for (const m of ["skill1", "skill40"]) { report[m] = await fight(x0, exam, [m], "正式"); say(m, show(report[m])); }
 // 換卡前後除了卡片以外都必須相同，否則停止
-const b0 = await build(x0); if (!b0) throw Error("世界王配置不合法"); const holes = Object.fromEntries(b0.gear.map(g => [g[0], g[6].length])), rest = b => JSON.stringify({ ...b, gear: b.gear.map(g => [...g.slice(0, 6), g[7]]) });
-const wear = async c => { const x = apply(x0, c, holes), b = await build(x); if (!b) throw Error("換卡後不合法：" + c.name); if (rest(b) !== rest(b0)) throw Error("動到卡片以外的東西：" + c.name); const moved = b.gear.filter((g, i) => JSON.stringify(g[6]) !== JSON.stringify(b0.gear[i][6])).length; if (moved !== count(c).pieces) throw Error(`${c.name} 應換 ${count(c).pieces} 件，實際 ${moved} 件`); return x; };
+let base = x0, b0 = await build(x0); if (!b0) throw Error("世界王配置不合法"); const holes = Object.fromEntries(b0.gear.map(g => [g[0], g[6].length])), rest = b => JSON.stringify({ ...b, gear: b.gear.map(g => [...g.slice(0, 6), g[7]]) });
+const wear = async c => { const x = apply(base, c, holes), b = await build(x); if (!b) throw Error("換卡後不合法：" + c.name); if (rest(b) !== rest(b0)) throw Error("動到卡片以外的東西：" + c.name); const moved = b.gear.filter((g, i) => JSON.stringify(g[6]) !== JSON.stringify(b0.gear[i][6])).length; if (moved !== count(c).pieces) throw Error(`${c.name} 應換 ${count(c).pieces} 件，實際 ${moved} 件`); return x; };
 const full = await bench(x0), loss = async x => +(1 - await bench(x) / full).toFixed(4); if (!full) throw Error("木樁算不出來");
-report.now = { cards: lifeCards(now), loss: await loss(now), ...await fight(now, exam, MODES, "目前") }; say("目前線上配置", show(report.now)); save(report);
+const POINTS = process.argv.includes("--points"); if (!POINTS) { report.now = { cards: lifeCards(now), loss: await loss(now), ...await fight(now, exam, MODES, "目前") }; say("目前線上配置", show(report.now)); save(report); }
 const tidy = ({ c, x, ...s }) => ({ name: c.name, key: c.key, ...count(c), ...s });
 async function search(modes, curve) { const tried = new Map(), out = { modes, tried: [] };
   const test = async (c, early = true) => { const x = await wear(c), s = { c, x, loss: await loss(x), ...await fight(x, pick, modes, c.name, early) }; tried.set(c.key, s); say(modes.join(), c.name, `損失 ${pct(s.loss)}`, show(s)); return s; };
-  const base = await test(none, false); if (curve && base.wins < base.n) { out.curve = []; for (let k = 0; k <= 4; k++) { const s = k ? await test(life(k, holes), false) : base; out.curve.push({ k, ...tidy(s) }); } report.curve = out.curve; save(report); }
+  const plain = await test(none, false); if (curve && plain.wins < plain.n) { out.curve = []; for (let k = 0; k <= 4; k++) { const s = k ? await test(life(k, holes), false) : plain; out.curve.push({ k, ...tidy(s) }); } report.curve = out.curve; save(report); }
   const confirm = async list => { for (const s of choose(list).slice(0, 3)) { const e = await fight(s.x, exam, modes, "正式：" + s.c.name), both = { modes: Object.fromEntries(modes.map(m => [m, { n: s.modes[m].n + e.modes[m].n, wins: s.modes[m].wins + e.modes[m].wins }])) }; (out.exams ??= []).push({ name: s.c.name, ...e }); say("確認", s.c.name, show(e)); if (passed(both, LINE)) return { ...tidy(s), x: s.x, exam: e, sure: passed(e, LINE) }; } return null; };
   let layer = [none]; for (let size = 0; size <= 3 && !out.pick; size++) { if (size === 1) layer = singles(holes); if (size === 2) layer = pairs(holes);
     if (size === 3) layer = extend([...tried.values()].filter(s => s.c.parts.length === 2).sort((a, b) => b.progress - a.progress).slice(0, 4).map(s => s.c), holes);
@@ -45,5 +46,11 @@ async function search(modes, curve) { const tried = new Map(), out = { modes, tr
   // 三件內都不合格：列出最接近的一套，打滿兩批種子
   if (!out.pick) { const top = [...tried.values()].sort((a, b) => b.progress - a.progress)[0], s = await test(top.c, false), e = await fight(s.x, exam, modes, "正式：" + s.c.name); out.closest = { ...tidy(s), x: s.x, exam: e }; say("最接近", s.c.name, show(e)); }
   out.tried = [...tried.values()].map(tidy); return out; }
-for (const modes of stage === "raid" ? [["raid3"], ["raid2"], ["raid1"], ["raid0"]] : [MODES]) { const s = await search(modes, !report.levels.length); report.levels.push(s); save(report); say(modes.join(), s.pick ? "選定 " + s.pick.name : "沒有合格"); if (s.pick || mins() > LIMIT) break; }
+if (POINTS) { report.points = true; const old = lines("swaps-2.14.1.jsonl").find(q => q.id === id && q.stage === stage), b1 = b0, bare = b => JSON.stringify({ ...b, stats: 0 });
+  for (const level of old.levels.filter(l => !l.pick)) { const scan = [], hint = fromKey(level.closest.key, holes);
+    for (const p of points(b1.stats)) { base = { ...x0, want: { ...x0.want, ...p.want } }; b0 = await build(base); if (!b0 || bare(b0) !== bare(b1)) throw Error("動到配點以外的東西：" + p.name);
+      for (const c of [none, hint]) { const x = await wear(c), s = { point: p, base, b0, c, x, loss: await loss(x), ...await fight(x, pick, level.modes, p.name + "＋" + c.name, true) }; scan.push(s); say(level.modes.join(), p.name, c.name, `損失 ${pct(s.loss)}`, show(s)); } }
+    const best = bestPoint(scan); ({ base, b0 } = best); say("採用配點", best.point.name, JSON.stringify(b0.stats)); const s = await search(level.modes, false);
+    report.levels.push({ ...s, point: best.point.name, stats: b0.stats, scan: scan.map(({ point, base, b0, ...q }) => ({ point: point.name, stats: b0.stats, ...tidy(q) })) }); save(report); say(level.modes.join(), s.pick ? "選定 " + s.pick.name : "沒有合格"); if (s.pick || mins() > LIMIT) break; }
+} else for (const modes of stage === "raid" ? [["raid3"], ["raid2"], ["raid1"], ["raid0"]] : [MODES]) { const s = await search(modes, !report.levels.length); report.levels.push(s); save(report); say(modes.join(), s.pick ? "選定 " + s.pick.name : "沒有合格"); if (s.pick || mins() > LIMIT) break; }
 report.done = true; report.minutes = +mins().toFixed(1); save(report); await app.close(); console.log("完成", id, stage, report.minutes, "分");
