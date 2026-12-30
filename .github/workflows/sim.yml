@@ -2,7 +2,8 @@ name: 雲端模擬
 
 # 推到 cloud-verify 只比對機器結果是否一致；推到 cloud-run 才跑單人與噩夢的補生存和正式測試；
 # 推到 cloud-ask 跑臨時提問（sim/ask.mjs），題目寫在下面的 matrix；
-# 推到 cloud-hundred 每項打 100 場，並依效益 ÷ 輸出損失補生存（sim/survive.mjs），cloud-try 先用少量場次試跑兩篇# 推到 cloud-points 只測「只換卡片過不了」的項目，先調整配點再換最少的卡片（sim/survive.mjs --points）
+# 推到 cloud-hundred 每項打 100 場，並依效益 ÷ 輸出損失補生存（sim/survive.mjs），cloud-try 先用少量場次試跑兩篇
+# 推到 cloud-points 只測「只換卡片過不了」的項目，先調整配點再換最少的卡片（sim/survive.mjs --points）
 on:
   push:
     branches: [cloud-verify, cloud-run, cloud-ask, cloud-try, cloud-hundred, cloud-points]
