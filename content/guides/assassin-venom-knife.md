@@ -18,7 +18,7 @@ status: 完成
 
 <!-- strength:start 由 sim/report.mjs 產生，不要手改 -->
 
-這篇在全部 34 篇攻略中的名次。完整名單看[全攻略強度排名](../strength/ranking.md)，測法看[模擬測試方法](../strength/methods.md)。單人和遠征是[換卡後](#stages)的成績。
+這篇在全部 34 篇攻略中的名次。完整名單看[全攻略強度排名](../strength/ranking.md)，測法看[模擬測試方法](../strength/methods.md)。單人和遠征是[換裝後](#stages)的成績。
 
 | 項目 | 真實 DPS | 積分 | 平均死亡 | 通關 | 全攻略名次 |
 |---|---:|---:|---:|---:|---:|

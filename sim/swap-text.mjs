@@ -10,23 +10,42 @@ export function phrase(key, worn, card) {
   return "把" + out.join("，");
 }
 const total = s => ({ wins: s.wins + s.exam.wins, n: s.n + s.exam.n }), rate = s => pct(s.wins / s.n);
-export const rowsOf = (report, worn, card) => report.levels.map(l => { const base = rate(l.tried[0]), name = LEVEL[l.modes[0]], s = l.pick ?? l.closest, after = rate(total(s)), text = phrase(s.key, worn, card), lost = pct(Math.max(0, s.loss));
-  return l.pick ? `| **${name}** | ${text} | ${s.key ? base + " → " : ""}**${after}**${s.single ? "（50 場）" : s.sure ? "" : "（壓線）"} | ${lost} |` : `| ${name} | 換三件仍不到 95%，不建議 | ${base} → ${after} | ${lost} |`; });
+// 只換卡片過不了的難度，依序看「調整配點」和「開局天賦」的加測；開局天賦要配點測完仍過不了才採用
+export const OPENERS = ["priest-holy-light", "priest-magnus-exorcismus", "monk-holy-light"];
+export function settle({ swap, points, opener }) {
+  if (!swap) return null; const levels = [], at = (r, l) => r?.levels.find(q => q.modes[0] === l.modes[0]), won = l => l.closest ? total(l.closest).wins : -1, done = !!points && (!OPENERS.includes(swap.id) || !!opener);
+  for (const l of swap.levels) { let q = l; const p = at(points, l), o = at(opener, l), base = l.tried[0];
+    if (!l.pick && p) { if (p.pick) q = { ...p, base }; else if (o?.pick) q = { ...o, base, opener: opener.opener }; else q = { ...won(p) >= won(l) ? p : l, base, tuned: true }; }
+    levels.push(q.pick || done ? q : { ...q, open: true }); if (q.pick) break; }
+  return { ...swap, levels, final: !!levels.at(-1).pick || done };
+}
+// 讀三批結果，合併成每篇攻略的 { solo, raid }
+export const FILES = { swap: "swaps", points: "points", opener: "opener" };
+export function gather(rows) { const all = {}; for (const [kind, list] of Object.entries(rows)) for (const r of list) ((all[r.id] ??= {})[r.stage] ??= {})[kind] = r; return Object.fromEntries(Object.entries(all).map(([id, s]) => [id, { solo: settle(s.solo ?? {}) ?? undefined, raid: settle(s.raid ?? {}) ?? undefined }])); }
+// 卡片以外要改的：天賦移哪幾點、素質點到多少
+const extra = (l, talent) => { const out = [];
+  if (l.opener) { const { before: b, after: a } = l.opener, gap = k => (a[k] ?? 0) - (b[k] ?? 0), ids = [...new Set([...Object.keys(b), ...Object.keys(a)])].filter(gap); out.push("天賦把" + ids.filter(k => gap(k) < 0).map(k => `${talent(k)}少點 ${-gap(k)} 點`).join("、") + "、改點" + ids.filter(k => gap(k) > 0).map(k => `${talent(k)} ${gap(k)} 點`).join("、")); }
+  if (l.point && l.point !== "素質不變") out.push("素質改點 " + Object.entries(l.stats).filter(([, v]) => v > 3).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k.toUpperCase()} ${v}`).join("、"));
+  return out; };
+const change = (l, s, worn, card, talent) => { const more = extra(l, talent); return more.length ? [...more, ...s.key ? [phrase(s.key, worn, card)] : []].join("；") : phrase(s.key, worn, card); };
+const FAIL = l => l.tuned ? "調整素質再換三件仍" : "換三件仍";
+export const rowsOf = (report, worn, card, talent) => report.levels.map(l => { const base = rate(l.base ?? l.tried[0]), name = LEVEL[l.modes[0]], s = l.pick ?? l.closest, after = rate(total(s)), text = change(l, s, worn, card, talent), lost = pct(Math.max(0, s.loss));
+  return l.pick ? `| **${name}** | ${text} | ${text !== "不用換" ? base + " → " : ""}**${after}**${s.single ? "（50 場）" : s.sure ? "" : "（壓線）"} | ${lost} |` : `| ${name} | ${FAIL(l)}不到 95%，${l.open ? "加測中" : "不建議"} | ${base} → ${after} | ${lost} |`; });
 // 遠征的換法拿去打單人也測過 50 場、達 95% 時，兩邊用同一種，攻略只要寫一句；單人本來就不用換的不算
 export function share(got) {
-  const a = got.solo?.levels.at(-1), b = got.raid?.levels.at(-1); if (!a?.pick?.key || !b?.pick?.key || a.pick.key === b.pick.key) return got;
+  const a = got.solo?.levels.at(-1), b = got.raid?.levels.at(-1); if (!a?.pick?.key || !b?.pick?.key || a.pick.key === b.pick.key || a.point !== b.point || a.opener?.skill !== b.opener?.skill) return got;
   const same = a.tried.find(t => t.key === b.pick.key && t.n >= 50 && t.wins / t.n >= .95); if (!same) return got;
   return { ...got, solo: { ...got.solo, levels: [...got.solo.levels.slice(0, -1), { ...a, pick: { ...same, exam: same.exam ?? { wins: 0, n: 0 }, sure: true, single: !same.exam } }] } };
 }
-// 排名用的新成績：採用的換法兩批合計。沒有達標的換法就不給成績，放在 wait 裡列出目前最好的；沒跑完的是 null
+// 排名用的新成績：採用的換法兩批合計。沒有達標的換法就不給成績，放在 wait 裡列出目前最好的；沒跑完的是 null；over 表示加測也全部做完，確定沒達標
 export function newMarks(reports) {
   const got = share(reports), merge = s => { const l = [s, s.exam].filter(q => q?.n), n = l.reduce((a, q) => a + q.n, 0), mean = k => l.reduce((a, q) => a + q[k] * q.n, 0) / n; return { wins: l.reduce((a, q) => a + q.wins, 0), n, deaths: mean("deaths"), dps: mean("dps") }; };
-  const out = { top: null, raid: null, level: -1, wait: {} };
-  for (const [stage, key] of [["solo", "top"], ["raid", "raid"]]) { const l = got[stage]?.levels.at(-1); if (l?.pick) { out[key] = merge(l.pick); if (key === "raid") out.level = +l.modes[0].slice(4); } else out.wait[key] = l ? merge(l.closest) : null; }
+  const out = { top: null, raid: null, level: -1, wait: {}, over: {} };
+  for (const [stage, key] of [["solo", "top"], ["raid", "raid"]]) { const l = got[stage]?.levels.at(-1); if (l?.pick) { out[key] = merge(l.pick); if (key === "raid") out.level = +l.modes[0].slice(4); } else { out.wait[key] = l ? merge(l.closest) : null; out.over[key] = !!got[stage]?.final; } }
   return out;
 }
-export function stageLines(reports, worn, card) {
-  const say = (r, blank) => { if (!r) return [blank, "重測中。"]; const l = r.levels.at(-1), name = LEVEL[l.modes[0]]; if (l.pick) return [name, phrase(l.pick.key, worn, card) + (l.pick.key ? "即可。" : "。")]; const t = total(l.closest); return [name, `不建議。換三件仍只過 ${t.wins}/${t.n}。`]; };
+export function stageLines(reports, worn, card, talent) {
+  const say = (r, blank) => { if (!r) return [blank, "重測中。"]; const l = r.levels.at(-1), name = LEVEL[l.modes[0]]; if (l.pick) return [name, change(l, l.pick, worn, card, talent) + (l.pick.key || l.point || l.opener ? "即可。" : "。")]; const t = total(l.closest); return [name, l.open ? `${FAIL(l)}只過 ${t.wins}/${t.n}，加測中。` : `不建議。${FAIL(l)}只過 ${t.wins}/${t.n}。`]; };
   const a = say(reports.solo, "單人冰之洞窟"), b = say(reports.raid, "遠征");
   return a[1] === b[1] ? [`- **打${a[0]}、${b[0]}：** ${a[1]}`] : [a, b].map(q => `- **打${q[0]}：** ${q[1]}`);
 }

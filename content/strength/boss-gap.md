@@ -237,7 +237,7 @@ version: 2.14.1
 | 6 | [神聖重擊](../wiki/skills/acolyte.md#acolyte-holy_smite) | 119 萬 | 15.0 萬 | **−87%** | ↓2 | 19.5 萬 | 85 秒 | 16.6 萬（石化 24 秒） | ×0.35 | 貼身 | 120 | 3.3 條命 |
 | 7 | [天使之淚](../wiki/skills/acolyte.md#acolyte-aqua_benedicta) | 19.0 萬 | 8.5 萬 | **−55%** | — | 9.8 萬 | 78 秒 | 7.5 萬（石化 14 秒） | ×1 | 指定地面 | 70 | 4.7 條命 |
 | 8 | [天使之怒](../wiki/skills/priest.md#priest-advanced_lex_aeterna) | 12.6 萬 | 7.6 萬 | **−39%** | ↑1 | 8.1 萬 | 78 秒 | 7.7 萬（石化 10 秒） | ×1 | 遠程鎖定 | 120 | 3.9 條命 |
-| 9 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 4.6 萬 | **+Infinity%** | ↑3 | 4.7 萬 | 73 秒 | 4.7 萬（石化 30 秒） | ×0.35 | 環繞 | 120 | 4.9 條命 |
+| 9 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 4.6 萬 | **—** | ↑3 | 4.7 萬 | 73 秒 | 4.7 萬（石化 30 秒） | ×0.35 | 環繞 | 120 | 4.9 條命 |
 | 10 | [治癒術](../wiki/skills/acolyte.md#acolyte-heal) | 6.9 萬 | 4.4 萬 | **−36%** | — | 4.6 萬 | 73 秒 | 4.8 萬（石化 14 秒） | ×1 | 自身周圍 | 120 | 3.8 條命 |
 | 11 | [聖母之祈福](../wiki/skills/priest.md#priest-benedictio) | 12.9 萬 | 3.9 萬 | **−70%** | ↓3 | 4.0 萬 | 75 秒 | 3.7 萬（石化 16 秒） | ×0.4 | 自身周圍 | 120 | 4.1 條命 |
 | 12 | [緩速術](../wiki/skills/acolyte.md#acolyte-decrease_agi) | 6987 | 1873 | **−73%** | ↓1 | 1873 | 68 秒 | 1675（石化 8 秒） | ×0.4 | 自身周圍 | 70 | 3.0 條命 |
@@ -261,7 +261,7 @@ version: 2.14.1
 | 11 | [蓄氣](../wiki/skills/monk.md#monk-call_spirits) | 2312 | 11.4 萬 | **+4836%** | ↑4 | 11.4 萬 | 81 秒 | 10.6 萬（石化 4 秒） | ×1 | 環繞 | 70 | 2.5 條命 |
 | 12 | [天使之淚](../wiki/skills/acolyte.md#acolyte-aqua_benedicta) | 18.9 萬 | 9.6 萬 | **−49%** | — | 10.8 萬 | 79 秒 | 9.5 萬（石化 16 秒） | ×1 | 指定地面 | 70 | 3.5 條命 |
 | 13 | [氣絕崩擊](../wiki/skills/monk.md#monk-advanced_chain_crush) | 209 萬 | 7.8 萬 | **−96%** | ↓11 | 9.5 萬 | 76 秒 | 9.6 萬（石化 20 秒） | ×1 | 貼身 | 70 | 3.2 條命 |
-| 14 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 5.8 萬 | **+Infinity%** | ↑2 | 5.7 萬 | 73 秒 | 5.9 萬（石化 18 秒） | ×0.35 | 環繞 | 120 | 4.8 條命 |
+| 14 | [光獵](../wiki/skills/acolyte.md#acolyte-ruwach) | 0 | 5.8 萬 | **—** | ↑2 | 5.7 萬 | 73 秒 | 5.9 萬（石化 18 秒） | ×0.35 | 環繞 | 120 | 4.8 條命 |
 | 15 | [治癒術](../wiki/skills/acolyte.md#acolyte-heal) | 6.0 萬 | 4.3 萬 | **−28%** | ↓2 | 4.6 萬 | 76 秒 | 4.0 萬（石化 20 秒） | ×1 | 自身周圍 | 70 | 4.4 條命 |
 | 16 | [緩速術](../wiki/skills/acolyte.md#acolyte-decrease_agi) | 6498 | 2373 | **−63%** | ↓2 | 2373 | 70 秒 | 2464（石化 8 秒） | ×0.4 | 自身周圍 | 70 | 3.0 條命 |
 

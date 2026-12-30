@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"; import { fileURLToPath } from "node:url"; import { attackMode, compareBoss } from "../lib/skilltest.js"; import { JOBS } from "./jobs.mjs"; import { jobs, meta, skillLink, wan } from "./skill-report.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url)), rows = f => readFileSync(root + "sim/results/" + f, "utf8").split("\n").filter(Boolean).map(JSON.parse), v = "2.14.1", labs = rows(`skills-${v}.jsonl`), duels = rows(`duel-${v}.jsonl`), { rate } = JSON.parse(readFileSync(root + `sim/results/boss-rate-${v}.json`));
 export const bossTable = job => compareBoss(labs.filter(r => r.id === job), duels.filter(r => r.id === job), rate);
-const pct = x => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`, move = r => r.dummyRank === r.rank ? "—" : r.dummyRank > r.rank ? `↑${r.dummyRank - r.rank}` : `↓${r.rank - r.dummyRank}`;
+const pct = x => !Number.isFinite(x) ? "—" : `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x * 100))}%`, move = r => r.dummyRank === r.rank ? "—" : r.dummyRank > r.rank ? `↑${r.dummyRank - r.rank}` : `↓${r.rank - r.dummyRank}`;
 const secs = x => `${Math.round(x)} 秒`;
 const head = "| 實戰名次 | 技能 | 木樁單體 | 世界王實戰 | 差距 | 名次變化 | 不鑽地時 | 鑽地 | 不躲石化 | 頭目倍率 | 攻擊方式 | 最佳站距 | 挨打 |\n|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|\n";
 const row = (job, r) => `| ${r.rank} | ${skillLink(job, r.skill, "../")} | ${wan(r.dummy)} | ${wan(r.boss)} | **${pct(r.gap)}** | ${move(r)} | ${wan(r.pure)} | ${secs(r.under)} | ${wan(r.stoned)}（石化 ${secs(r.stone)}） | ×${r.rate} | ${attackMode(r.skill, meta.skills[r.skill])} | ${r.stand} | ${r.lives.toFixed(1)} 條命 |`;
