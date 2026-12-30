@@ -12,7 +12,7 @@ version: 2.14.1
 > 這是電腦走位的模擬結果，不是玩家實測。**全部 34 篇攻略一起排**，同一個職業的兩篇各占一個名次。**名次會隨配置和操作改變**。測法見[模擬測試方法](methods.md)。
 
 > [!WARNING]
-> **單人和遠征的成績與名次是舊配置測的**，正在用新測法重測，全部跑完才會更新。已經測完的攻略，新換法寫在「打單人或遠征要換什麼」。
+> **單人和遠征已改用新測法的成績**：世界王配置只換最少的卡片，過關率 95% 才算過。**還沒測完的不寫名次，列在表格最下方**，共 18 篇，其中有成績的是目前最好的換法。遠征排在噩夢以下的，更高難度也還會加測，名次可能再上升。
 
 所有職業都是 Lv 99、JOB 100、全身 T4、精煉 +4。
 
@@ -179,117 +179,117 @@ version: 2.14.1
 
 | 名次 | 職業 | 主力 | 通關 | 平均死亡 | 真實 DPS |
 |---:|---|---|---:|---:|---:|
-| 1 | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 20/20 | 0.0 | 402 萬 |
-| 2 | 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 20/20 | 0.0 | 340 萬 |
-| 3 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 20/20 | 0.0 | 339 萬 |
-| 4 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 20/20 | 0.0 | 322 萬 |
-| 5 | 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 20/20 | 0.0 | 322 萬 |
-| 6 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 20/20 | 0.0 | 310 萬 |
-| 7 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 20/20 | 0.1 | 325 萬 |
-| 8 | 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md)（棄用） | 20/20 | 0.3 | 347 萬 |
-| 9 | 武僧 | [神聖之光](../guides/monk-holy-light.md) | 20/20 | 0.4 | 332 萬 |
-| 10 | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 20/20 | 1.4 | 317 萬 |
-| 11 | 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md)（棄用） | 19/20 | 0.1 | 307 萬 |
-| 12 | 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 19/20 | 0.1 | 303 萬 |
-| 13 | 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 19/20 | 0.1 | 303 萬 |
-| 14 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 19/20 | 0.1 | 311 萬 |
-| 15 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 19/20 | 0.3 | 335 萬 |
-| 16 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 19/20 | 0.3 | 305 萬 |
-| 17 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 19/20 | 0.3 | 304 萬 |
-| 18 | 賢者 | [火元素領域](../guides/sage-volcano.md) | 19/20 | 0.3 | 304 萬 |
-| 19 | 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 19/20 | 0.4 | 328 萬 |
-| 20 | 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 19/20 | 0.9 | 356 萬 |
-| 21 | 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 19/20 | 1.1 | 325 萬 |
-| 22 | 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 18/20 | 0.1 | 308 萬 |
-| 23 | 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 18/20 | 0.6 | 317 萬 |
-| 24 | 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 18/20 | 1.5 | 329 萬 |
-| 25 | 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 18/20 | 1.7 | 333 萬 |
-| 26 | 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 17/20 | 0.1 | 284 萬 |
-| 27 | 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 16/20 | 0.2 | 314 萬 |
-| 28 | 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 16/20 | 1.8 | 315 萬 |
-| 29 | 祭司 | [神聖之光](../guides/priest-holy-light.md) | 16/20 | 1.9 | 326 萬 |
-| 30 | 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 16/20 | 2.5 | 325 萬 |
-| 31 | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 14/20 | 1.0 | 287 萬 |
-| 32 | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 10/20 | 4.1 | 287 萬 |
-| 33 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 1/20 | 1.9 | 164 萬 |
-| 34 | 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 0/20 | 2.0 | 57.9 萬 |
+| 1 | 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 50/50 | 0.3 | 326 萬 |
+| 2 | 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md)（棄用） | 99/100 | 0.1 | 316 萬 |
+| 3 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 99/100 | 0.2 | 319 萬 |
+| 4 | 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 99/100 | 0.3 | 319 萬 |
+| 5 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 99/100 | 0.5 | 329 萬 |
+| 6 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 98/100 | 0.0 | 311 萬 |
+| 7 | 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 49/50 | 0.3 | 321 萬 |
+| 8 | 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 98/100 | 0.4 | 335 萬 |
+| 9 | 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 49/50 | 0.7 | 321 萬 |
+| 10 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 98/100 | 1.0 | 334 萬 |
+| 11 | 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 97/100 | 0.0 | 308 萬 |
+| 12 | 賢者 | [火元素領域](../guides/sage-volcano.md) | 97/100 | 0.8 | 312 萬 |
+| 13 | 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 97/100 | 0.9 | 330 萬 |
+| 14 | 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 48/50 | 0.1 | 308 萬 |
+| 15 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 96/100 | 0.3 | 321 萬 |
+| 16 | 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 95/100 | 0.1 | 329 萬 |
+| 17 | 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 95/100 | 0.1 | 305 萬 |
+| — | 武僧 | [神聖之光](../guides/monk-holy-light.md) | 91/100 | 2.2 | 329 萬 |
+| — | 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 81/100 | 1.3 | 310 萬 |
+| — | 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 75/100 | 2.8 | 310 萬 |
+| — | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 72/100 | 1.5 | 284 萬 |
+| — | 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md)（棄用） | 61/100 | 1.8 | 298 萬 |
+| — | 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 61/100 | 1.7 | 295 萬 |
+| — | 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 24/100 | 4.4 | 245 萬 |
+| — | 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 21/100 | 4.6 | 268 萬 |
+| — | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 16/100 | 4.7 | 265 萬 |
+| — | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 7/100 | 4.9 | 175 萬 |
+| — | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 1/100 | 5.0 | 81.6 萬 |
+| — | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 1/100 | 5.0 | 95.1 萬 |
+| — | 祭司 | [神聖之光](../guides/priest-holy-light.md) | 1/100 | 5.0 | 3.6 萬 |
+| — | 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 0/100 | 5.0 | 2.7 萬 |
+| — | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 0/100 | 3.0 | 28.4 萬 |
+| — | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 0/100 | 3.0 | 55 萬 |
+| — | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 測試中 | — | — |
 
 ## 單人遠征：深淵湖地下洞穴
 
-| 名次 | 職業 | 主力 | 可完成的最高難度 | 通關 | 平均死亡 | 真實 DPS |
+| 名次 | 職業 | 主力 | 能穩定過的最高難度 | 通關 | 平均死亡 | 真實 DPS |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 噩夢 | 20/20 | 0.1 | 500 萬 |
-| 2 | 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 噩夢 | 20/20 | 0.6 | 496 萬 |
-| 3 | 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 噩夢 | 19/20 | 0.1 | 505 萬 |
-| 4 | 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 噩夢 | 19/20 | 0.1 | 490 萬 |
-| 5 | 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 噩夢 | 19/20 | 0.5 | 492 萬 |
-| 6 | 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 噩夢 | 19/20 | 2.1 | 490 萬 |
-| 7 | 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 噩夢 | 19/20 | 2.3 | 485 萬 |
-| 8 | 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 噩夢 | 19/20 | 2.3 | 469 萬 |
-| 9 | 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 噩夢 | 19/20 | 2.4 | 466 萬 |
-| 10 | 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 噩夢 | 18/20 | 0.6 | 485 萬 |
-| 11 | 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 噩夢 | 18/20 | 0.7 | 495 萬 |
-| 12 | 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 噩夢 | 18/20 | 0.9 | 470 萬 |
-| 13 | 武僧 | [神聖之光](../guides/monk-holy-light.md) | 噩夢 | 18/20 | 2.1 | 485 萬 |
-| 14 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 噩夢 | 17/20 | 0.6 | 476 萬 |
-| 15 | 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 噩夢 | 17/20 | 1.1 | 376 萬 |
-| 16 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 噩夢 | 17/20 | 1.4 | 485 萬 |
-| 17 | 祭司 | [神聖之光](../guides/priest-holy-light.md) | 噩夢 | 16/20 | 1.6 | 485 萬 |
-| 18 | 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 噩夢 | 16/20 | 1.6 | 461 萬 |
-| 19 | 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 噩夢 | 13/20 | 0.3 | 468 萬 |
-| 20 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 噩夢 | 13/20 | 1.1 | 480 萬 |
-| 21 | 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 噩夢 | 12/20 | 1.1 | 394 萬 |
-| 22 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 噩夢 | 12/20 | 1.3 | 487 萬 |
-| 23 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 噩夢 | 12/20 | 1.8 | 344 萬 |
-| 24 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 噩夢 | 12/20 | 3.8 | 439 萬 |
-| 25 | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 困難 | 20/20 | 0.8 | 294 萬 |
-| 26 | 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md)（棄用） | 困難 | 18/20 | 0.1 | 319 萬 |
-| 27 | 賢者 | [火元素領域](../guides/sage-volcano.md) | 困難 | 18/20 | 1.1 | 340 萬 |
-| 28 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 困難 | 16/20 | 1.3 | 331 萬 |
-| 29 | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 困難 | 15/20 | 3.6 | 300 萬 |
-| 30 | 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 困難 | 14/20 | 2.8 | 274 萬 |
-| 31 | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 困難 | 11/20 | 3.4 | 209 萬 |
-| 32 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 標準 | 13/20 | 0.8 | 230 萬 |
-| 33 | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 標準 | 13/20 | 3.8 | 244 萬 |
-| 34 | 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md)（棄用） | 簡單 | 16/20 | 1.0 | 150 萬 |
+| 1 | 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 噩夢 | 100/100 | 0.3 | 501 萬 |
+| 2 | 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 噩夢 | 98/100 | 1.0 | 489 萬 |
+| 3 | 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 噩夢 | 98/100 | 1.1 | 505 萬 |
+| 4 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 噩夢 | 98/100 | 1.1 | 489 萬 |
+| 5 | 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 噩夢 | 97/100 | 0.2 | 497 萬 |
+| 6 | 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 噩夢 | 97/100 | 0.4 | 502 萬 |
+| 7 | 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 噩夢 | 97/100 | 1.1 | 492 萬 |
+| 8 | 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 噩夢 | 97/100 | 1.6 | 481 萬 |
+| 9 | 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 噩夢 | 97/100 | 1.6 | 481 萬 |
+| 10 | 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 噩夢 | 96/100 | 1.1 | 492 萬 |
+| 11 | 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md)（棄用） | 困難 | 98/100 | 0.2 | 345 萬 |
+| 12 | 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 困難 | 97/100 | 0.3 | 342 萬 |
+| 13 | 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 困難 | 97/100 | 1.2 | 345 萬 |
+| 14 | 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 困難 | 97/100 | 1.6 | 346 萬 |
+| 15 | 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 困難 | 95/100 | 2.0 | 332 萬 |
+| 16 | 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 困難 | 95/100 | 2.0 | 338 萬 |
+| 17 | 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 標準 | 98/100 | 2.2 | 236 萬 |
+| 18 | 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 標準 | 96/100 | 1.5 | 242 萬 |
+| 19 | 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 標準 | 95/100 | 0.7 | 243 萬 |
+| 20 | 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 標準 | 95/100 | 1.5 | 245 萬 |
+| 21 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 標準 | 95/100 | 1.9 | 254 萬 |
+| 22 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 簡單 | 99/100 | 0.8 | 152 萬 |
+| 23 | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 簡單 | 98/100 | 1.7 | 146 萬 |
+| 24 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 簡單 | 97/100 | 1.3 | 144 萬 |
+| 25 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 簡單 | 97/100 | 1.6 | 148 萬 |
+| 26 | 武僧 | [神聖之光](../guides/monk-holy-light.md) | 簡單 | 96/100 | 0.3 | 147 萬 |
+| 27 | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 簡單 | 95/100 | 2.1 | 147 萬 |
+| — | 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md)（棄用） | 簡單也未達 95% | 89/100 | 2.4 | 147 萬 |
+| — | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 簡單也未達 95% | 81/100 | 2.0 | 120 萬 |
+| — | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 簡單也未達 95% | 73/100 | 3.0 | 141 萬 |
+| — | 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 簡單也未達 95% | 23/100 | 3.4 | 60.8 萬 |
+| — | 祭司 | [神聖之光](../guides/priest-holy-light.md) | 簡單也未達 95% | 19/100 | 4.3 | 29.4 萬 |
+| — | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 簡單也未達 95% | 7/100 | 4.8 | 69.9 萬 |
+| — | 賢者 | [火元素領域](../guides/sage-volcano.md) | 測試中 | — | — | — |
 
 ## 同職業兩篇比較
 
-整體較強的排前面。較強是指兩場世界王、單人最高難度、單人遠征四項中贏得多，平手看遠征。
+整體較強的排前面。較強是指兩場世界王、單人最高難度、單人遠征四項中贏得多，平手看遠征；有一篇還沒測完的項目不比。
 
 | 職業 | 攻略 | 世界王積分 | 副本王積分 | 單人最高難度 | 遠征 |
 |---|---|---:|---:|---:|---|
-| 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 73,335 | 74,036 | 19/20 | 噩夢 17/20 |
-| 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 70,974 | 70,888 | 16/20 | 噩夢 18/20 |
-| 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 69,141 | 70,286 | 20/20 | 噩夢 18/20 |
-| 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 67,878 | 70,647 | 19/20 | 噩夢 17/20 |
-| 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 67,787 | 65,488 | 16/20 | 噩夢 20/20 |
-| 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 67,004 | 66,323 | 10/20 | 標準 13/20 |
-| 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 71,810 | 72,485 | 20/20 | 噩夢 19/20 |
-| 賢者 | [火元素領域](../guides/sage-volcano.md) | 74,809 | 74,091 | 19/20 | 困難 18/20 |
-| 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 76,089 | 75,421 | 17/20 | 噩夢 19/20 |
-| 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 73,569 | 71,698 | 16/20 | 噩夢 19/20 |
-| 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 76,333 | 76,095 | 20/20 | 噩夢 17/20 |
-| 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 68,533 | 68,920 | 19/20 | 噩夢 19/20 |
-| 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 76,004 | 75,636 | 20/20 | 噩夢 12/20 |
-| 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md) | 66,219 | 66,285 | 19/20 | 困難 18/20 |
-| 祭司 | [神聖之光](../guides/priest-holy-light.md) | 68,439 | 67,256 | 16/20 | 噩夢 16/20 |
-| 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 71,946 | 70,909 | 0/20 | 困難 14/20 |
-| 武僧 | [神聖之光](../guides/monk-holy-light.md) | 67,073 | 66,283 | 20/20 | 噩夢 18/20 |
-| 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 69,703 | 71,680 | 19/20 | 噩夢 13/20 |
-| 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 72,685 | 72,123 | 19/20 | 噩夢 18/20 |
-| 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 71,493 | 71,521 | 18/20 | 噩夢 19/20 |
-| 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 71,771 | 72,104 | 19/20 | 標準 13/20 |
-| 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 71,450 | 71,357 | 18/20 | 噩夢 19/20 |
-| 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 75,291 | 74,994 | 20/20 | 噩夢 20/20 |
-| 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 75,753 | 75,574 | 20/20 | 困難 15/20 |
-| 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 67,510 | 65,758 | 18/20 | 噩夢 19/20 |
-| 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 75,795 | 75,339 | 1/20 | 困難 16/20 |
-| 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 76,132 | 75,833 | 20/20 | 噩夢 13/20 |
-| 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 75,287 | 74,019 | 19/20 | 噩夢 12/20 |
-| 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 66,407 | 66,427 | 20/20 | 困難 11/20 |
-| 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 63,320 | 61,790 | 14/20 | 困難 20/20 |
-| 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 71,906 | 71,890 | 19/20 | 噩夢 12/20 |
-| 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 67,008 | 66,244 | 18/20 | 噩夢 16/20 |
-| 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 72,322 | 72,564 | 19/20 | 噩夢 12/20 |
-| 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md) | 69,951 | 69,980 | 20/20 | 簡單 16/20 |
+| 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 73,335 | 74,036 | 未測完 | 標準 95/100 |
+| 騎士 | [投擲長矛攻擊](../guides/knight-spear-boomerang.md) | 70,974 | 70,888 | 49/50 | 噩夢 96/100 |
+| 十字軍 | [迴旋盾擊](../guides/crusader-shield-boomerang.md) | 69,141 | 70,286 | 95/100 | 噩夢 98/100 |
+| 十字軍 | [聖十字攻擊](../guides/crusader-holy-cross.md) | 67,878 | 70,647 | 98/100 | 標準 96/100 |
+| 巫師 | [雷鳴術](../guides/wizard-jupitel-thunder.md) | 67,787 | 65,488 | 未測完 | 困難 97/100 |
+| 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 67,004 | 66,323 | 未測完 | 簡單 95/100 |
+| 賢者 | [火元素領域](../guides/sage-volcano.md) | 74,809 | 74,091 | 97/100 | 未測完 |
+| 賢者 | [聖靈召喚](../guides/sage-soul-strike.md) | 71,810 | 72,485 | 99/100 | 困難 95/100 |
+| 獵人 | [動物猛擊](../guides/hunter-beast-strafing.md) | 76,089 | 75,421 | 48/50 | 噩夢 97/100 |
+| 獵人 | [爆散陷阱](../guides/hunter-claymore-trap.md) | 73,569 | 71,698 | 97/100 | 困難 97/100 |
+| 吟遊詩人 | [不諧和音](../guides/bard-dissonance.md) | 76,333 | 76,095 | 99/100 | 噩夢 97/100 |
+| 吟遊詩人 | [奧義箭亂舞](../guides/bard-arrow-vulcan.md) | 68,533 | 68,920 | 95/100 | 困難 97/100 |
+| 舞孃 | [不諧和音](../guides/dancer-dissonance.md) | 76,004 | 75,636 | 96/100 | 噩夢 97/100 |
+| 舞孃 | [奧義箭亂舞](../guides/dancer-arrow-vulcan.md) | 66,219 | 66,285 | 99/100 | 困難 98/100 |
+| 祭司 | [十字驅魔攻擊](../guides/priest-magnus-exorcismus.md) | 71,946 | 70,909 | 未測完 | 未測完 |
+| 祭司 | [神聖之光](../guides/priest-holy-light.md) | 68,439 | 67,256 | 未測完 | 未測完 |
+| 武僧 | [彈指神通](../guides/monk-finger-offensive.md) | 69,703 | 71,680 | 97/100 | 噩夢 97/100 |
+| 武僧 | [神聖之光](../guides/monk-holy-light.md) | 67,073 | 66,283 | 未測完 | 簡單 96/100 |
+| 刺客 | [毒刃](../guides/assassin-venom-knife.md) | 72,685 | 72,123 | 50/50 | 噩夢 98/100 |
+| 刺客 | [投擲石頭](../guides/assassin-throw-stone.md) | 71,493 | 71,521 | 未測完 | 困難 95/100 |
+| 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 71,771 | 72,104 | 未測完 | 簡單 97/100 |
+| 流氓 | [投擲石頭](../guides/rogue-throw-stone.md) | 71,450 | 71,357 | 未測完 | 標準 98/100 |
+| 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 75,753 | 75,574 | 未測完 | 簡單 98/100 |
+| 鐵匠 | [回力斧](../guides/blacksmith-axe-boomerang.md) | 75,291 | 74,994 | 99/100 | 噩夢 100/100 |
+| 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 75,795 | 75,339 | 未測完 | 簡單 99/100 |
+| 鍊金術師 | [強酸攻擊](../guides/alchemist-acid-terror.md) | 67,510 | 65,758 | 49/50 | 噩夢 97/100 |
+| 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 76,132 | 75,833 | 98/100 | 噩夢 98/100 |
+| 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 75,287 | 74,019 | 未測完 | 未測完 |
+| 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 66,407 | 66,427 | 未測完 | 未測完 |
+| 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 63,320 | 61,790 | 未測完 | 未測完 |
+| 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 71,906 | 71,890 | 未測完 | 標準 95/100 |
+| 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 67,008 | 66,244 | 未測完 | 標準 95/100 |
+| 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 72,322 | 72,564 | 98/100 | 簡單 97/100 |
+| 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md) | 69,951 | 69,980 | 未測完 | 未測完 |

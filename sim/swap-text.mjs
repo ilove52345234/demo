@@ -18,6 +18,13 @@ export function share(got) {
   const same = a.tried.find(t => t.key === b.pick.key && t.n >= 50 && t.wins / t.n >= .95); if (!same) return got;
   return { ...got, solo: { ...got.solo, levels: [...got.solo.levels.slice(0, -1), { ...a, pick: { ...same, exam: same.exam ?? { wins: 0, n: 0 }, sure: true, single: !same.exam } }] } };
 }
+// 排名用的新成績：採用的換法兩批合計。沒有達標的換法就不給成績，放在 wait 裡列出目前最好的；沒跑完的是 null
+export function newMarks(reports) {
+  const got = share(reports), merge = s => { const l = [s, s.exam].filter(q => q?.n), n = l.reduce((a, q) => a + q.n, 0), mean = k => l.reduce((a, q) => a + q[k] * q.n, 0) / n; return { wins: l.reduce((a, q) => a + q.wins, 0), n, deaths: mean("deaths"), dps: mean("dps") }; };
+  const out = { top: null, raid: null, level: -1, wait: {} };
+  for (const [stage, key] of [["solo", "top"], ["raid", "raid"]]) { const l = got[stage]?.levels.at(-1); if (l?.pick) { out[key] = merge(l.pick); if (key === "raid") out.level = +l.modes[0].slice(4); } else out.wait[key] = l ? merge(l.closest) : null; }
+  return out;
+}
 export function stageLines(reports, worn, card) {
   const say = (r, blank) => { if (!r) return [blank, "重測中。"]; const l = r.levels.at(-1), name = LEVEL[l.modes[0]]; if (l.pick) return [name, phrase(l.pick.key, worn, card) + (l.pick.key ? "即可。" : "。")]; const t = total(l.closest); return [name, `不建議。換三件仍只過 ${t.wins}/${t.n}。`]; };
   const a = say(reports.solo, "單人冰之洞窟"), b = say(reports.raid, "遠征");
