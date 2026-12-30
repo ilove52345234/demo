@@ -151,7 +151,7 @@ async function go() {
   const ticket = ++turn, raw = location.hash.replace(/^#\/?/, "");
   if (raw === "main") return main.focus();
   const [path, anchor] = raw.split("@").map(decodeURIComponent), page = byId.get(path);
-  nav.classList.remove("open"); $("menu").setAttribute("aria-expanded", "false");
+  drawer(false);
   if (page && shown === path) return anchor ? reveal(anchor) : scrollTo(0, 0);
   shown = undefined; toc.replaceChildren(); document.title = site.title;
   const oneJob = playable.find(j => path === "jobs/" + j.id), here = page?.job ? "jobs/" + page.job : page?.parent ? "wiki/" + page.parent : path;
@@ -169,7 +169,19 @@ async function go() {
     else main.replaceChildren(el("h1", { textContent: "找不到這一頁" }), el("p", {}, "網址可能已經改變。", el("a", { href: "#/", textContent: "回首頁" })));
   } catch (error) { if (ticket === turn) main.replaceChildren(el("h1", { textContent: "載入失敗" }), el("p", { textContent: `請檢查網路後重新整理。（${error.message}）` })); }
 }
-$("menu").addEventListener("click", () => $("menu").setAttribute("aria-expanded", String(nav.classList.toggle("open"))));
+// 直向畫面的目錄：從左側滑出，捲到哪裡都能開；打開時底下的頁面不能捲也不能點
+function drawer(open) {
+  const was = nav.classList.contains("open"); if (was === open) return;
+  nav.classList.toggle("open", open); document.documentElement.classList.toggle("locked", open); $("menu").setAttribute("aria-expanded", String(open));
+  for (const part of [main, document.querySelector(".top")]) part.inert = open;
+  if (open) { const here = nav.querySelector("a[aria-current]"); if (here) nav.scrollTop = here.offsetTop - nav.clientHeight / 2; $("shut").focus({ preventScroll: true }); }
+}
+const shut = () => { if (nav.classList.contains("open")) { drawer(false); $("menu").focus({ preventScroll: true }); } };
+$("menu").addEventListener("click", () => drawer(true));
+$("shade").addEventListener("click", shut);
+nav.addEventListener("click", e => { if (e.target.closest("a")) drawer(false); }); // 點目前這頁時網址不變，也要關
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+matchMedia("(min-width:52.01rem)").addEventListener("change", () => drawer(false));
 let timer;
 const find = () => { const q = $("q").value.trim(); if (q) { const next = "#/search/" + encodeURIComponent(q); if (location.hash.startsWith("#/search/")) { history.replaceState(null, "", next); go(); } else location.hash = next; } };
 $("q").addEventListener("input", e => { clearTimeout(timer); if (!e.isComposing) timer = setTimeout(find, 180); });
