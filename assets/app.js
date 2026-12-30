@@ -39,7 +39,7 @@ const guideCard = g => el("a", { className: "guide", href: route(g.id) }, icon(j
 const windowBox = (title, ...body) => Object.assign(foldable("home:" + title, true, title, el("div", { className: "pane" }, ...body)), { className: "win" });
 
 function showHome() {
-  main.replaceChildren(el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }),
+  main.replaceChildren(el("div", { className: "banner" }, el("h1", { textContent: site.title }), el("p", { className: "lead", textContent: `${guides.length} 篇職業攻略，加上從遊戲 ${wiki[0].version} 版匯出的完整百科。` }), el("img", { src: "content/wiki/images/marin.png", alt: "" })),
     windowBox("強度與測試", el("ul", { className: "lab" }, ...lab.map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary }))))),
     windowBox("選擇職業", jobGrid()), windowBox("最新攻略", ...guides.map(guideCard)),
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
@@ -146,6 +146,8 @@ async function go() {
   const here = page?.parent ? "wiki/" + page.parent : path;
   nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + here));
   nav.querySelector("a[aria-current]")?.closest("details")?.setAttribute("open", ""); // 目前這頁所在的分類一定展開
+  // 視窗標題列顯示目前所在的分類
+  main.dataset.title = !path ? "冒險者圖書館" : path === "jobs" || path.startsWith("guides/") || path === "contribute" ? "職業攻略" : path.startsWith("strength/") ? "強度與測試" : path.startsWith("search/") ? "搜尋結果" : (page?.parent ? byId.get("wiki/" + page.parent) : page)?.group ?? "冒險者圖書館";
   if (!path.startsWith("search/") && !anchor) scrollTo(0, 0);
   try {
     if (!path) showHome();
