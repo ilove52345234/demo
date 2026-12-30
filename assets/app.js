@@ -24,8 +24,11 @@ function foldable(key, open, title, ...body) {
 }
 
 function buildNav() {
-  const section = (title, items) => foldable("nav:" + title, title === "強度與測試", title, el("ul", {}, ...items.map(([text, href, n]) => el("li", {}, el("a", { href }, text, n == null ? null : el("small", { textContent: `${n} 篇` }))))));
-  nav.append(section("強度與測試", lab.map(p => [p.title, route(p.id)])), section("職業攻略", [["職業攻略專區", "#/jobs"], ...finalJobs(jobs).map(j => [j.name, "#/jobs/" + j.id, guides.filter(g => g.job === j.id).length]), ["投稿與模板", "#/contribute"]]), ...groups.map(g => section(g, chapters.filter(p => p.group === g).map(p => [p.title, route(p.id)]))));
+  const item = ([text, href, n]) => el("li", {}, el("a", { href }, text, n == null ? null : el("small", { textContent: `${n} 篇` })));
+  const section = (title, ...items) => foldable("nav:" + title, title === "強度與測試", title, el("ul", {}, ...items));
+  // 攻略專區裡再分一層「職業」，所有職業都收在裡面
+  const jobMenu = foldable("nav:攻略專區/職業", false, "職業", el("ul", {}, ...finalJobs(jobs).map(j => item([j.name, "#/jobs/" + j.id, guides.filter(g => g.job === j.id).length])))); jobMenu.className = "sub";
+  nav.append(section("強度與測試", ...lab.map(p => item([p.title, route(p.id)]))), section("攻略專區", item(["全部攻略", "#/jobs"]), el("li", {}, jobMenu), item(["投稿與模板", "#/contribute"])), ...groups.map(g => section(g, ...chapters.filter(p => p.group === g).map(p => item([p.title, route(p.id)])))));
 }
 
 // 同職業的攻略由強到弱；還沒測的排最後
@@ -49,7 +52,7 @@ function showHome() {
     windowBox("遊戲百科", el("div", { className: "chapters" }, ...groups.map(g => el("div", {}, el("h3", { textContent: g }), el("ul", {}, ...chapters.filter(p => p.group === g).map(p => el("li", {}, el("a", { href: route(p.id), textContent: p.title }), el("small", { textContent: p.summary })))))))));
 }
 function showJobs() {
-  main.replaceChildren(el("h1", { textContent: "職業攻略專區" }), el("p", { className: "lead", textContent: ORDER_NOTE }), windowBox("選擇職業", jobGrid()), windowBox("各職業攻略", jobBlocks()),
+  main.replaceChildren(el("h1", { textContent: "攻略專區" }), el("p", { className: "lead", textContent: ORDER_NOTE }), windowBox("選擇職業", jobGrid()), windowBox("各職業攻略", jobBlocks()),
     el("p", {}, "想補上新的打法？請看", el("a", { href: "#/contribute", textContent: "投稿與模板" }), "。"));
 }
 function showJob(j) {
@@ -156,9 +159,9 @@ async function go() {
   shown = undefined; toc.replaceChildren(); document.title = site.title;
   const oneJob = playable.find(j => path === "jobs/" + j.id), here = page?.job ? "jobs/" + page.job : page?.parent ? "wiki/" + page.parent : path;
   nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#/" + here));
-  nav.querySelector("a[aria-current]")?.closest("details")?.setAttribute("open", ""); // 目前這頁所在的分類一定展開
+  for (let box = nav.querySelector("a[aria-current]")?.closest("details"); box; box = box.parentElement.closest("details")) box.open = true; // 目前這頁所在的每一層都要展開
   // 視窗標題列顯示目前所在的分類
-  main.dataset.title = !path ? "冒險者圖書館" : /^(jobs|guides)(\/|$)/.test(path) || path === "contribute" ? "職業攻略" : path.startsWith("strength/") ? "強度與測試" : path.startsWith("search/") ? "搜尋結果" : (page?.parent ? byId.get("wiki/" + page.parent) : page)?.group ?? "冒險者圖書館";
+  main.dataset.title = !path ? "冒險者圖書館" : /^(jobs|guides)(\/|$)/.test(path) || path === "contribute" ? "攻略專區" : path.startsWith("strength/") ? "強度與測試" : path.startsWith("search/") ? "搜尋結果" : (page?.parent ? byId.get("wiki/" + page.parent) : page)?.group ?? "冒險者圖書館";
   if (!path.startsWith("search/") && !anchor) scrollTo(0, 0);
   try {
     if (!path) showHome();
