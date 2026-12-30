@@ -163,7 +163,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [hunter-claymore-trap, wizard-meteor-storm]
+        id: [hunter-claymore-trap, wizard-meteor-storm, hunter-beast-strafing]
         stage: [boss, solo, raid]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
@@ -185,7 +185,7 @@ jobs:
           mkdir -p tools && cd tools && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.58.0
           npx playwright-core install --with-deps --only-shell chromium
           echo "CHROME_PATH=$(find "$PLAYWRIGHT_BROWSERS_PATH" -type f \( -name chrome-headless-shell -o -name headless_shell \) | head -1)" >> "$GITHUB_ENV"
-      - run: node guides/sim/survive.mjs ${{ matrix.id }} ${{ matrix.stage }} "$GITHUB_WORKSPACE/out.jsonl" --n 8 --screen 4
+      - run: node guides/sim/survive.mjs ${{ matrix.id }} ${{ matrix.stage }} "$GITHUB_WORKSPACE/out.jsonl" --n 8 --first 4
       - if: always()
         uses: actions/upload-artifact@v4
         with:
