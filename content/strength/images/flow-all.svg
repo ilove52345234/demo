@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 642" font-family="Nunito,'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="15" text-anchor="middle" role="img" aria-label="整體流程：從逐招實測到排名判定的七個步驟">
+<title>整體流程：從逐招實測到排名判定的七個步驟</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3a5bb4"/></marker></defs>
+<rect x="40" y="10" width="340" height="58" rx="10" fill="#eef4ff" stroke="#6f8fd8" stroke-width="1.5"/>
+<text x="210" y="34" fill="#24418e" font-weight="800">1. 逐招實測</text>
+<text x="210" y="54" fill="#546488" font-weight="600" font-size="13.5">每一招都打官方技能測試場和皮里恩</text>
+<path d="M210 68 V102" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="90" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">木樁與打王排行</text>
+<rect x="40" y="104" width="340" height="58" rx="10" fill="#eef4ff" stroke="#6f8fd8" stroke-width="1.5"/>
+<text x="210" y="128" fill="#24418e" font-weight="800">2. 選兩個主力</text>
+<text x="210" y="148" fill="#546488" font-weight="600" font-size="13.5">比倍率、攻擊方式和實測成績</text>
+<path d="M210 162 V196" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="184" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">每個職業兩篇攻略</text>
+<rect x="40" y="198" width="340" height="58" rx="10" fill="#eef4ff" stroke="#6f8fd8" stroke-width="1.5"/>
+<text x="210" y="222" fill="#24418e" font-weight="800">3. 組全輸出</text>
+<text x="210" y="242" fill="#546488" font-weight="600" font-size="13.5">其他四招、天賦、卡片都挑輸出最高</text>
+<path d="M210 256 V290" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="278" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">幾套候選配置</text>
+<rect x="40" y="292" width="340" height="58" rx="10" fill="#eef4ff" stroke="#6f8fd8" stroke-width="1.5"/>
+<text x="210" y="316" fill="#24418e" font-weight="800">4. 打王決選</text>
+<text x="210" y="336" fill="#546488" font-weight="600" font-size="13.5">候選各打世界王和副本王</text>
+<path d="M210 350 V384" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="372" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">最會打王的一套</text>
+<rect x="40" y="386" width="340" height="58" rx="10" fill="#fff3cf" stroke="#d9b455" stroke-width="1.5"/>
+<text x="210" y="410" fill="#6d4511" font-weight="800">5. 世界王正式測試</text>
+<text x="210" y="430" fill="#546488" font-weight="600" font-size="13.5">兩個場地都打，沒倒下就不補生存</text>
+<path d="M210 444 V478" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="466" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">世界王配置，之後不再改</text>
+<rect x="40" y="480" width="340" height="58" rx="10" fill="#fff3cf" stroke="#d9b455" stroke-width="1.5"/>
+<text x="210" y="504" fill="#6d4511" font-weight="800">6. 單人與遠征：換最少裝備</text>
+<text x="210" y="524" fill="#546488" font-weight="600" font-size="13.5">只換裝備上的卡片，做法見下一張圖</text>
+<path d="M210 538 V572" fill="none" stroke="#3a5bb4" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="222" y="560" fill="#81551c" font-size="13.5" font-weight="800" text-anchor="start">「把ＸＸ換成ＸＸ」</text>
+<rect x="40" y="574" width="340" height="58" rx="10" fill="#eef4ff" stroke="#6f8fd8" stroke-width="1.5"/>
+<text x="210" y="598" fill="#24418e" font-weight="800">7. 排名與判定</text>
+<text x="210" y="618" fill="#546488" font-weight="600" font-size="13.5">四項和其他職業比，決定維持或棄用</text>
+</svg>

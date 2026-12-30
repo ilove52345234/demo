@@ -93,7 +93,7 @@ async function showPage(page, anchor, ticket) {
   for (const img of holder.querySelectorAll("img")) {
     const src = img.getAttribute("src");
     if (!/^https?:/.test(src)) img.src = "content/" + new URL(src, "http://x/" + page.file).pathname.slice(1);
-    if (src.includes("/assets/stages/")) img.className = "cover"; else if (src.includes("/assets/cards/")) img.className = "card"; else if (!/^https?:/.test(src)) img.className = "mob";
+    if (src.endsWith(".svg")) img.className = "flow"; else if (src.includes("/assets/stages/")) img.className = "cover"; else if (src.includes("/assets/cards/")) img.className = "card"; else if (!/^https?:/.test(src)) img.className = "mob";
   }
   holder.querySelectorAll("td").forEach(td => { if (td.querySelector("img") && !td.textContent.trim()) td.className = "pic"; });
   if (/^(guides|strength)\//.test(page.id)) { holder.classList.add("guide-page"); await addIcons(holder); }
