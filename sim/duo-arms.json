@@ -1,0 +1,812 @@
+{
+ "from": 700001,
+ "step": 4327,
+ "count": 60,
+ "arms": [
+  {
+   "name": "D0",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D split=0",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D split=2",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 2,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D split=7",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 7,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D split=9",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 9,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D line=a",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D deity=axe_tornado",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_tornado",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D weapon=1370",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D fifth=crazy_uproar",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D fifth=enlarge_weight",
+   "o": {
+    "duo": true,
+    "fifth": "enlarge_weight",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D head=pumpkin",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "pumpkin",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D stats=agi",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D stand=40",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 40,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D stand=120",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 120,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D pick=even",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "even",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banB=dmg",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banB=cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "cd",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banB=count",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "count",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banB=targets",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "targets",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banB=speed",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "speed",
+     "axe_tornado": "area"
+    }
+   }
+  },
+  {
+   "name": "D banT=cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D banT=dmg",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D banT=count",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "S0",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=adaptive",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70
+   }
+  },
+  {
+   "name": "S ban=dmg+cd",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=dmg+count",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=dmg+targets",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=dmg+speed",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=dmg+area",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=cd+count",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "cd",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=cd+targets",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "cd",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=cd+speed",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "cd",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=cd+area",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "cd",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=count+targets",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=count+speed",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=count+area",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=targets+speed",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "targets",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=targets+area",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "targets",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S ban=speed+area",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "speed",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S weapon=1370",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S head=pumpkin",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "pumpkin",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S stats=agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S stand=40",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 40,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S stand=120",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 120,
+    "ban": {
+     "axe_boomerang": [
+      "area",
+      "cd"
+     ]
+    }
+   }
+  }
+ ]
+}

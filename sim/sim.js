@@ -271,24 +271,32 @@ SIM.compose = (x, labs) => {
 // ---- 真實戰鬥 ----
 // 升級卡的偏好取自這招在技能測試裡選出的 15 張；所有職業用同一套規則
 const aspectScore = b => { const n = {}; for (const a of b.picks ?? []) n[a] = (n[a] ?? 0) + 1; const order = Object.keys(n).sort((x, y) => n[y] - n[x]); return a => { const i = order.indexOf(a); return i >= 0 ? 7 - i : a === "dmg" ? 4 : a === "effect" ? 4 : 2; }; };
+const isTraced = (b, id) => id === b.main || id === b.duo?.skill;
 function pilot(b) {
   const FIVE = b.skills, SKILL = b.main, aspect = aspectScore(b);
+  // 雙主力（b.duo）、指定放逐的加成（b.ban）與湊滿後交給自動選卡（b.auto）；三者都沒設定時和單招完全相同
+  const pair = b.duo ? { [b.main]: aspect, [b.duo.skill]: aspectScore(b.duo) } : { [b.main]: aspect }, isMain = id => id in pair, kindOf = u => u?.aspect === "effect" ? "effect:" + u.effect : u?.aspect;
   const cardScore = (w, c) => {
     if (c.isNew) { const i = FIVE.indexOf(c.id); return i < 0 ? -1 : 1000 - i; }
-    if (c.id !== SKILL) return FIVE.includes(c.id) ? 1 + (c.rarity ?? 0) * .1 : 0;
+    if (!isMain(c.id)) return FIVE.includes(c.id) ? 1 + (c.rarity ?? 0) * .1 : 0; const aspect = pair[c.id];
     const u = c.upgrade, list = u?.parts ?? [u]; return 20 + list.reduce((s, p) => s + aspect(p?.aspect) * (1 + (p?.rarity ?? c.rarity ?? 0) * .6), 0);
   };
   const best = (list, score) => list.reduce((a, b) => score(b) > score(a) ? b : a);
   const pickLevel = (w, cards) => {
     if (!cards.length) return;
-    for (const c of cards) if (c.id === SKILL && !w.focused.has(c.id)) w.focusCard(c);
+    for (const c of cards) if (isMain(c.id) && !w.focused.has(c.id)) w.focusCard(c);
+    if (b.ban) for (let i = 0; i < cards.length; i++) { const c = cards[i], k = kindOf(c.upgrade); if (!c.isNew && !c.upgrade?.parts && b.ban[c.id]?.includes(k) && !w.upBanned.get(c.id)?.has(k) && w.perksLeft.banish_up > 0) { const next = w.banishUpgrade(c); if (next) cards[i] = next; } }
     const full = FIVE.every(id => w.skillLevel(id)) || w.slots.length >= w.maxSkills, good = c => cardScore(w, c) >= (full ? 20 : 900);
-    if (full) for (let i = 0; i < cards.length && w.perksLeft.banish > 0; i++) if (cards[i].id !== SKILL && cards[i].id !== "potion") { const next = w.banishCard(cards[i], cards); if (next) cards[i] = next; }
+    if (full) for (let i = 0; i < cards.length && w.perksLeft.banish > 0; i++) if (!isMain(cards[i].id) && cards[i].id !== "potion") { const next = w.banishCard(cards[i], cards); if (next) cards[i] = next; }
+    // 自動選卡：和遊戲的「自動技能」相同，選第一張有專注的，沒有才隨機；重抽都不會用到
+    if (b.auto && full) return w.choose(cards.find(c => w.focused.has(c.id)) ?? cards[Math.floor(Math.random() * cards.length)]);
     while (!cards.some(good) && w.perksLeft.reroll > 0) { const next = w.rerollDeck(cards); if (!next) break; cards = next; }
     while (!full && !cards.some(c => cardScore(w, c) >= 0) && w.perksLeft.banish > 0) { const next = w.banishCard(cards[0], cards); if (!next) break; cards[0] = next; }
-    for (let i = 0; i < cards.length; i++) for (let k = 0; k < 4 && cards[i].id === SKILL && !cards[i].isNew && !cards[i].upgrade?.parts && aspect(cards[i].upgrade?.aspect) <= 3; k++) {
-      const next = (w.perksLeft.banish_up > 0 ? w.banishUpgrade(cards[i]) : null) ?? (w.perksLeft.reroll_card > 0 ? w.rerollCard(cards[i]) : null); if (!next) break; cards[i] = next; }
-    w.choose(best(cards, c => cardScore(w, c)));
+    for (let i = 0; i < cards.length; i++) for (let k = 0; k < 4 && isMain(cards[i].id) && !cards[i].isNew && !cards[i].upgrade?.parts && pair[cards[i].id](cards[i].upgrade?.aspect) <= 3; k++) {
+      const next = (!b.ban && w.perksLeft.banish_up > 0 ? w.banishUpgrade(cards[i]) : null) ?? (w.perksLeft.reroll_card > 0 ? w.rerollCard(cards[i]) : null); if (!next) break; cards[i] = next; }
+    // even：兩招都出現時先升等級低的那招
+    const mine = b.duo?.even ? cards.filter(c => isMain(c.id) && !c.isNew) : [], low = Math.min(...mine.map(c => w.skillLevel(c.id)));
+    w.choose(best(mine.length > 1 && full ? mine.filter(c => w.skillLevel(c.id) === low) : cards, c => cardScore(w, c)));
   };
   const want = { p_dmg: 9, e_critdmg: b.crit ? 9 : 5, b_dmg: 9, g_war: 8, g_executioner: 7, g_torment: 7, e_dmg: b.crit ? 6 : 9, p_cd: 6, b_cd: 6, b_double: 7, e_crit: b.crit ? 5 : 3, ["d_" + b.attrs[0]]: 8, ["d_" + b.attrs[1]]: 5 };
   const chestScore = (w, c) => { const id = String(c.item); if (id === SKILL) return 200; const v = want[id] ?? 0, owned = w.runItems.slots.get(c.slot); if (owned) return v * 10 - 4 * owned.vals.length + 5; return v ? v * 10 + 40 : 0; };
@@ -359,7 +367,7 @@ SIM.battle = async (b, { punch: o_punch = true, shot = 150, mode, seed, secs = 6
     const sub = w.damageEnemy.bind(w); w.damageEnemy = (e, ...a) => { const hp = e.hp, r = sub(e, ...a); if (e.def.boss) boss += Math.max(0, Math.min(hp, hp - e.hp)); return r; };
     const addZone = w.zoneDecal.bind(w);
     w.zoneDecal = (kind, t) => { const z = addZone(kind, t); if (kind !== "clock") { const drop = z.dispose.bind(z); z.seenAt = w.time; st.zones.push(z); z.dispose = () => { z.gone = true; drop(); }; } return z; };
-    Object.assign(w.events, { onLevelUp: c => queue.push(() => pickLevel(w, c)), onChest: c => queue.push(() => pickChest(w, c)), onSkillDeity: ids => queue.push(() => w.chooseSkillDeity(ids.includes(b.main) ? b.main : ids[0])),
+    Object.assign(w.events, { onLevelUp: c => queue.push(() => pickLevel(w, c)), onChest: c => queue.push(() => pickChest(w, c)), onSkillDeity: ids => queue.push(() => w.chooseSkillDeity(ids.includes(b.deity ?? b.main) ? b.deity ?? b.main : ids[0])),
       onDrop: () => { if (w.state === "reveal") w.state = "playing"; }, onGameOver: v => { over ??= v; w.state = "over"; }, onLoot() {}, onAnnounce() {}, onBosses() {}, onBanhammer() {} });
     const out = {}, start = w.time, began = performance.now(), limit = hunt ? secs : max; let points = 0, bucket = 0, n = 0, last = -1, stuck = 0;
     while (w.state !== "over" && over === null && w.time - start < limit) {
@@ -372,7 +380,7 @@ SIM.battle = async (b, { punch: o_punch = true, shot = 150, mode, seed, secs = 6
     }
     const time = w.time - start;
     return Object.assign(out, { win: over === true, time: +time.toFixed(1), level: w.level, kills: w.kills, score: Math.round(windows.reduce((a, c) => a + c, 0)), raw: Math.round(run?.earned ?? 0), dead: !!w.player.dead, revives: w.revivesUsed, bosses: w.nextBoss, bossKills: w.bossKills, floor: w.raid?.state.floor,
-      damage: Math.round(m.total), boss: Math.round(boss), main: +((m.by[b.main] ?? 0) / Math.max(1, m.total)).toFixed(3), slots: [...w.slots], ms: Math.round(performance.now() - began) });
+      damage: Math.round(m.total), boss: Math.round(boss), main: +((m.by[b.main] ?? 0) / Math.max(1, m.total)).toFixed(3), slots: [...w.slots], ...b.trace ? { by: Object.fromEntries(Object.entries(m.by).map(([k, v]) => [k, Math.round(v)])), ranks: Object.fromEntries(w.weapons.map(k => [k.id, k.rank])), banned: Object.fromEntries([...w.upBanned].map(([k, v]) => [k, [...v]])), focused: [...w.focused], deity: w.runItems.skillDeity?.()?.item ?? null, cards: Object.fromEntries(w.weapons.filter(k => isTraced(b, k.id)).map(k => [k.id, k.history.reduce((n, h) => { const a = h.effect ? "effect:" + h.effect : h.aspect; n[a] = (n[a] ?? 0) + 1; return n; }, {})])) } : {}, ms: Math.round(performance.now() - began) });
   } finally { Math.random = realRandom; }
 };
 // 世界王倒下後從 1 級重新進場，扣掉 10 秒真實時間
