@@ -14,9 +14,6 @@ version: 2.14.1
 > [!NOTE]
 > **單人和遠征的過關線是 95%。** 先從世界王配置只換最少的卡片；還過不了，才調整素質，再不行才移幾點天賦。每篇實際改了什麼，看該篇的「打單人或遠征要換什麼」。
 
-> [!WARNING]
-> **還沒測完的不寫名次，列在表格最下方**，共 1 篇，其中有成績的是目前最好的換法。遠征排在噩夢以下的，更高難度也還會加測，名次可能再上升。
-
 加測也全部做完、仍不到 95% 的有 9 篇，同樣不寫名次，攻略頁標「未達 95%」。
 
 所有職業都是 Lv 99、JOB 100、全身 T4、精煉 +4。
@@ -251,11 +248,11 @@ version: 2.14.1
 | 26 | 騎士 | [衝鋒攻擊](../guides/knight-charge-attack.md) | 標準 | 95/100 | 1.9 | 254 萬 |
 | 27 | 鍊金術師 | [生物調撥](../guides/alchemist-summon-flora.md) | 簡單 | 99/100 | 0.8 | 152 萬 |
 | 28 | 鐵匠 | [旋風斧](../guides/blacksmith-axe-tornado.md) | 簡單 | 98/100 | 1.7 | 146 萬 |
-| 29 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 簡單 | 97/100 | 1.3 | 144 萬 |
-| 30 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 簡單 | 96/100 | 0.9 | 140 萬 |
-| 31 | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 簡單 | 95/100 | 2.1 | 147 萬 |
+| 29 | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 簡單 | 97/100 | 1.3 | 145 萬 |
+| 30 | 流氓 | [塗鴉](../guides/rogue-graffiti.md) | 簡單 | 97/100 | 1.3 | 144 萬 |
+| 31 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 簡單 | 96/100 | 0.9 | 140 萬 |
+| 32 | 巫師 | [隕石術](../guides/wizard-meteor-storm.md) | 簡單 | 95/100 | 2.1 | 147 萬 |
 | — | 神槍手 | [五連擊](../guides/gunslinger-rapid-shower.md)（棄用） | 簡單也未達 95% | 89/100 | 2.4 | 147 萬 |
-| — | 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 簡單也未達 95% | 73/100 | 3.0 | 141 萬 |
 | — | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md)（棄用） | 簡單也未達 95% | 36/100 | 2.3 | 105 萬 |
 
 ## 同職業兩篇比較
@@ -293,7 +290,7 @@ version: 2.14.1
 | 拳聖 | [太陽的溫暖](../guides/star_gladiator-warmth-sun.md) | 76,132 | 75,833 | 98/100 | 噩夢 98/100 |
 | 拳聖 | [新月踢](../guides/star_gladiator-new-moon-kick.md) | 75,287 | 74,019 | 50/50 | 簡單 96/100 |
 | 悟靈士 | [艾斯麻](../guides/soul_linker-esma.md) | 66,407 | 66,427 | 未達 95% | 未達 95% |
-| 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 63,320 | 61,790 | 未達 95% | 未測完 |
+| 悟靈士 | [艾斯提](../guides/soul_linker-estin.md) | 63,320 | 61,790 | 未達 95% | 簡單 97/100 |
 | 忍者 | [投擲風魔飛鏢](../guides/ninja-huuma.md) | 71,906 | 71,890 | 未達 95% | 噩夢 95/100 |
 | 忍者 | [投擲飛刀](../guides/ninja-kunai.md) | 67,008 | 66,244 | 99/100 | 困難 97/100 |
 | 神槍手 | [三連攻擊](../guides/gunslinger-triple-action.md) | 72,322 | 72,564 | 98/100 | 標準 98/100 |
