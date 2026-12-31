@@ -1,219 +1,210 @@
 {
- "from": 700001,
- "step": 4327,
- "count": 60,
+ "from": 1700003,
+ "step": 5113,
+ "count": 40,
  "arms": [
   {
-   "name": "D0",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 4,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D split=0",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 0,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D split=2",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 2,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D split=7",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 7,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D split=9",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 9,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D line=a",
+   "name": "D T-dmg B-dmg a zeny_ s0 std",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
     "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D deity=axe_tornado",
+   "name": "D T-dmg B-dmg a zeny_ s0 cd",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
-    "line": "b",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
-    "deity": "axe_tornado",
+    "split": 0,
+    "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "cd",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D weapon=1370",
+   "name": "D T-dmg B-dmg a zeny_ s4 std",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1370,
-    "stats": "luk",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D fifth=crazy_uproar",
+   "name": "D T-dmg B-dmg a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-dmg a crazy s0 std",
    "o": {
     "duo": true,
     "fifth": "crazy_uproar",
-    "line": "b",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D fifth=enlarge_weight",
+   "name": "D T-dmg B-dmg a crazy s0 cd",
    "o": {
     "duo": true,
-    "fifth": "enlarge_weight",
-    "line": "b",
+    "fifth": "crazy_uproar",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-dmg a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D head=pumpkin",
+   "name": "D T-dmg B-dmg a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-dmg b zeny_ s0 std",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
-    "head": "pumpkin",
-    "split": 4,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D stats=agi",
+   "name": "D T-dmg B-dmg b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-dmg b zeny_ s4 std",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
@@ -225,196 +216,127 @@
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D stand=40",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 4,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 40,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D stand=120",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 4,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 120,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D pick=even",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 4,
-    "deity": "axe_boomerang",
-    "pick": "even",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "area"
-    }
-   }
-  },
-  {
-   "name": "D banB=dmg",
-   "o": {
-    "duo": true,
-    "fifth": "zeny_rain",
-    "line": "b",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "split": 4,
-    "deity": "axe_boomerang",
-    "pick": "best",
-    "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": "dmg",
-     "axe_tornado": "area"
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banB=cd",
+   "name": "D T-dmg B-dmg b zeny_ s4 cd",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "cd",
     "ban": {
-     "axe_boomerang": "cd",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banB=count",
+   "name": "D T-dmg B-dmg b crazy s0 std",
    "o": {
     "duo": true,
-    "fifth": "zeny_rain",
+    "fifth": "crazy_uproar",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "count",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banB=targets",
+   "name": "D T-dmg B-dmg b crazy s0 cd",
    "o": {
     "duo": true,
-    "fifth": "zeny_rain",
+    "fifth": "crazy_uproar",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "cd",
     "ban": {
-     "axe_boomerang": "targets",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banB=speed",
+   "name": "D T-dmg B-dmg b crazy s4 std",
    "o": {
     "duo": true,
-    "fifth": "zeny_rain",
+    "fifth": "crazy_uproar",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": "speed",
-     "axe_tornado": "area"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banT=cd",
+   "name": "D T-dmg B-dmg b crazy s4 cd",
    "o": {
     "duo": true,
-    "fifth": "zeny_rain",
+    "fifth": "crazy_uproar",
     "line": "b",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "cd",
     "ban": {
-     "axe_boomerang": "area",
-     "axe_tornado": "cd"
+     "axe_boomerang": "dmg",
+     "axe_tornado": "dmg"
     }
    }
   },
   {
-   "name": "D banT=dmg",
+   "name": "D T-dmg B-area a zeny_ s0 std",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
-    "line": "b",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "split": 4,
+    "split": 0,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": "area",
      "axe_tornado": "dmg"
@@ -422,18 +344,639 @@
    }
   },
   {
-   "name": "D banT=count",
+   "name": "D T-dmg B-area a zeny_ s0 cd",
    "o": {
     "duo": true,
     "fifth": "zeny_rain",
-    "line": "b",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
     "head": "cd",
     "split": 4,
     "deity": "axe_boomerang",
     "pick": "best",
     "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-dmg B-area b crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "dmg"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-dmg b crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area a zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": "area",
      "axe_tornado": "count"
@@ -441,52 +984,947 @@
    }
   },
   {
-   "name": "S0",
+   "name": "D T-count B-area a zeny_ s0 cd",
    "o": {
+    "duo": true,
     "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
     "stand": 70,
+    "like": "cd",
     "ban": {
-     "axe_boomerang": [
-      "area",
-      "cd"
-     ]
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
     }
    }
   },
   {
-   "name": "S ban=adaptive",
+   "name": "D T-count B-area a zeny_ s4 std",
    "o": {
+    "duo": true,
     "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
+    "line": "a",
     "weapon": 1355,
-    "stats": "luk",
+    "stats": "agi",
     "head": "cd",
-    "stand": 70
-   }
-  },
-  {
-   "name": "S ban=dmg+cd",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
     "stand": 70,
+    "like": "std",
     "ban": {
-     "axe_boomerang": [
-      "dmg",
-      "cd"
-     ]
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
     }
    }
   },
   {
-   "name": "S ban=dmg+count",
+   "name": "D T-count B-area a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area a crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area a crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-count B-area b crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "count"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-dmg b crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "dmg",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area a crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "a",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b zeny_ s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b zeny_ s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b zeny_ s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b zeny_ s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "zeny_rain",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b crazy s0 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b crazy s0 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 0,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b crazy s4 std",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "D T-cd B-area b crazy s4 cd",
+   "o": {
+    "duo": true,
+    "fifth": "crazy_uproar",
+    "line": "b",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "split": 4,
+    "deity": "axe_boomerang",
+    "pick": "best",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": "area",
+     "axe_tornado": "cd"
+    }
+   }
+  },
+  {
+   "name": "S dmg+count std 1355 luk",
    "o": {
     "fifth": "zeny_rain",
     "fifth2": "crazy_uproar",
@@ -494,6 +1932,7 @@
     "stats": "luk",
     "head": "cd",
     "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": [
       "dmg",
@@ -503,262 +1942,7 @@
    }
   },
   {
-   "name": "S ban=dmg+targets",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "dmg",
-      "targets"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=dmg+speed",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "dmg",
-      "speed"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=dmg+area",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "dmg",
-      "area"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=cd+count",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "cd",
-      "count"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=cd+targets",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "cd",
-      "targets"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=cd+speed",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "cd",
-      "speed"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=cd+area",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "cd",
-      "area"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=count+targets",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "count",
-      "targets"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=count+speed",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "count",
-      "speed"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=count+area",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "count",
-      "area"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=targets+speed",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "targets",
-      "speed"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=targets+area",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "targets",
-      "area"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S ban=speed+area",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "speed",
-      "area"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S weapon=1370",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1370,
-    "stats": "luk",
-    "head": "cd",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "area",
-      "cd"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S head=pumpkin",
-   "o": {
-    "fifth": "zeny_rain",
-    "fifth2": "crazy_uproar",
-    "weapon": 1355,
-    "stats": "luk",
-    "head": "pumpkin",
-    "stand": 70,
-    "ban": {
-     "axe_boomerang": [
-      "area",
-      "cd"
-     ]
-    }
-   }
-  },
-  {
-   "name": "S stats=agi",
+   "name": "S dmg+count std 1355 agi",
    "o": {
     "fifth": "zeny_rain",
     "fifth2": "crazy_uproar",
@@ -766,44 +1950,839 @@
     "stats": "agi",
     "head": "cd",
     "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": [
-      "area",
-      "cd"
+      "dmg",
+      "count"
      ]
     }
    }
   },
   {
-   "name": "S stand=40",
+   "name": "S dmg+count std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+count std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+count cd 1355 luk",
    "o": {
     "fifth": "zeny_rain",
     "fifth2": "crazy_uproar",
     "weapon": 1355,
     "stats": "luk",
     "head": "cd",
-    "stand": 40,
+    "stand": 70,
+    "like": "cd",
     "ban": {
      "axe_boomerang": [
-      "area",
-      "cd"
+      "dmg",
+      "count"
      ]
     }
    }
   },
   {
-   "name": "S stand=120",
+   "name": "S dmg+count cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+count cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+count cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "count"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets std 1355 luk",
    "o": {
     "fifth": "zeny_rain",
     "fifth2": "crazy_uproar",
     "weapon": 1355,
     "stats": "luk",
     "head": "cd",
-    "stand": 120,
+    "stand": 70,
+    "like": "std",
     "ban": {
      "axe_boomerang": [
-      "area",
-      "cd"
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets std 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets cd 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+targets cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed std 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed std 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed cd 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+speed cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets std 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets std 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets cd 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S count+targets cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "count",
+      "targets"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed std 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed std 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed cd 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+speed cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "speed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area std 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area std 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area std 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area std 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "std",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area cd 1355 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area cd 1355 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1355,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area cd 1370 luk",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "luk",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
+     ]
+    }
+   }
+  },
+  {
+   "name": "S dmg+area cd 1370 agi",
+   "o": {
+    "fifth": "zeny_rain",
+    "fifth2": "crazy_uproar",
+    "weapon": 1370,
+    "stats": "agi",
+    "head": "cd",
+    "stand": 70,
+    "like": "cd",
+    "ban": {
+     "axe_boomerang": [
+      "dmg",
+      "area"
      ]
     }
    }

@@ -8,6 +8,7 @@ const HEAD = { cd: 4010, pumpkin: 4109 }, STATS = { agi: T.stats, luk: B.stats }
 export const make = o => {
   const b = structuredClone(B); b.trace = true;
   if (o.duo) { b.skills = [BOOM, TORN, "advanced_overthrust_max", "advanced_weapon_refine", o.fifth]; b.duo = { skill: TORN, picks: T.picks, even: o.pick === "even" }; } else if (o.fifth) b.skills = [...b.skills.filter(k => !FIFTH.includes(k)), o.fifth, ...o.fifth2 ? [o.fifth2] : []];
+  if (o.like === "cd") b.picks = ["cd", 5, "speed", 4, "count", 3, "targets", 2].flatMap((k, i, l) => typeof k === "string" ? Array(l[i + 1]).fill(k) : []); // 回力斧優先選冷卻
   if (o.line) { for (const k of Object.keys(LINE_A)) delete b.talents[k]; Object.assign(b.talents, o.line === "b" ? LINE_B : LINE_A); }
   if (o.weapon) b.gear.find(g => g[0] === "weapon")[1] = o.weapon; if (o.stats) b.stats = { ...STATS[o.stats] };
   if (o.head) for (const g of b.gear) if (g[0].startsWith("head")) g[6] = g[6].map(() => HEAD[o.head]);
